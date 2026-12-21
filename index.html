@@ -52,7 +52,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 <h4>Read</h4>
 <ul><li><a href="#">Main page</a></li><li><a href="#type-studies">Identify your tool</a></li><li><a href="#browse">Browse by family</a></li><li><a href="#sources">Sources</a></li><li><a href="#catalogues">Catalogues</a></li><li><a href="#" id="rand">Random article</a></li></ul>
 <h4>Contribute</h4>
-<ul><li><a href="#discuss">Community discussion</a></li><li><a href="#needs-work">Needs work</a></li><li><a href="#wanted">Wanted articles</a></li><li><a href="#how-it-works">How it works</a></li></ul>
+<ul><li><a href="#discuss">Community discussion</a></li><li><a href="#needs-work">Needs work</a></li><li><a href="#wanted">Wanted articles</a></li><li><a href="#about">About this wiki</a></li></ul>
 </nav>
 
 <style>
@@ -185,7 +185,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 </div>
 
 <style>footer{background:var(--zone);border-top:1px solid var(--line);padding:20px 0;font-size:14px;color:var(--mute)}</style>
-<footer><div class="wrap">Every fact on this wiki is tied to a numbered source. Articles are written in the wiki's own words; collectors' research is credited to them. The 1914 catalogue scan is courtesy of <a href="https://blog.lostartpress.com/2023/02/04/free-pdf-stanley-catalogue-no-34/">Lost Art Press</a>; other scans are credited on each <a href="#catalogues">catalogue's page</a>.</div></footer>
+<footer><div class="wrap">Every fact on this wiki is tied to a numbered source. Articles are written in the wiki's own words; collectors' research is credited to them. The 1914 catalogue scan is courtesy of <a href="https://blog.lostartpress.com/2023/02/04/free-pdf-stanley-catalogue-no-34/">Lost Art Press</a>; other scans are credited on each <a href="#catalogues">catalogue's page</a>. Stanley Tools Wiki is an independent collectors' project, not affiliated with Stanley Black &amp; Decker. <a href="#about">About this wiki</a> · <a href="mailto:stanleytoolswiki@gmail.com">Contact</a></div></footer>
 <div id="zoom"><img alt=""></div>
 
 <script src="config.js"></script>
@@ -456,19 +456,33 @@ function wanted(){
   V.innerHTML=`<h1 class="atitle">Wanted articles</h1><p class="short">Subjects that existing articles link to but nobody has written yet. Red links lead here.</p>
   <ul class="res">${w.map(id=>`<li><a class="t red" href="#${id}">${esc(pretty(id))}</a><div class="m">Linked from ${back[id].map(x=>esc(titleOf(x))).join(', ')}</div></li>`).join('')}</ul>`;
 }
-function how(){
-  V.innerHTML=`<h1 class="atitle">How it works</h1><p class="short">How new material becomes articles.</p>
-  <ol class="steps">
-   <li><b>Paste in material.</b> A collector's post, a book excerpt, notes from a catalogue, photos of your own tools.</li>
-   <li><b>Claude registers the source.</b> Who wrote it, where it appeared, and any books or articles it relies on. Those become sources of their own, marked "cited in."</li>
-   <li><b>Claude pulls out the facts.</b> Each fact is matched to a tool, person, company or topic, and new subjects become new articles.</li>
-   <li><b>Claude proposes changes, and you approve them.</b> For example: add three facts to the No. 13, create an article for the No. 113, and link both to Leonard Bailey.</li>
-   <li><b>The site rebuilds itself.</b> Links, "What links here" lists, references, categories, wanted articles and search all update automatically.</li>
-  </ol>
-  <h2 style="margin:28px 0 8px">Talk pages</h2>
-  <p style="max-width:70ch">Every article has a Talk tab where readers can suggest corrections and add sources. The owner reviews them, and good ones are written into the article with a footnote crediting the person who posted.</p>
-  <h2 style="margin:28px 0 8px">House rules</h2>
-  <ul><li>Write everything in the wiki's own words, and credit the researcher.</li><li>Every fact gets a footnote. Anything without one is marked "citation needed."</li><li>When sources disagree, show both, each with its footnote.</li><li>In the US, catalogues published in 1930 or earlier are public domain (as of 2026), so their scans and text can be shown in full.</li></ul>`;
+function about(){
+  const tools=ART.filter(a=>(a.cats||[]).includes('Tools')).length, cats=CATKEYS.length;
+  V.innerHTML=`<h1 class="atitle">About Stanley Tools Wiki</h1><p class="short">An independent encyclopedia of antique hand tools, for collectors and the people who still use them.</p>
+  <div style="max-width:72ch">
+  <h2 style="margin:22px 0 8px">What this is</h2>
+  <p>The wiki covers old hand tools, the companies and people who made them, and how the tools changed over the years. Most of it so far is about Stanley planes. It has ${ART.length} articles, ${tools} of them on tools and tool types, and ${cats} of Stanley's own catalogues that you can <a href="#catalogues">read page by page</a>.</p>
+  <p>It is run by Seth, a collector of antique tools, as a hobby. It is free to read.</p>
+  <section class="panel" style="margin:22px 0"><h2>Not affiliated with Stanley</h2><div><p style="margin:0">Stanley Tools Wiki is an independent collectors' project. It is not affiliated with, endorsed by or connected to Stanley Black &amp; Decker, Inc. or The Stanley Works. "Stanley" and the names of Stanley tools are trademarks of their owners, used here only to identify the tools described.</p></div></section>
+  <h2 style="margin:22px 0 8px">How the articles are made</h2>
+  <ul>
+   <li>Every fact has a numbered footnote naming its source. A statement that still needs one is marked "citation needed."</li>
+   <li>The sources are Stanley's catalogues, published research by collectors, and notes collectors have shared. Researchers are credited by name.</li>
+   <li>When sources disagree, the article shows each version with its own footnote instead of picking one.</li>
+   <li>Articles are written in the wiki's own words. Anything quoted is short and marked as a quote.</li>
+   <li>Articles are drafted with the help of Claude, an AI assistant, from the sources listed in them. Seth reviews every change before it goes up.</li>
+  </ul>
+  <h2 style="margin:22px 0 8px">Catalogues and pictures</h2>
+  <p>The catalogue pages are scans of Stanley's own trade catalogues. Each catalogue's page says where its scan came from. Catalogues published in 1930 or earlier are in the public domain in the US; later ones are included only where they can be shared. Photos of real tools are the wiki's own or used with the owner's permission.</p>
+  <h2 style="margin:22px 0 8px">Help improve it</h2>
+  <p>Corrections, research, catalogue scans and photos of your own tools are all welcome. You can:</p>
+  <ul>
+   <li>Email <a href="mailto:stanleytoolswiki@gmail.com">stanleytoolswiki@gmail.com</a></li>
+   <li>Post on the <a href="#discuss">community discussion</a> page${discOn()?", or on an article's Talk tab to discuss that article":""}</li>
+   <li>See what's missing: <a href="#needs-work">articles that need work</a> and <a href="#wanted">wanted articles</a></li>
+  </ul>
+  <p>If something here uses your work and you'd like it credited differently or taken down, email the address above.</p>
+  </div>`;
 }
 
 // discussions: Cusdis (no account needed, comments approved by the owner) or giscus (GitHub Discussions)
@@ -569,7 +583,7 @@ function route(){
   if(h==='catalogues'){catalogues();return top()}
   if(h==='wanted'){wanted();return top()}
   if(h==='needs-work'){needsWork();return top()}
-  if(h==='how-it-works'){how();return top()}
+  if(h==='about'||h==='how-it-works'){about();return top()}
   if(h==='discuss'){discuss();return top()}
   if(h.startsWith('talk-')){const a=byId[h.slice(5)];if(a){talk(a);return top()}}
   if(h.startsWith('search-')){const q=h.slice(7).replace(/-/g,' ');Q.value=q;results(q);return top()}

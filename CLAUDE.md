@@ -1,0 +1,127 @@
+# Stanley Tools Wiki: instructions for Claude
+
+This repository is a Wikipedia-style encyclopedia of antique hand tools. It is a static site: `index.html` renders everything from two data files. GitHub Pages serves the repository as-is, so there is no build step.
+
+The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the live site is https://stanleytoolswiki.github.io/. Commits go out as "Stanley Tools Wiki" <stanleytoolswiki@gmail.com> through the `stanleytoolswiki` GitHub account, set in this repository's local git config. Never commit or push under any other name, email or account.
+
+## Working in Claude Code
+- Preview the site locally with `python3 -m http.server 8000` in this folder, then open http://localhost:8000. Opening `index.html` directly from disk won't load the data files.
+- `wiki.json` is the source of truth: edit it directly. Keep it valid JSON (check with `python3 -m json.tool wiki.json > /dev/null`) before committing.
+- `private-sources/` holds full copies of sources for fact-checking: Patrick Leach's Blood and Gore pages (`leach/stanN.htm` and `.txt`, part N of his guide). It is listed in `.gitignore` and must never be committed or published. Save new web pages and PDFs the owner wants checked there too.
+- When finished with a change, commit with a short message saying what changed, and push only when the owner asks.
+
+## Files
+
+- `wiki.json` holds the encyclopedia: `sources` (an object keyed by source id) and `articles` (an array). **This is the file you edit when new material comes in.**
+- `wiki.json` also holds `catalogues`, the list of scanned catalogues. Each entry names its data file, its source id, its page-image pattern and the prefix for page links.
+- `articles.json` holds the 1914 Stanley Catalogue No. 34 and `catalogue-1902.json` the 1902 Catalogue No. 28 excerpt, each split into sections with machine-read text. Change them only to fix catalogue data.
+- `catalogue-1934.json` and `img/c1934/` (four pages per image file, `per: 4`): Stanley Catalogue No. 34, text copyright 1929, April 1934 edition, with a lettered supplement (pages A–V, link as `#p1934-A`). Printed pages 18–19 are missing from the scan. The owner confirmed the scans may be published.
+- `catalogue-1958.json` and `img/c1958/` (four pages side by side per image file, `per: 4` in the registry): Stanley Catalog No. 34 of about 1958 (undated; year from the scan's source), 228 pages, page number = image number. Its page text is machine-read and messy, so check facts against the page image. The owner supplied the scan; it carries no copyright notice.
+- `wiki.json` → `redirects` maps other model numbers to the article that covers them (see House rules).
+- `img/cat/` holds catalogue figures cropped for article infoboxes.
+- `img/` holds the 1914 page scans (`p001.jpg` to `p144.jpg`), other catalogues' scans in their own folders (`img/c1902/`), and article figures (`fig-*.jpg`).
+- `index.html` is the site itself. Change it only when the owner asks for a new feature or a change to the layout.
+
+## Source format (in `wiki.json` → `sources`)
+
+```json
+"fb-circular": {
+  "title": "Facebook post: early iron circular planes and the No. 13",
+  "kind": "Collector post",
+  "cite": "Full citation. ''Italics'' use double single-quotes.",
+  "url": "optional link",
+  "via": "optional id of the source this one is known through",
+  "added": "YYYY-MM-DD"
+}
+```
+
+When a post mentions a book, article or catalogue, add that work as its own source with `"via"` pointing to the post.
+
+## Article format (in `wiki.json` → `articles`)
+
+```json
+{
+  "id": "stanley-no-13",
+  "title": "Stanley No. 13",
+  "type": "Tool | Tool type | Person | Company | Topic",
+  "short": "One-line description",
+  "info": [["Maker", "[[stanley-rule-and-level|Stanley]]"], ["First sold", "1869{{r:vanpernis}}"]],
+  "img": "img/fig-....jpg or null",
+  "cap": "Image caption, with a footnote if needed",
+  "body": "Paragraphs separated by blank lines.\n\n## Heading\nText...",
+  "aka": "other names, model numbers, spellings (used by search)",
+  "cats": ["Tools", "Planes"],
+  "see": ["related-article-id"]
+}
+```
+
+Markup inside `info`, `cap` and `body`:
+
+- `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Wanted articles.
+- `[[cat:section-id|text]]` links to a 1914 catalogue section. `[[source:id|text]]` links to a source page.
+- `{{r:source-id}}` or `{{r:source-id|p. 71}}` adds a numbered footnote.
+- `{{cn}}` marks a statement that needs a source.
+- `''text''` for italics, `- ` at the start of a line for a bullet, `## ` for a section heading.
+- A paragraph starting with `!! Sources differ.` is shown as a highlighted box. Use it whenever sources disagree.
+
+## When the owner pastes new material
+
+1. Add the material as a source, plus any works it cites (with `via`).
+2. Find every subject it touches: tools, models, people, companies, tool types, events.
+3. Add the new facts to existing articles, with footnotes, in the right sections. Create new articles where a subject has enough material to stand alone.
+4. Link generously. Link the first mention of each subject in every article, add `see` entries, and use red links for subjects worth writing about later.
+5. If the 1914 catalogue (`articles.json`) covers the same tool, cite the page and say what it shows.
+6. Give the owner a short summary of what changed, then commit with a clear message and push when the owner says to.
+
+## House rules
+- Pictures: catalogue engravings and photos are cropped from the catalogue scans into `img/cat/<year>-<name>.jpg`, captioned with the catalogue and page. When one engraving stands for a group of sizes, the caption says so ("pictured with the Nos. 5 to 8"). Photos of real examples must be the owner's own or given with permission; never take pictures from other collectors' sites, dealers or auctions. The claude.ai preview holds at most 512 files, so pack page scans four to a file.
+- Read sources in full, not from summaries. Download web pages and save the full text in `private-sources/` (listed in `.gitignore`, never pushed or published, since the copies belong to their authors). Check every date, number and claim against that full text before it goes into an article.
+- When one article covers several model numbers (Nos. 9½, 15, 16 and 17; Nos. 51 and 52), every other number gets a redirect in `wiki.json` under `redirects`: `{"stanley-no-15-block-plane": {"title": "Stanley No. 15 block plane", "to": "stanley-no-9-half", "note": "The 7-inch version of the No. 9½."}}`. Redirects show in search, open the target article with a "Redirected from" line, and make `[[stanley-no-15-block-plane]]` a working link. Only give a number its own article when there's enough to say that differs.
+- Patrick Leach's Blood and Gore (supertool.com): his entry page says the content is copyrighted but free to use for educational purposes, as long as you give proper reference and credit to Patrick Leach and www.supertool.com. (His older preface says no part may be reproduced without written permission, so stay modest.) So: summarize specific points from his entries in the wiki's own words, each footnoted to the right part of his guide, and keep the "Further reading" links. Never paste or closely reword whole entries, never mirror his guide page by page, and never use his photos. Build plane listings from the catalogues first and add Leach where he adds something.
+- Every plane in Leach's guide now has an article or a redirect. Starter articles built from his entry headers carry a `leach` field (`{"page": 12, "num": "110"}`) naming the part of his guide (stanN.htm) and the entry. To finish one, read that entry in full and add "Dates and changes" and "For collectors" sections in the wiki's own words, footnoted to `leach-bg-N` (part 2 is `leach-bg`), then add the 1902 and 1914 catalogue listings, and remove the matching items from `needs`.
+- Don't name an article section or infobox row after a single catalogue ("In the 1914 catalogue", "1914 listing"). When a tool appears in several catalogues, give one dated list or timeline under "In Stanley's catalogues", and add each new catalogue to it.
+
+- Write every article in your own words. Never paste the source's text. Short quotes (under 15 words) are fine for key wording, like a memo.
+- Every fact needs a footnote. Anything you know but can't source gets `{{cn}}`. Don't add facts from memory without marking them.
+- Credit researchers by name when the owner provides it. Facts from a single collector are that collector's findings: say so when they are opinions ("arguably the best ever made").
+- When sources disagree, keep both versions, each with its footnote, in a `!! Sources differ.` box.
+- Keep ids lowercase with hyphens. Never rename an existing id: other articles link to it.
+- In the US, works published in 1930 or earlier are public domain as of 2026, and the cutoff moves forward one year every January 1 (1931 in 2027, and so on). Catalogues inside the cutoff can be shown in full. Later catalogues: use their facts (models, prices, sizes, dates) with citations and describe them in your own words, but don't publish their page scans or text unless the owner confirms the copyright wasn't renewed or has permission.
+
+## Discussions (Talk pages)
+
+Each article has a Talk tab, and `#discuss` is a general community page. `config.js` chooses the comment service:
+
+- **Cusdis** (the default): readers comment with just a name, no account. Nothing appears until the owner approves it in the Cusdis dashboard, or with the approve link in the notification email. Each article's thread uses the article id as its page id, and the community page uses `community`. The free Cloud plan allows 100 approved comments a month; Cloud Pro removes the limit.
+- **giscus**: comments are stored in this repository's GitHub Discussions, and commenters need a GitHub account. Each article's thread is titled `Talk: <article title> [<article id>]`.
+
+To switch on Cusdis, the owner: (1) signs up at cusdis.com and adds a website; (2) copies its App ID into `config.js` under `cusdis.appId`; (3) turns on email notifications in the Cusdis dashboard so new comments arrive by email.
+
+To switch on giscus instead: set `provider` to `"giscus"`, turn on Discussions under Settings → General → Features with a category called Talk, install the giscus app (github.com/apps/giscus) on this repository only, then copy the repo ID and category ID from giscus.app into `config.js`.
+
+When the owner pastes in Talk page comments (or, with giscus, asks you to check the Talk pages, which you can read with the `gh` CLI):
+
+1. Treat each useful comment as a new source: add it to `sources` with `"kind": "Talk page comment"`, the commenter's name, the date and the article it was posted on.
+2. Propose article changes the same way as for pasted material, and apply them once the owner approves. Never post, approve or delete comments yourself.
+
+## Adding a new catalogue
+
+1. Render every page to a JPEG (about 780 px wide, quality ~62) in `img/c<year>/`, numbered by position in the scan (`p01.jpg`, `p02.jpg`, …).
+2. Write `catalogue-<year>.json`: an array of sections like the existing files. Each section has `id`, `title`, `cat`, `pp` (first and last printed page), `aka`, `intro` (in your own words), `models`, and `pages`. Each page has `p` (printed page number), `i` (image number), `t` (cleaned machine-read paragraphs), and optionally `label` or `"missing": true`. Reuse section ids from other catalogues for the same subject, so the reader can link between years.
+3. Add the catalogue to `wiki.json` → `catalogues` (key, source id, file, title, page prefix such as `p1902`, image pattern such as `img/c1902/p{i:2}.jpg`, and a short note), and add its source with `"reader": "<key>"`.
+4. Read prices and dimensions from the page images, not the machine-read text, before putting them in articles. Cite them as `{{r:<source-id>|p. N}}` with the printed page number. Link sections with `[[c<year>:<section-id>|text]]` (`[[cat:…]]` still means 1914).
+5. Update every article the catalogue touches: add dated prices, sizes and descriptions alongside the other years, so articles show how each model changed.
+6. Check the public domain cutoff (see House rules) before showing a catalogue's scans. After the cutoff, add it as a source and cite its facts, without a page reader.
+
+## Type studies (identification tool)
+
+An article can carry a `typestudy` object, rendered as an interactive "Identify your …" tool where `{{typestudy}}` appears in the body: readers answer questions and non-matching types fade out. Fields: `title`, `intro`, `source` (source id), `credit`, `features` (each with `id`, `short`, `q`, optional `help`, and `opts` of `{v, label}`), and `types` (each with `name`, `dates`, `points`, an optional `photo`, and `f`, mapping feature ids to a value, a list of values, or `"?"` when not recorded). A type never fades out on a feature it has no value for.
+
+- Write questions about things a person can see on the tool in their hands, in plain words. Put the most telling features first.
+- Prefer body features over parts that were often swapped (blades, fences, screws), and say so in `credit`.
+- Photos: save the owner's photos of real examples as `img/types/<article-id>/<type>.jpg` (about 800 px wide) and set `photo` on the type. Use only photos the owner took or has permission to use.
+- When two type studies disagree, keep one tool, note the disagreement in a `!! Sources differ.` box, and use `"?"` or a list of values where they conflict.
+
+## Tool families and navigation
+
+The main page, Browse and each article's breadcrumb group articles into tool families. The list is `FAMS` near the top of the script in `index.html`: each family has a name, the categories (`cats`) that put an article in it, a picture and a one-line blurb. An article belongs to the first family whose categories it has. When you start a new kind of tool (saws, braces, rules…), give its articles a shared category and add a family for it with a catalogue picture. Articles with a `typestudy` appear automatically under "Identify your tool"; give the type study a `range` such as "1883–1971".

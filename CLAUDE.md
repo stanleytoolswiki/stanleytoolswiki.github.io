@@ -131,7 +131,7 @@ Both rotate weekly from lists in `wiki.json`. `featured` is a list of `{id, img,
 
 ## Visit counts
 
-GoatCounter (no cookies) counts visits; the dashboard is stanleytoolswiki.goatcounter.com, owned by the owner's account. The script tag sits under `config.js` in `index.html` with `no_onload`, and `countView()` counts each `#page` (article, catalogue page, search) as its own view a moment after the reader settles on it. GoatCounter ignores localhost, so the preview server never adds counts. The About page's Privacy section describes this; keep it accurate if analytics change.
+GoatCounter (no cookies) counts visits; the dashboard is stanleytoolswiki.goatcounter.com, owned by the owner's account. The script tag sits under `config.js` in `index.html` with `no_onload`, and `countView()` counts each `#page` (article, catalogue page, search) as its own view a moment after the reader settles on it. GoatCounter ignores localhost, so the preview server never adds counts. The owner turns off counting for their own browsers at `#dont-count-me` (stored per browser in `localStorage` as `skipgc`). The About page's Privacy section describes this; keep it accurate if analytics change.
 
 ## Tool families and navigation
 

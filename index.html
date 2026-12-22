@@ -608,12 +608,21 @@ let cvT=0;
 function countView(){
   clearTimeout(cvT);
   const h=decodeURIComponent(location.hash.slice(1));
-  if(/^ref-\d+$/.test(h))return;
+  if(/^ref-\d+$/.test(h)||h==='dont-count-me'||localStorage.getItem('skipgc')==='t')return;
   cvT=setTimeout(()=>{
     const go=()=>window.goatcounter.count({path:'/'+h,title:(document.querySelector('#view h1')?.textContent||'Main page').trim()});
     if(window.goatcounter&&window.goatcounter.count)go();
     else{let n=0;const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go()}else if(++n>20)clearInterval(t)},500)}
   },1200);
+}
+// owner's switch: stanleytoolswiki.com/#dont-count-me stops this browser being counted (GoatCounter honours skipgc too)
+function dontCount(){
+  const off=localStorage.getItem('skipgc')==='t';
+  V.innerHTML=`<h1 class="atitle">Visit counting in this browser</h1>
+   <p style="font-size:20px">${off?'<b>This browser is not being counted.</b> Your own visits won\'t show up in the site\'s visit numbers.':'<b>This browser is being counted</b> like any other visitor.'}</p>
+   <p><button type="button" id="gctog" style="padding:12px 20px;font-size:18px;cursor:pointer">${off?'Count this browser again':'Stop counting this browser'}</button></p>
+   <p class="note">This only affects this browser on this device. Do it once on each phone, tablet and computer you use. Clearing the browser's data turns it off.</p>`;
+  document.getElementById('gctog').onclick=()=>{if(off)localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t');dontCount()};
 }
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -640,6 +649,7 @@ function route(){
   if(h==='needs-work'){needsWork();return top()}
   if(h==='about'||h==='how-it-works'){about();return top()}
   if(h==='discuss'){discuss();return top()}
+  if(h==='dont-count-me'){dontCount();return top()}
   if(h.startsWith('talk-')){const a=byId[h.slice(5)];if(a){talk(a);return top()}}
   if(h.startsWith('search-')){const q=h.slice(7).replace(/-/g,' ');Q.value=q;results(q);return top()}
   if(/^ref-\d+$/.test(h)){return}

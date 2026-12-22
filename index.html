@@ -130,6 +130,12 @@ sup.cn{font-size:11.5px;font-style:italic;color:var(--mute)}
 .toc ol{margin:6px 0 4px;padding-left:22px}.toc li{padding:2px 0}
 .cta{display:inline-block;background:var(--red);color:#fff;padding:12px 18px;font-weight:600;margin:0 0 16px;border:0;font-size:16px;cursor:pointer;border-radius:4px}
 .cta:hover{text-decoration:none;filter:brightness(1.08)}
+.readcat{display:flex;gap:18px;align-items:center;border:2px solid var(--ink);padding:14px;max-width:760px;margin:14px 0 6px}
+.readcat .rc-cover{flex:0 0 120px}.readcat .rc-cover img{width:120px;display:block;border:1px solid var(--line);background:var(--scan)}
+.readcat h2{margin:0 0 4px;font-size:21px;border:0;padding:0}.readcat p{margin:0 0 10px}
+.rc-go{display:flex;gap:10px;flex-wrap:wrap}.rc-btn{background:var(--red);color:#fff;padding:8px 14px;font-weight:600}.rc-btn:hover{text-decoration:none;opacity:.9}
+.rc-btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+@media(max-width:560px){.readcat{flex-direction:column;align-items:flex-start}}
 .stub{border:1px solid var(--line);border-left:4px solid var(--red);background:var(--zone);padding:12px 16px;max-width:70ch;margin:0 0 18px;font-size:15px}
 .stub ul{margin:6px 0;padding-left:20px}
 .ts{clear:both;border:2px solid var(--ink);margin:22px 0;max-width:900px}
@@ -423,15 +429,23 @@ function source(id){
   let reader='';
   if(s.reader&&K[s.reader]){
     const k=s.reader,C=K[k],groups=[...new Set(C.secs.map(c=>c.cat))];
-    reader=`<h2 style="margin:28px 0 8px">Read the catalogue</h2><p>${C.meta.note?esc(C.meta.note)+' ':''}It is split into ${C.secs.length} sections, each with its scanned pages and machine-read text. <a href="#pages-${k}">See all ${C.list.length} pages at once.</a></p>
-    ${groups.map(g=>`<h3 style="margin:16px 0 4px;font-size:17px">${esc(g)}</h3><p style="margin:0">${C.secs.filter(c=>c.cat===g).map(c=>`<a href="#c${k}-${c.id}">${esc(c.title)}</a>`).join(' · ')}</p>`).join('')}`;
+    const first=C.list.find(pg=>!pg.missing);
+    reader=`<section class="readcat">
+     ${first?`<a class="rc-cover" href="#${pageHash(k,first.p)}"><img src="${cimg(k,first)}" style="${cpos(k,first)}" alt="First page of the catalogue"></a>`:''}
+     <div><h2>Read the whole catalogue</h2>
+      <p>Every page is here to read: the scan, plus its machine-read text for searching.</p>
+      <p class="rc-go"><a class="rc-btn" href="#pages-${k}">See all ${C.list.length} pages</a>${first?`<a class="rc-btn alt" href="#${pageHash(k,first.p)}">Start at the first page</a>`:''}</p>
+      ${C.meta.note?`<p class="note" style="margin:0">${esc(C.meta.note)}</p>`:''}</div></section>
+    <h2 style="margin:22px 0 6px">Jump to a section</h2>
+    ${groups.map(g=>`<h3 style="margin:14px 0 4px;font-size:17px">${esc(g)}</h3><p style="margin:0">${C.secs.filter(c=>c.cat===g).map(c=>`<a href="#c${k}-${c.id}">${esc(c.title)}</a>`).join(' · ')}</p>`).join('')}`;
   }
   V.innerHTML=`<div class="crumb"><a href="#sources">Sources</a></div><h1 class="atitle">${esc(s.title)}</h1>
   <p class="short">${esc(s.kind)} · added ${esc(s.added)}</p>
-  <p><b>Full citation:</b> ${cite(id)}</p>
+  ${reader}
+  <p${reader?' style="margin-top:24px"':''}><b>Full citation:</b> ${cite(id)}</p>
   ${s.via?`<p>This wiki knows this source through ${cite(s.via)} <a href="#source-${s.via}">(see that source)</a>. Checking the original directly would strengthen the articles that cite it.</p>`:''}
   ${usedBy.length?`<p><b>Other works it cites:</b></p><ul>${usedBy.map(([k])=>`<li><a href="#source-${k}">${esc(S[k].title)}</a></li>`).join('')}</ul>`:''}
-  <h2 style="margin:24px 0 6px">Articles that cite it</h2><ul>${cs.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')||'<li>None yet</li>'}</ul>${reader}`;
+  <h2 style="margin:24px 0 6px">Articles that cite it</h2><ul>${cs.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')||'<li>None yet</li>'}</ul>`;
 }
 
 function catSection(k,c){

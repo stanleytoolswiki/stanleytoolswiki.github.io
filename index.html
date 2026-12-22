@@ -75,7 +75,11 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 .hero p{margin:8px 0 14px;max-width:70ch;opacity:.9}
 .hero .sbox input{height:52px;font-size:17px}
 .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.go a{border:2px solid var(--ink);padding:14px 16px;color:var(--ink);display:block}
+.go a{border:2px solid var(--ink);padding:0 0 14px;color:var(--ink);display:flex;flex-direction:column}
+.go .gi{height:120px;background:#fff;display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.go .gi img{max-width:94%;max-height:110px;object-fit:contain}
+.go a.main .gi{border-bottom-color:var(--red)}
+.go b,.go span{padding:0 16px}
 .go a:hover{background:var(--zone);text-decoration:none}
 .go b{display:block;font-size:19px;margin-bottom:2px}.go span{font-size:14px;color:var(--mute)}
 .go a.main{background:var(--red);border-color:var(--red);color:#fff}.go a.main span{color:#fff;opacity:.9}
@@ -201,6 +205,8 @@ const cimg=(k,pg)=>{const M=K[k].meta,i=pg.i??pg.p,n=M.per?Math.floor((i-1)/M.pe
 const cpos=(k,pg)=>{const M=K[k].meta;if(!M.per)return '';const j=((pg.i??pg.p)-1)%M.per;return `object-fit:cover;object-position:${M.per>1?(j*100/(M.per-1)).toFixed(2):0}% 0;aspect-ratio:${M.ar||'639/905'}`};
 const pageHash=(k,p)=>K[k].meta.pre+'-'+p;
 const allSecs=()=>CATKEYS.flatMap(k=>K[k].secs);
+// year range of the loaded catalogues, e.g. "1892 to the 1950s" (the last one is undated, so say the decade)
+const catSpan=()=>{const y=CATKEYS.map(Number).filter(Boolean).sort((a,b)=>a-b);return y.length?`${y[0]} to the ${Math.floor(y.at(-1)/10)*10}s`:''};
 const pretty=id=>id.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const titleOf=id=>byId[id]?byId[id].title:RD[id]?RD[id].title:pretty(id);
 const exists=id=>!!(byId[id]||(RD[id]&&byId[RD[id].to]));
@@ -209,15 +215,15 @@ const FAMS=[
  {name:'Bench planes',keys:['Bench planes'],img:'img/fig-bailey-1914.jpg',blurb:'Bailey and Bed Rock smooth, jack, fore and jointer planes'},
  {name:'Block planes',keys:['Low-angle block planes','Block planes'],img:'img/fig-la-all-1914.jpg',blurb:'Small one-handed planes, including low-angle models'},
  {name:'Rabbet planes',keys:['Rabbet planes'],img:'img/fig-78-1914.jpg',blurb:'Rabbet, filletster and bull nose planes, including the No. 78'},
- {name:'Combination planes',keys:['Combination planes'],img:'',blurb:'Plow, dado, match and combination planes like the No. 45 and No. 55'},
- {name:'Transitional planes',keys:['Transitional planes'],img:'',blurb:'Wooden-bodied planes with Bailey iron adjustments'},
- {name:'Scrapers',keys:['Scrapers'],img:'',blurb:'Scraper planes, cabinet scrapers and veneer scrapers'},
+ {name:'Combination planes',keys:['Combination planes'],img:'img/fig-45-1902.jpg',blurb:'Plow, dado, match and combination planes like the No. 45 and No. 55'},
+ {name:'Transitional planes',keys:['Transitional planes'],img:'img/cat/1907-wood-jack.jpg',blurb:'Wooden-bodied planes with Bailey iron adjustments'},
+ {name:'Scrapers',keys:['Scrapers'],img:'img/cat/1902-80.jpg',blurb:'Scraper planes, cabinet scrapers and veneer scrapers'},
  {name:'Circular planes',keys:['Circular planes'],img:'img/fig-circular-1914.jpg',blurb:'Flexible-soled planes for curved work'},
  {name:'Other planes',keys:['Planes'],img:'img/fig-bedrock-1902.jpg',blurb:'Planes not in a family yet'},
  {name:'Spoke shaves',keys:['Spoke shaves'],img:'img/fig-ss-all-1914.jpg',blurb:'Bailey iron spoke shaves, the No. 151 and more'},
- {name:'Levels',keys:['Levels'],img:'',blurb:'Plumbs and levels, including the wartime No. 23S'},
+ {name:'Levels',keys:['Levels'],img:'img/cat/1907-levels.jpg',blurb:'Plumbs and levels, including the wartime No. 23S'},
  {name:'People',keys:['People','Inventors'],img:'',blurb:'Designers and inventors like Leonard Bailey'},
- {name:'Companies and history',keys:['Companies','Topics','Packaging','Stanley history'],img:'',blurb:'Stanley Rule & Level, Christmas boxes and more'}];
+ {name:'Companies and history',keys:['Companies','Topics','Packaging','Stanley history'],img:'img/cat/1900-cover-plane-rider.jpg',blurb:'Stanley Rule & Level, Christmas boxes and more'}];
 const slug=x=>x.toLowerCase().replace(/\W+/g,'-').replace(/^-|-$/g,'');
 const famOf=a=>FAMS.find(f=>f.keys.some(k=>a.cats.includes(k)||a.family===k))||FAMS[FAMS.length-1];
 const famArts=f=>ART.filter(a=>famOf(a)===f).sort((x,y)=>x.title.localeCompare(y.title,undefined,{numeric:true}));
@@ -350,9 +356,9 @@ function home(){
    <p>An encyclopedia of antique hand tools: who made them, how they changed, and how to date the one in your hands. Every fact is footnoted. <b>${ART.length}</b> articles, <b>${Object.keys(S).length}</b> sources, <b>${CATKEYS.length}</b> catalogues.</p>
    <div class="sbox"><input id="q2" type="search" placeholder="Try 151, spoke shave, Bed Rock, Leonard Bailey…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg2" role="listbox"></div></div></section>
   <nav class="go" aria-label="Start here">
-   <a class="main" href="#type-studies"><b>Identify your tool</b><span>Answer a few questions and find its type and dates. ${nts} tools so far.</span></a>
-   <a href="#browse"><b>Browse by family</b><span>Bench planes, spoke shaves, levels and more.</span></a>
-   <a href="#catalogues"><b>Read old catalogues</b><span>Every page of Stanley's 1902 and 1914 catalogues, searchable.</span></a>
+   <a class="main" href="#type-studies"><div class="gi"><img src="img/cat/1907-frog-new-old.jpg" alt="Stanley's new and old Bailey plane frogs, from the 1907 catalogue"></div><b>Identify your tool</b><span>Answer a few questions and find its type and dates. ${nts} tools so far.</span></a>
+   <a href="#browse"><div class="gi"><img src="img/cat/browse-montage.jpg" alt="A Bailey plane, a No. 51 spoke shave and a level, from Stanley's catalogues"></div><b>Browse by family</b><span>Bench planes, spoke shaves, levels and more.</span></a>
+   <a href="#catalogues"><div class="gi"><img src="img/cat/1892-cover.jpg" alt="Cover of Stanley's 1892 price list"></div><b>Read old catalogues</b><span>${CATKEYS.length} Stanley catalogues, ${catSpan()}, page by page and searchable.</span></a>
   </nav>
   <h2 class="secthead">Tool families</h2>
   <div class="fams">${FAMS.filter(f=>famArts(f).length).map(f=>`<a class="fam" href="#fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>

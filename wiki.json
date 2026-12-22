@@ -516,49 +516,121 @@
       "kind": "Trade catalogue",
       "cite": "Stanley Rule & Level Co. First pocket-sized catalogue, 1870. Title not given in the source that describes it. Not seen directly; known through Heckel's article and the photographs in it.",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "1870",
+        "sort": 1870,
+        "blurb": "Stanley's first pocket-sized catalogue, issued soon after it took on Leonard Bailey's planes. Title not recorded.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-1922-cabinets": {
       "title": "Stanley Tools in Cabinets, Boxes and Sets (1922)",
       "kind": "Trade catalogue",
-      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Cabinets, Boxes and Sets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Cabinets, Boxes and Sets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it. Pictures from photographs in David E. Heckel's article in ''The Gristmill'' no. 166 (2017).",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "1922",
+        "sort": 1922.1,
+        "cover": "img/pocket/1922-cabinets-cover.jpg",
+        "pages": [
+          [
+            "img/pocket/1922-cabinets-pages.jpg",
+            "Pages 4 and 5: the 50-tool walnut cabinet No. 850, $95.00, and its contents list"
+          ]
+        ],
+        "blurb": "Stanley's first tool sets: five cabinets and boxes in black walnut.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-1922-888": {
       "title": "Stanley Tool Chests No. 888 (1922)",
       "kind": "Trade catalogue",
-      "cite": "Stanley Rule & Level Co. ''Stanley Tool Chests No. 888''. Pocket catalogue for the Boy Scouts of America, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tool Chests No. 888''. Pocket catalogue for the Boy Scouts of America, 1922. Not seen directly; known through Heckel's article and the photographs in it. Pictures from photographs in David E. Heckel's article in ''The Gristmill'' no. 166 (2017).",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "1922",
+        "sort": 1922.2,
+        "cover": "img/pocket/1922-888-cover.jpg",
+        "pages": [
+          [
+            "img/pocket/1922-888-pages.jpg",
+            "Inside spread: Assortment A, 22 tools, $35.00, and Assortment C, 12 tools, $15.00, \"produced for the Boy Scouts of America\""
+          ]
+        ],
+        "blurb": "Tool chests for the Boy Scouts of America, in four assortments. Very scarce.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-1922-chests": {
       "title": "Stanley Tools in Chests and Cabinets (1922)",
       "kind": "Trade catalogue",
-      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Chests and Cabinets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Chests and Cabinets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it. Pictures from photographs in David E. Heckel's article in ''The Gristmill'' no. 166 (2017).",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "1922",
+        "sort": 1922.3,
+        "cover": "img/pocket/1922-chests-cover.jpg",
+        "pages": [
+          [
+            "img/pocket/1922-chests-pages.jpg",
+            "Three of the chests, each with its tool list"
+          ]
+        ],
+        "blurb": "Five of the cheaper sets, in wooden chests, a cabinet and a fibre box.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-four-square": {
       "title": "Stanley Tools – in sets (Four Square, about 1923–24)",
       "kind": "Trade catalogue",
-      "cite": "Stanley Rule & Level Co. ''Stanley Tools – in sets''. Fold-out pocket catalogue introducing Four Square sets, undated (about 1923–24). Not seen directly; known through Heckel's article and the photographs in it.",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools – in sets''. Fold-out pocket catalogue introducing Four Square sets, undated (about 1923–24). Not seen directly; known through Heckel's article and the photographs in it. Pictures from photographs in David E. Heckel's article in ''The Gristmill'' no. 166 (2017).",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "about 1923–24",
+        "sort": 1923.5,
+        "cover": "img/pocket/four-square-cover.jpg",
+        "pages": [
+          [
+            "img/pocket/four-square-pages.jpg",
+            "Part of the fold-out sheet: cabinet, workbench and chest sets of Four Square household tools"
+          ]
+        ],
+        "blurb": "The fold-out catalogue that introduced the Four Square line: 16 sets.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-1923-assortments": {
       "title": "Stanley Tool Assortments (November 1923)",
       "kind": "Trade catalogue",
-      "cite": "Stanley Rule & Level Co. ''Stanley Tool Assortments''. Pocket catalogue, November 1923, with paintings by G. W. Gage. Not seen directly; known through Heckel's article and the photographs in it.",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tool Assortments''. Pocket catalogue, November 1923, with paintings by G. W. Gage. Not seen directly; known through Heckel's article and the photographs in it. Pictures from photographs in David E. Heckel's article in ''The Gristmill'' no. 166 (2017).",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "November 1923",
+        "sort": 1923.9,
+        "cover": "img/pocket/1923-assortments-cover.jpg",
+        "pages": [],
+        "blurb": "Illustrated with paintings by G. W. Gage, also sold to stores as posters.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "stanley-pocket-1935-sets": {
       "title": "Stanley Tools in Sets (1935)",
       "kind": "Trade catalogue",
       "cite": "Stanley Rule & Level Co. ''Stanley Tools in Sets''. Fold-out pocket catalogue, 1935. Not seen directly; known through Heckel's article and the photographs in it.",
       "via": "heckel-2017",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "pocket": {
+        "year": "1935",
+        "sort": 1935,
+        "blurb": "The last small set catalogue, with Stanley's first metal tool boxes. Pictures held back until its copyright status is checked.",
+        "article": "stanley-pocket-catalogues"
+      }
     },
     "mwtca-special-2002": {
       "title": "M-WTCA Special Publication (2002)",
@@ -12210,9 +12282,9 @@
           "Booklets and fold-out brochures{{r:heckel-2017|p. 24}}"
         ]
       ],
-      "img": null,
-      "cap": "",
-      "body": "Stanley's pocket catalogues were small printed booklets and fold-out brochures, usually about 3½ by 6½ inches. They were cheap to mail to anyone who wrote in, and Stanley also packed them in the shipping boxes of many of its tools. The first appeared in 1870, soon after Stanley took on [[leonard-bailey|Leonard Bailey's]] bench planes, and the company kept producing them into the 1960s{{r:heckel-2017|p. 24}}. Alongside the big trade catalogues such as the [[source:stanley-1914|Catalogue No. 34]], they are a good record of how Stanley sold its tools to ordinary buyers.\n\nDavid E. Heckel's 2017 article for the Mid-West Tool Collectors Association traces the pocket catalogues Stanley issued for its [[stanley-tool-sets|tool sets]], from the first walnut cabinets of 1922 to the last small set catalogue of 1935{{r:heckel-2017|p. 24–26}}. This article describes each one from his account and the catalogue pages photographed in it.\n\n## The pocket catalogues for tool sets\n### 1870: the first pocket catalogue\nStanley's first pocket-sized catalogue came out in 1870, among the company's first catalogues of any kind{{r:stanley-pocket-1870}}{{r:heckel-2017|p. 24}}. Heckel doesn't give its title.\n\n### 1922: Stanley Tools in Cabinets, Boxes and Sets\nThe first of three set catalogues of 1922 listed five cabinets and boxes made of black walnut, which Heckel calls the first tool sets Stanley offered for sale. They were expensive: the No. 850 cabinet with 50 tools cost $95.00, and even the No. 801 box with 15 tools was $20.00{{r:stanley-pocket-1922-cabinets}}{{r:heckel-2017|p. 24}}. The page shown for the No. 850 describes a walnut cabinet 29 inches high, 25 wide and 8½ deep, weighing 72 pounds, with panelled doors on brass-plated hinges, a lock and key, carrying handles on the sides, and a drawer at the bottom divided for small tools, nails and screws{{r:heckel-2017|p. 24}}. Stanley made the walnut boxes only in 1922 and switched to oak in 1923{{r:heckel-2017|p. 24}}.\n\n### 1922: Stanley Tool Chests No. 888\nThe second 1922 catalogue was aimed at boys in the Boy Scouts of America, and showed boys making and mending things. The No. 888 chest came in four assortments, A to D, from $35.00 down to $15.00; Heckel thinks that put them beyond many boys{{r:stanley-pocket-1922-888}}{{r:heckel-2017|p. 24}}. The pages pictured show Assortment A with 22 tools at $35.00 and Assortment C with 12 tools at $15.00, under the heading \"These Tool Chests are produced for the Boy Scouts of America\"{{r:heckel-2017|p. 24}}. Heckel calls this catalogue very scarce{{r:heckel-2017|p. 25}}.\n\n### 1922: Stanley Tools in Chests and Cabinets\nThe third 1922 catalogue showed five of the cheaper sets. The chests and the cabinet were wood and the box was a fibre material, but Heckel notes they still held Stanley's better-quality tools{{r:stanley-pocket-1922-chests}}{{r:heckel-2017|p. 25}}. The chests pictured are wooden, finished in a dark Mission stain{{r:heckel-2017|p. 25}}.\n\n### About 1923–24: Stanley Tools – in sets\nThis catalogue introduced the [[stanley-four-square|Four Square]] line. It listed 16 sets, five of them Four Square, and unfolded into a 10½ × 12½ inch sheet instead of a booklet. Some sets were printed in full colour, and six came packed in cardboard boxes with a plan for making your own tool chest{{r:stanley-pocket-four-square}}{{r:heckel-2017|p. 25}}. Heckel gives no printed date; he describes it with the launch of Four Square, developed in 1923 and first sold in 1924{{r:heckel-2017|p. 25}}. The Mid-West Tool Collectors Association reprinted it among the brochures in a special publication sent to members in 2002{{r:mwtca-special-2002}}{{r:heckel-2017|p. 25}}.\n\n### November 1923: Stanley Tool Assortments\nThis catalogue was illustrated with paintings by the artist G. W. Gage, showing a homeowner in a jacket, or a vest and tie, making things for his house. Stanley also sold the same pictures as six advertising posters on heavy board, for hardware stores to display beside the sets{{r:stanley-pocket-1923-assortments}}{{r:heckel-2017|p. 25–26}}. One poster pictured in the article is headed \"Pals\" over \"Stanley Tools in Chests\"{{r:heckel-2017|p. 26}}.\n\n### 1935: Stanley Tools in Sets\nThe last small set catalogue came out in 1935. Its cover carries \"The Tool Box of America\" logo, which Stanley began using in 1934, and it folds out to 10½ × 12½ inches. It offered Stanley's first metal tool boxes, and two sets with the new numbered Four Square tools of 1935{{r:stanley-pocket-1935-sets}}{{r:heckel-2017|p. 26}}. Its pages, headed \"Stanley Tools in Sets – for Pleasure and Profit\" and \"A Stanley Tool Chest – The Ideal Gift\", list{{r:heckel-2017|p. 26}}:\n- No. 881, 9 tools, $5.00, and No. 880, 14 tools, $8.00, in wooden chests\n- In metal boxes: No. 882, 9 tools, $5.60; No. 882A, 10 tools, $6.00; No. 882AB, 15 tools, $8.00\n- No. 876, 14 tools, $10.00, and No. 875, 25 tools, $15.00\n\nAfter 1935, Stanley showed its tool sets in the regular No. 34 catalogues instead, for about the next 40 years{{r:heckel-2017|p. 26}}.\n\n## For collectors\nHeckel singles out the No. 888 Boy Scout catalogue as very scarce{{r:heckel-2017|p. 25}}.",
+      "img": "img/pocket/1922-888-pages.jpg",
+      "cap": "Inside the 1922 Boy Scout catalogue, ''Stanley Tool Chests No. 888''{{r:stanley-pocket-1922-888}}",
+      "body": "Stanley's pocket catalogues were small printed booklets and fold-out brochures, usually about 3½ by 6½ inches. They were cheap to mail to anyone who wrote in, and Stanley also packed them in the shipping boxes of many of its tools. The first appeared in 1870, soon after Stanley took on [[leonard-bailey|Leonard Bailey's]] bench planes, and the company kept producing them into the 1960s{{r:heckel-2017|p. 24}}. Alongside the big trade catalogues such as the [[source:stanley-1914|Catalogue No. 34]], they are a good record of how Stanley sold its tools to ordinary buyers.\n\nDavid E. Heckel's 2017 article for the Mid-West Tool Collectors Association traces the pocket catalogues Stanley issued for its [[stanley-tool-sets|tool sets]], from the first walnut cabinets of 1922 to the last small set catalogue of 1935{{r:heckel-2017|p. 24–26}}. This article describes each one from his account and the catalogue pages photographed in it. All of them are also listed on the [[page:catalogues|Catalogues]] page, where each has its own page with the pictures.\n\n## The pocket catalogues for tool sets\n### 1870: the first pocket catalogue\nStanley's first pocket-sized catalogue came out in 1870, among the company's first catalogues of any kind{{r:stanley-pocket-1870}}{{r:heckel-2017|p. 24}}. Heckel doesn't give its title.\n\n### 1922: Stanley Tools in Cabinets, Boxes and Sets\n{{img:img/pocket/1922-cabinets-cover.jpg|Cover{{r:stanley-pocket-1922-cabinets}}}}\n\nThe first of three set catalogues of 1922 listed five cabinets and boxes made of black walnut, which Heckel calls the first tool sets Stanley offered for sale. They were expensive: the No. 850 cabinet with 50 tools cost $95.00, and even the No. 801 box with 15 tools was $20.00{{r:stanley-pocket-1922-cabinets}}{{r:heckel-2017|p. 24}}. The page shown for the No. 850 describes a walnut cabinet 29 inches high, 25 wide and 8½ deep, weighing 72 pounds, with panelled doors on brass-plated hinges, a lock and key, carrying handles on the sides, and a drawer at the bottom divided for small tools, nails and screws{{r:heckel-2017|p. 24}}. Stanley made the walnut boxes only in 1922 and switched to oak in 1923{{r:heckel-2017|p. 24}}.\n\n### 1922: Stanley Tool Chests No. 888\n{{img:img/pocket/1922-888-cover.jpg|Cover{{r:stanley-pocket-1922-888}}}}\n\nThe second 1922 catalogue was aimed at boys in the Boy Scouts of America, and showed boys making and mending things. The No. 888 chest came in four assortments, A to D, from $35.00 down to $15.00; Heckel thinks that put them beyond many boys{{r:stanley-pocket-1922-888}}{{r:heckel-2017|p. 24}}. The pages pictured show Assortment A with 22 tools at $35.00 and Assortment C with 12 tools at $15.00, under the heading \"These Tool Chests are produced for the Boy Scouts of America\"{{r:heckel-2017|p. 24}}. Heckel calls this catalogue very scarce{{r:heckel-2017|p. 25}}.\n\n### 1922: Stanley Tools in Chests and Cabinets\n{{img:img/pocket/1922-chests-cover.jpg|Cover{{r:stanley-pocket-1922-chests}}}}\n\nThe third 1922 catalogue showed five of the cheaper sets. The chests and the cabinet were wood and the box was a fibre material, but Heckel notes they still held Stanley's better-quality tools{{r:stanley-pocket-1922-chests}}{{r:heckel-2017|p. 25}}. The chests pictured are wooden, finished in a dark Mission stain{{r:heckel-2017|p. 25}}.\n\n### About 1923–24: Stanley Tools – in sets\n{{img:img/pocket/four-square-cover.jpg|Cover{{r:stanley-pocket-four-square}}}}\n\nThis catalogue introduced the [[stanley-four-square|Four Square]] line. It listed 16 sets, five of them Four Square, and unfolded into a 10½ × 12½ inch sheet instead of a booklet. Some sets were printed in full colour, and six came packed in cardboard boxes with a plan for making your own tool chest{{r:stanley-pocket-four-square}}{{r:heckel-2017|p. 25}}. Heckel gives no printed date; he describes it with the launch of Four Square, developed in 1923 and first sold in 1924{{r:heckel-2017|p. 25}}. The Mid-West Tool Collectors Association reprinted it among the brochures in a special publication sent to members in 2002{{r:mwtca-special-2002}}{{r:heckel-2017|p. 25}}.\n\n### November 1923: Stanley Tool Assortments\n{{img:img/pocket/1923-assortments-cover.jpg|Cover, with a painting by G. W. Gage{{r:stanley-pocket-1923-assortments}}}}\n\nThis catalogue was illustrated with paintings by the artist G. W. Gage, showing a homeowner in a jacket, or a vest and tie, making things for his house. Stanley also sold the same pictures as six advertising posters on heavy board, for hardware stores to display beside the sets{{r:stanley-pocket-1923-assortments}}{{r:heckel-2017|p. 25–26}}. One poster pictured in the article is headed \"Pals\" over \"Stanley Tools in Chests\"{{r:heckel-2017|p. 26}}.\n\n### 1935: Stanley Tools in Sets\nThe last small set catalogue came out in 1935. Its cover carries \"The Tool Box of America\" logo, which Stanley began using in 1934, and it folds out to 10½ × 12½ inches. It offered Stanley's first metal tool boxes, and two sets with the new numbered Four Square tools of 1935{{r:stanley-pocket-1935-sets}}{{r:heckel-2017|p. 26}}. Its pages, headed \"Stanley Tools in Sets – for Pleasure and Profit\" and \"A Stanley Tool Chest – The Ideal Gift\", list{{r:heckel-2017|p. 26}}:\n- No. 881, 9 tools, $5.00, and No. 880, 14 tools, $8.00, in wooden chests\n- In metal boxes: No. 882, 9 tools, $5.60; No. 882A, 10 tools, $6.00; No. 882AB, 15 tools, $8.00\n- No. 876, 14 tools, $10.00, and No. 875, 25 tools, $15.00\n\nAfter 1935, Stanley showed its tool sets in the regular No. 34 catalogues instead, for about the next 40 years{{r:heckel-2017|p. 26}}.\n\n## For collectors\nHeckel singles out the No. 888 Boy Scout catalogue as very scarce{{r:heckel-2017|p. 25}}.",
       "aka": "pocket catalog pocket catalogs brochure booklet tool sets Stanley Tools in Sets Cabinets Boxes and Sets Tool Chests No. 888 Boy Scouts Tool Assortments Gage posters Tool Box of America",
       "cats": [
         "Topics",
@@ -12253,8 +12325,8 @@
           "Black walnut (1922), then oak, wood, fibre and from 1935 metal{{r:heckel-2017|p. 24–26}}"
         ]
       ],
-      "img": null,
-      "cap": "",
+      "img": "img/pocket/1922-cabinets-pages.jpg",
+      "cap": "The No. 850 walnut cabinet with 50 tools, $95.00, in a 1922 pocket catalogue{{r:stanley-pocket-1922-cabinets}}",
       "body": "Stanley sold assortments of its tools in cabinets, chests and boxes from 1922, according to David E. Heckel, who calls the walnut cabinets of that year the first tool sets Stanley offered{{r:heckel-2017|p. 24}}. The sets were advertised in a run of [[stanley-pocket-catalogues|pocket catalogues]] until 1935, and after that in the regular No. 34 catalogues{{r:heckel-2017|p. 24–26}}.\n\n## The first sets, 1922\nThe 1922 sets came in black walnut and were costly. The No. 850 cabinet with 50 tools was $95.00, and the No. 801 box with 15 tools $20.00{{r:heckel-2017|p. 24}}. Heckel sets the price against wages of the time: about $30.61 a week for a skilled worker and $22.45 for an unskilled one{{r:heckel-2017|p. 24}}. Walnut lasted only that year; from 1923 the boxes were oak{{r:heckel-2017|p. 24}}.\n\nThe same year Stanley made the No. 888 tool chests for the Boy Scouts of America, in assortments A to D from $35.00 down to $15.00, and a range of cheaper chests in wood and a box in fibre, still filled with its better tools{{r:heckel-2017|p. 24–25}}.\n\n## Four Square sets, 1923–24\nThe [[stanley-four-square|Four Square]] line, aimed at homeowners, came with five sets of its own among the 16 in the catalogue that introduced it. Six of the sets came in cardboard boxes with a plan for building a tool chest{{r:heckel-2017|p. 25}}.\n\n## Selling the sets\nFor the November 1923 catalogue Stanley used paintings by G. W. Gage of men making things at home, and sold the same pictures to hardware stores as six display posters{{r:heckel-2017|p. 25–26}}.\n\n## Metal boxes, 1935\nThe 1935 catalogue offered Stanley's first metal tool boxes, the Nos. 882, 882A and 882AB with 9, 10 and 15 tools at $5.60, $6.00 and $8.00, beside wooden chests from the 9-tool No. 881 at $5.00 to the 25-tool No. 875 at $15.00{{r:heckel-2017|p. 26}}.",
       "aka": "tool chest tool cabinet tool box set No. 850 No. 801 No. 888 Boy Scouts No. 875 No. 876 No. 880 No. 881 No. 882 882A 882AB walnut oak metal box",
       "cats": [
@@ -12296,8 +12368,8 @@
           "Homeowners and do-it-yourselfers{{r:heckel-2017|p. 25}}"
         ]
       ],
-      "img": null,
-      "cap": "",
+      "img": "img/pocket/four-square-cover.jpg",
+      "cap": "''Stanley Tools – in sets'', the catalogue that introduced Four Square{{r:stanley-pocket-four-square}}",
       "body": "Four Square was a line of Stanley tools developed in 1923 for homeowners and the do-it-yourself market, and first sold to them in 1924{{r:heckel-2017|p. 25}}. The pocket catalogue that introduced it, ''Stanley Tools – in sets'', offered five Four Square sets among 16 [[stanley-tool-sets|tool sets]]{{r:heckel-2017|p. 25}}. In 1935 Stanley brought out new numbered Four Square tools, two sets of which appear in that year's ''Stanley Tools in Sets'' catalogue{{r:heckel-2017|p. 26}}.",
       "aka": "4 Square Four-Square FOUR SQUARE household tools homeowner do it yourself",
       "cats": [

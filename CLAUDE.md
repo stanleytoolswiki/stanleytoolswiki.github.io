@@ -61,6 +61,8 @@ Markup inside `info`, `cap` and `body`:
 - `[[cat:section-id|text]]` links to a 1914 catalogue section. `[[source:id|text]]` links to a source page.
 - `{{r:source-id}}` or `{{r:source-id|p. 71}}` adds a numbered footnote.
 - `{{cn}}` marks a statement that needs a source.
+- `{{img:path|caption}}` on its own line (with blank lines around it) shows a picture inside the article text; `[[page:catalogues|text]]` links to a site page such as the Catalogues list.
+- `### ` starts a sub-heading inside a section.
 - `''text''` for italics, `- ` at the start of a line for a bullet, `## ` for a section heading.
 - A paragraph starting with `!! Sources differ.` is shown as a highlighted box. Use it whenever sources disagree.
 
@@ -106,6 +108,10 @@ When the owner pastes in Talk page comments or emailed corrections, or asks you 
 
 1. Treat each useful comment as a new source: add it to `sources` with `"kind": "Talk page comment"` (or `"Emailed correction"`), the commenter's name, the date and the article it was posted on.
 2. Propose article changes the same way as for pasted material, and apply them once the owner approves. Never post, approve or delete comments yourself.
+
+## Pocket catalogues
+
+Small catalogues known only from a few pictures are sources with a `pocket` object: `year`, `sort` (number for ordering), `blurb`, `article` (the article that tells their story), and optionally `cover` and `pages` (`[[image, caption], …]`). They are listed under "Pocket catalogues" on the Catalogues page, and each source page shows its pictures. Pictures live in `img/pocket/`. The owner decided that flat photos of catalogue pages published in 1930 or earlier may be taken from collector publications, credited in the source's `cite`; anything published after the cutoff stays out until the owner confirms its copyright wasn't renewed (the 1935 *Stanley Tools in Sets* is held back for this reason).
 
 ## Adding a new catalogue
 

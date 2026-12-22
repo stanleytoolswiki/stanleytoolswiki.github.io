@@ -691,7 +691,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('zoom
 addEventListener('hashchange',()=>{route();countView()});
 addEventListener('claude:export',e=>e.detail.setRows('#view',ART.map(a=>({Article:a.title,Kind:a.type,Summary:a.short,Text:plain(a.body)}))));
 
-fetch('wiki.json').then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(m=>fetch(m.file).then(r=>r.json()))).then(cs=>[w,cs])).then(([w,cs])=>{
+// 'no-cache' asks the server whether the data changed (cheap when it hasn't), so new articles show up right after an update
+fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(m=>fetch(m.file,{cache:'no-cache'}).then(r=>r.json()))).then(cs=>[w,cs])).then(([w,cs])=>{
   S=w.sources;ART=w.articles;RD=w.redirects||{};FEAT=w.featured||[];DYK=w.dyk||[];for(const a of ART)byId[a.id]=a;
   (w.catalogues||[]).forEach((m,n)=>{const C=K[m.key]={meta:m,secs:cs[n],byId:{},pageOf:{},list:[]};
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}

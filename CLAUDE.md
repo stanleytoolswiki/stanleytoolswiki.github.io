@@ -124,6 +124,10 @@ An article can carry a `typestudy` object, rendered as an interactive "Identify 
 - Photos: save the owner's photos of real examples as `img/types/<article-id>/<type>.jpg` (about 800 px wide) and set `photo` on the type. Use only photos the owner took or has permission to use.
 - When two type studies disagree, keep one tool, note the disagreement in a `!! Sources differ.` box, and use `"?"` or a list of values where they conflict.
 
+## Main page: featured article and "Did you know"
+
+Both rotate weekly from lists in `wiki.json`. `featured` is a list of `{id, img, alt, text}`: `text` is a short summary in the wiki's markup (`'''bold'''` for the title, `[[links]]`), and every fact in it must already be footnoted in the article itself. `dyk` is a list of one-line facts starting "…that" and ending "?", each linking the article that sources it. The page shows one featured article and four facts a week, the same for every visitor. When an article is finished or a new find comes in, add it to these lists.
+
 ## Tool families and navigation
 
 The main page, Browse and each article's breadcrumb group articles into tool families. The list is `FAMS` near the top of the script in `index.html`: each family has a name, the categories (`cats`) that put an article in it, a picture and a one-line blurb. An article belongs to the first family whose categories it has. When you start a new kind of tool (saws, braces, rules…), give its articles a shared category and add a family for it with a catalogue picture. Articles with a `typestudy` appear automatically under "Identify your tool"; give the type study a `range` such as "1883–1971".

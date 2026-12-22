@@ -141,6 +141,7 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .zclose{position:fixed;top:12px;right:16px;z-index:10;background:#fff;color:#111;border:0;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer}
 .secnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .secnav a{font-weight:600}
+.abody h3.sub{font-size:19px;margin:20px 0 4px}
 .stub{border:1px solid var(--line);border-left:4px solid var(--red);background:var(--zone);padding:12px 16px;max-width:70ch;margin:0 0 18px;font-size:16.5px}
 .stub ul{margin:6px 0;padding-left:20px}
 .ts{clear:both;border:2px solid var(--ink);margin:22px 0;max-width:900px}
@@ -271,6 +272,7 @@ function blocks(body,ctx){
     if(b==='{{typestudy}}')return '<div id="tsbox"></div>';
     if(b.startsWith('!! '))return `<div class="differ"><b>${md(b.slice(3).split('. ')[0],ctx)}.</b> ${md(b.slice(3).split('. ').slice(1).join('. '),ctx)}</div>`;
     const lines=b.split('\n');
+    if(lines[0].startsWith('### ')){const rest=lines.slice(1).join('\n').trim();return `<h3 class="sub">${md(lines[0].slice(4),ctx)}</h3>`+(rest?blocks(rest,ctx):'')}
     if(lines[0].startsWith('## ')){const rest=lines.slice(1).join('\n').trim();return `<h2>${md(lines[0].slice(3),ctx)}</h2>`+(rest?blocks(rest,ctx):'')}
     // group runs of "- " lines into lists, other runs into paragraphs
     let out='',buf=[],list=null;

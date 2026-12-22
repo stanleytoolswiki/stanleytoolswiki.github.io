@@ -480,6 +480,99 @@
       "cite": "Stanley Rule & Level Co. ''Stanley Tools: Standard the World Over''. New Britain, Conn., copyright 1912. A 24-page booklet with covers showing a selection of tools; it refers readers to Catalogue No. 34 for the full line. Scan supplied by the wiki's owner.",
       "added": "2026-12-21",
       "reader": "1912"
+    },
+    "heckel-2017": {
+      "title": "Heckel, \"Stanley Tools In Sets – Pocket Catalogs\" (2017)",
+      "kind": "Magazine article",
+      "cite": "Heckel, David E. \"Stanley Tools In Sets – Pocket Catalogs.\" ''The Gristmill'' (Mid-West Tool Collectors Association), no. 166, March 2017, pp. 24–26.",
+      "added": "2026-12-21"
+    },
+    "wanamaker-2017": {
+      "title": "Wanamaker, \"A Stanley Copper Plated Level, the Rest of the Story\" (2017)",
+      "kind": "Magazine article",
+      "cite": "Wanamaker, George. \"A Stanley Copper Plated Level, the Rest of the Story.\" ''The Gristmill'' (Mid-West Tool Collectors Association), no. 166, March 2017, p. 37.",
+      "added": "2026-12-21"
+    },
+    "lynk-2017": {
+      "title": "Lynk, \"Markings On Model Shop Rules\" (2017)",
+      "kind": "Magazine article",
+      "cite": "Lynk, Scott. \"Markings On Model Shop Rules.\" ''The Gristmill'' (Mid-West Tool Collectors Association), no. 166, March 2017, pp. 27–29.",
+      "added": "2026-12-21"
+    },
+    "thorson-2017": {
+      "title": "Thorson, \"Fall Semi-Annual Meeting Louisville\" (2017)",
+      "kind": "Magazine article",
+      "cite": "Thorson, Larry. \"Fall Semi-Annual Meeting Louisville.\" ''The Gristmill'' (Mid-West Tool Collectors Association), no. 166, March 2017, pp. 6–8. Report of the Mid-West Tool Collectors Association meeting of October 5–8, 2016, including prices from its auction.",
+      "added": "2026-12-21"
+    },
+    "brown-auction-2017": {
+      "title": "Brown Tool Auctions advertisement, March 2017 sale",
+      "kind": "Advertisement",
+      "cite": "Brown Tool Auctions. Advertisement for the 50th International Antique Tool Sale & Auction, Camp Hill, Pa., March 24–25, 2017. ''The Gristmill'' (Mid-West Tool Collectors Association), no. 166, March 2017, p. 44.",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1870": {
+      "title": "Stanley's first pocket catalogue (1870)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. First pocket-sized catalogue, 1870. Title not given in the source that describes it. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1922-cabinets": {
+      "title": "Stanley Tools in Cabinets, Boxes and Sets (1922)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Cabinets, Boxes and Sets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1922-888": {
+      "title": "Stanley Tool Chests No. 888 (1922)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tool Chests No. 888''. Pocket catalogue for the Boy Scouts of America, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1922-chests": {
+      "title": "Stanley Tools in Chests and Cabinets (1922)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Chests and Cabinets''. Pocket catalogue, 1922. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-four-square": {
+      "title": "Stanley Tools – in sets (Four Square, about 1923–24)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools – in sets''. Fold-out pocket catalogue introducing Four Square sets, undated (about 1923–24). Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1923-assortments": {
+      "title": "Stanley Tool Assortments (November 1923)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tool Assortments''. Pocket catalogue, November 1923, with paintings by G. W. Gage. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-pocket-1935-sets": {
+      "title": "Stanley Tools in Sets (1935)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools in Sets''. Fold-out pocket catalogue, 1935. Not seen directly; known through Heckel's article and the photographs in it.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "mwtca-special-2002": {
+      "title": "M-WTCA Special Publication (2002)",
+      "kind": "Collector publication",
+      "cite": "Mid-West Tool Collectors Association. Special Publication sent to members in 2002, reproducing Stanley brochures. Not read directly.",
+      "via": "heckel-2017",
+      "added": "2026-12-21"
+    },
+    "stanley-special-custom-rules": {
+      "title": "Stanley Special and Custom Rules",
+      "kind": "Book",
+      "cite": "''Stanley Special and Custom Rules''. Book on Stanley's special-order and custom rules, cited by Scott Lynk (pp. 112–114). Not read directly.",
+      "via": "lynk-2017",
+      "added": "2026-12-21"
     }
   },
   "articles": [
@@ -545,14 +638,16 @@
       ],
       "img": null,
       "cap": null,
-      "body": "The Stanley Rule & Level Company made hand tools in New Britain, Connecticut, and ran a sales office in New York{{r:stanley-1914|p. 1}}. Its 1914 [[source:stanley-1914|Catalogue No. 34]] covers rules, levels, squares, braces, screw drivers, planes, vises and hammers.\n\nIn January 1892 the company's price list gave its address as New Britain, with warerooms at 29 Chambers Street, New York, and said orders were filled at either{{r:stanley-1892|p. 1}}. That list also offers Stearns ivory rules alongside Stanley's own{{r:stanley-1892|p. 65}}. Its 1907 catalogue says the company had worked under its present name since 1857 and calls it the largest maker in the world in its line{{r:stanley-1907|p. 2}}.\n\n## Stanley and Leonard Bailey\n[[leonard-bailey]] designed planes for Stanley from about 1869 until 1875. The royalty Stanley owed him on the [[stanley-no-13]] led the company to develop the [[stanley-no-113]], and a later buyout brought Bailey's [[bailey-victor-no-20]] into the Stanley line{{r:fb-circular}}.\n\n## The Stanley Works\nThe Stanley Works was a separate New Britain company, founded by Frederick Stanley in 1843. Stanley Rule & Level was founded in 1857 by his cousin Henry Stanley{{r:stanley-history}}. In 1920 the Stanley Works bought Stanley Rule & Level{{r:ct-history}}. Stanley's April 1934 catalogue comes from \"The Stanley Rule & Level Plant, The Stanley Works,\" so the old company name lived on as the name of a plant{{r:stanley-1934|p. title page}}. Counting from the Stanley Works' founding in 1843, 1943 was Stanley's 100th anniversary{{r:fb-23s}}{{r:rosebrook-past}}.\n\nAccording to ConnecticutHistory.org, the success of the Bailey plane let Stanley Rule & Level expand into other hand tools, and by 1900 it was America's largest maker of planes and related tools{{r:ct-history}}.\n\n## World War II\nStanley Works received the Army-Navy \"E\" Award for excellence in war production. The presentation program is dated January 20, 1943{{r:wiki-sbd}}. The [[stanley-no-23s]] shipyard level comes from the same year.\n\n## Selling abroad\nStanley's January 1902 catalogue gives every price in both British sterling and US dollars{{r:stanley-1902|p. 26}}.\n\n## Advertising by numbers\nStanley's early lists print sales claims under the names of its best sellers: over 1,500,000 Bailey planes in 1892 and over 3,000,000 by about 1900{{r:stanley-1892|p. 32}}{{r:stanley-1900|p. 3}}; 20,000 of the [[stanley-odd-jobs|\"Odd Jobs\"]] combination tool, a nickel-plated rule attachment sold at 75 cents{{r:stanley-1892|p. 49}}; and 15,000 of the patent roofing bracket, a spring-steel bracket for holding staging boards on a shingled roof, at $3.00 a dozen{{r:stanley-1892|p. 51}}.\n\n## Packaging\nStanley's regular boxes were pumpkin-colored. For several decades the company also offered tools in holiday packaging, now called [[stanley-christmas-boxes|Christmas boxes]]{{r:fb-xmas}}.\n\n## Tools covered on this wiki\n- [[stanley-no-4]] smooth plane\n- [[stanley-no-13]], [[stanley-no-113]] and [[bailey-victor-no-20|No. 20]] circular planes\n- [[stanley-no-23-level|No. 23]] and [[stanley-no-23s]] levels",
+      "body": "The Stanley Rule & Level Company made hand tools in New Britain, Connecticut, and ran a sales office in New York{{r:stanley-1914|p. 1}}. Its 1914 [[source:stanley-1914|Catalogue No. 34]] covers rules, levels, squares, braces, screw drivers, planes, vises and hammers.\n\nIn January 1892 the company's price list gave its address as New Britain, with warerooms at 29 Chambers Street, New York, and said orders were filled at either{{r:stanley-1892|p. 1}}. That list also offers Stearns ivory rules alongside Stanley's own{{r:stanley-1892|p. 65}}. Its 1907 catalogue says the company had worked under its present name since 1857 and calls it the largest maker in the world in its line{{r:stanley-1907|p. 2}}.\n\n## Stanley and Leonard Bailey\n[[leonard-bailey]] designed planes for Stanley from about 1869 until 1875. The royalty Stanley owed him on the [[stanley-no-13]] led the company to develop the [[stanley-no-113]], and a later buyout brought Bailey's [[bailey-victor-no-20]] into the Stanley line{{r:fb-circular}}.\n\n## The Stanley Works\nThe Stanley Works was a separate New Britain company, founded by Frederick Stanley in 1843. Stanley Rule & Level was founded in 1857 by his cousin Henry Stanley{{r:stanley-history}}. In 1920 the Stanley Works bought Stanley Rule & Level{{r:ct-history}}. Stanley's April 1934 catalogue comes from \"The Stanley Rule & Level Plant, The Stanley Works,\" so the old company name lived on as the name of a plant{{r:stanley-1934|p. title page}}. Counting from the Stanley Works' founding in 1843, 1943 was Stanley's 100th anniversary{{r:fb-23s}}{{r:rosebrook-past}}.\n\nAccording to ConnecticutHistory.org, the success of the Bailey plane let Stanley Rule & Level expand into other hand tools, and by 1900 it was America's largest maker of planes and related tools{{r:ct-history}}.\n\n## World War II\nStanley Works received the Army-Navy \"E\" Award for excellence in war production. The presentation program is dated January 20, 1943{{r:wiki-sbd}}. The [[stanley-no-23s]] shipyard level comes from the same year.\n\n## Selling abroad\nStanley's January 1902 catalogue gives every price in both British sterling and US dollars{{r:stanley-1902|p. 26}}.\n\n## Advertising by numbers\nStanley's early lists print sales claims under the names of its best sellers: over 1,500,000 Bailey planes in 1892 and over 3,000,000 by about 1900{{r:stanley-1892|p. 32}}{{r:stanley-1900|p. 3}}; 20,000 of the [[stanley-odd-jobs|\"Odd Jobs\"]] combination tool, a nickel-plated rule attachment sold at 75 cents{{r:stanley-1892|p. 49}}; and 15,000 of the patent roofing bracket, a spring-steel bracket for holding staging boards on a shingled roof, at $3.00 a dozen{{r:stanley-1892|p. 51}}.\n\n## Packaging\nFrom 1870 to the 1960s Stanley also printed small [[stanley-pocket-catalogues|pocket catalogues]] that it mailed to customers and packed with its tools{{r:heckel-2017|p. 24}}.\n\nStanley's regular boxes were pumpkin-colored. For several decades the company also offered tools in holiday packaging, now called [[stanley-christmas-boxes|Christmas boxes]]{{r:fb-xmas}}.\n\n## Tools covered on this wiki\n- [[stanley-no-4]] smooth plane\n- [[stanley-no-13]], [[stanley-no-113]] and [[bailey-victor-no-20|No. 20]] circular planes\n- [[stanley-no-23-level|No. 23]] and [[stanley-no-23s]] levels",
       "aka": "Stanley, Stanley Works, Stanley Tools, Stanley Rule and Level",
       "cats": [
         "Companies",
         "Stanley history"
       ],
       "see": [
-        "leonard-bailey"
+        "leonard-bailey",
+        "stanley-pocket-catalogues",
+        "stanley-tool-sets"
       ]
     },
     {
@@ -783,7 +878,8 @@
         "Levels"
       ],
       "see": [
-        "declivity-level"
+        "declivity-level",
+        "copper-plated-stanley-tools"
       ]
     },
     {
@@ -832,7 +928,8 @@
         "Stanley history"
       ],
       "see": [
-        "declivity-level"
+        "declivity-level",
+        "copper-plated-stanley-tools"
       ]
     },
     {
@@ -5233,7 +5330,7 @@
           "1914, 1934, about 1958"
         ]
       ],
-      "body": "The Stanley No. 95 trims or smooths the edges and ends of boards for a square fit. A right-angle rest guides the plane, and the cutter works on a skew for an easy shearing cut. Screw holes in the rest let wood blocks of different bevels be attached for angled cuts{{r:stanley-1914|p. 97}}{{r:stanley-1934|p. 89}}.\n\n## In Stanley's catalogues\n- 1902: Not found in the 1902 catalogue excerpt{{r:stanley-1902|p. pp. 26–48}}.\n- 1914: 6 in., ⅞ in. cutter, japanned, $1.15, listed with the router planes{{r:stanley-1914|p. 97}}.\n- 1934: 6 in., ⅞ in. cutter, japanned, $1.80{{r:stanley-1934|p. 89}}.\n- About 1958: 6 in., 1¹⁄₁₆ in. cutter, japanned, $4.65{{r:stanley-1958|p. 47}}.\n\n!! Sources differ. The cutter is ⅞ inch in the 1914 and 1934 catalogues{{r:stanley-1914|p. 97}}{{r:stanley-1934|p. 89}} but 1¹⁄₁₆ inch in the one of about 1958{{r:stanley-1958|p. 47}}. Leach gives the cutter as 1¹⁄₁₆ inches without mentioning a change{{r:leach-bg-11}}.\n\n## Dates and changes\nLeach dates the No. 95 from 1911 to 1961. The sole forms a right angle, with the skewed cutter on one leg and the other acting as a fence; a small lever engaging grooves in the cutter sets the depth. The earliest have the Stanley logo in script below and left of the cutter and U.S.PAT.5.14.12 cast on the back{{r:leach-bg-11}}.\n\n## For collectors\nLeach's points{{r:leach-bg-11}}:\n- A lever cap screw cut too short won't hold the cutter; tightening the slotted screw the cap bears on can help. Lever caps snap and are sometimes repaired.\n- Check for chips and a hairline crack in the arch behind the cutter.\n- Modern bronze reproductions exist, and one maker sells left- and right-hand versions. Stanley made only a right-hand one.\n\n## Further reading\nPatrick Leach's collector notes on these numbers: [https://supertool.com/StanleyBG/stan11.htm Blood and Gore, planes #90 to #100].",
+      "body": "The Stanley No. 95 trims or smooths the edges and ends of boards for a square fit. A right-angle rest guides the plane, and the cutter works on a skew for an easy shearing cut. Screw holes in the rest let wood blocks of different bevels be attached for angled cuts{{r:stanley-1914|p. 97}}{{r:stanley-1934|p. 89}}.\n\n## In Stanley's catalogues\n- 1902: Not found in the 1902 catalogue excerpt{{r:stanley-1902|p. pp. 26–48}}.\n- 1914: 6 in., ⅞ in. cutter, japanned, $1.15, listed with the router planes{{r:stanley-1914|p. 97}}.\n- 1934: 6 in., ⅞ in. cutter, japanned, $1.80{{r:stanley-1934|p. 89}}.\n- About 1958: 6 in., 1¹⁄₁₆ in. cutter, japanned, $4.65{{r:stanley-1958|p. 47}}.\n\n!! Sources differ. The cutter is ⅞ inch in the 1914 and 1934 catalogues{{r:stanley-1914|p. 97}}{{r:stanley-1934|p. 89}} but 1¹⁄₁₆ inch in the one of about 1958{{r:stanley-1958|p. 47}}. Leach gives the cutter as 1¹⁄₁₆ inches without mentioning a change{{r:leach-bg-11}}.\n\n## Dates and changes\nLeach dates the No. 95 from 1911 to 1961. The sole forms a right angle, with the skewed cutter on one leg and the other acting as a fence; a small lever engaging grooves in the cutter sets the depth. The earliest have the Stanley logo in script below and left of the cutter and U.S.PAT.5.14.12 cast on the back{{r:leach-bg-11}}.\n\n## For collectors\nLeach's points{{r:leach-bg-11}}:\n- A lever cap screw cut too short won't hold the cutter; tightening the slotted screw the cap bears on can help. Lever caps snap and are sometimes repaired.\n- Check for chips and a hairline crack in the arch behind the cutter.\n- Modern bronze reproductions exist, and one maker sells left- and right-hand versions. Stanley made only a right-hand one.\n\nOne with the sweetheart logo sold for $80 at the Mid-West Tool Collectors Association's auction in Louisville in October 2016{{r:thorson-2017|p. 8}}.\n\n## Further reading\nPatrick Leach's collector notes on these numbers: [https://supertool.com/StanleyBG/stan11.htm Blood and Gore, planes #90 to #100].",
       "aka": "No. 95, #95, block plane",
       "cats": [
         "Tools",
@@ -7229,7 +7326,7 @@
           "Less common, according to Leach{{r:leach-bg-4}}"
         ]
       ],
-      "body": "The Stanley No. 37 is a jenny plane, a wooden-bottomed transitional plane. Patrick Leach dates it from 1870 to 1923{{r:leach-bg-4}}. His figures for it: 13 in. long, 2⅝ in. cutter, 5 lb{{r:leach-bg-4}}. He counts it among the less common Stanley planes{{r:leach-bg-4}}.\n\n## In Stanley's catalogues\n- 1892: No. 37 \"jenny smooth\", 13 in., 2⅝ in. cutter, $3.00{{r:stanley-1892|p. 35}}.\n- About 1900: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, $3.00{{r:stanley-1900|p. 4}}.\n- 1902: Jenny smooth, 13 in. long, $2.00{{r:stanley-1902|p. 31}}.\n- 1907: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, $2.20{{r:stanley-1907|p. 45}}.\n- 1912: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, 5 lb, $2.20{{r:stanley-1912|p. 5}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan4.htm Blood and Gore, planes #21 to #37].",
+      "body": "The Stanley No. 37 is a jenny plane, a wooden-bottomed transitional plane. Patrick Leach dates it from 1870 to 1923{{r:leach-bg-4}}. His figures for it: 13 in. long, 2⅝ in. cutter, 5 lb{{r:leach-bg-4}}. He counts it among the less common Stanley planes{{r:leach-bg-4}}.\n\n## In Stanley's catalogues\n- 1892: No. 37 \"jenny smooth\", 13 in., 2⅝ in. cutter, $3.00{{r:stanley-1892|p. 35}}.\n- About 1900: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, $3.00{{r:stanley-1900|p. 4}}.\n- 1902: Jenny smooth, 13 in. long, $2.00{{r:stanley-1902|p. 31}}.\n- 1907: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, $2.20{{r:stanley-1907|p. 45}}.\n- 1912: No. 37 jenny smooth, 13 in., 2⅝ in. cutter, 5 lb, $2.20{{r:stanley-1912|p. 5}}.\n\n## For collectors\nOne sold for $75 at the Mid-West Tool Collectors Association's auction in Louisville in October 2016{{r:thorson-2017|p. 8}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan4.htm Blood and Gore, planes #21 to #37].",
       "img": "img/cat/1902-trans-handle.jpg",
       "cap": "Handle smooth plane, pictured with the Nos. 35 to 37, from the 1902 catalogue{{r:stanley-1902|p. 31}}",
       "aka": "No. 37, #37, Jenny plane",
@@ -7878,7 +7975,7 @@
           "10 in. long, various widths, 15¼ lb{{r:leach-bg-8}}"
         ]
       ],
-      "body": "The Stanley No. 55 is a universal combination plane. Patrick Leach dates it from 1897 to 1962{{r:leach-bg-8}}. His figures for it: 10 in. long, various widths, 15¼ lb{{r:leach-bg-8}}.\n\n## In Stanley's catalogues\n- About 1900: No. 55 with 52 tools, bits and so on, nickel-plated, $16.00, the cutters in four cases and the whole outfit in a wooden box. The booklet says an ordinary carpenter can use it for all the work of the so-called fancy planes{{r:stanley-1900|p. 15}}.\n- 1902: With 52 tools, $16.00{{r:stanley-1902|p. 43}}.\n- 1907: No. 55 with 52 tools, $18.00, nickel-plated, cutters in four cases, in a wooden box{{r:stanley-1907|p. 74}}.\n- 1912: No. 55 with 52 cutters, $14.00. The booklet gives its length as 10 in. and weight as 7¾ lb (11 lb with 93 cutters), and says it replaces a full line of 93 fancy wood planes{{r:stanley-1912|p. 12}}.\n- About 1958: With 55 cutters, 15¼ lb, $80.45; handles and fences of rosewood{{r:stanley-1958|p. 48}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan8.htm Blood and Gore, planes #55 to #57].",
+      "body": "The Stanley No. 55 is a universal combination plane. Patrick Leach dates it from 1897 to 1962{{r:leach-bg-8}}. His figures for it: 10 in. long, various widths, 15¼ lb{{r:leach-bg-8}}.\n\n## In Stanley's catalogues\n- About 1900: No. 55 with 52 tools, bits and so on, nickel-plated, $16.00, the cutters in four cases and the whole outfit in a wooden box. The booklet says an ordinary carpenter can use it for all the work of the so-called fancy planes{{r:stanley-1900|p. 15}}.\n- 1902: With 52 tools, $16.00{{r:stanley-1902|p. 43}}.\n- 1907: No. 55 with 52 tools, $18.00, nickel-plated, cutters in four cases, in a wooden box{{r:stanley-1907|p. 74}}.\n- 1912: No. 55 with 52 cutters, $14.00. The booklet gives its length as 10 in. and weight as 7¾ lb (11 lb with 93 cutters), and says it replaces a full line of 93 fancy wood planes{{r:stanley-1912|p. 12}}.\n- About 1958: With 55 cutters, 15¼ lb, $80.45; handles and fences of rosewood{{r:stanley-1958|p. 48}}.\n\n## For collectors\nA No. 55 with five boxes of cutters sold for $220 at the Mid-West Tool Collectors Association's auction in Louisville in October 2016{{r:thorson-2017|p. 8}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan8.htm Blood and Gore, planes #55 to #57].",
       "img": "img/cat/1902-55.jpg",
       "cap": "The universal plane No. 55, from the 1902 catalogue{{r:stanley-1902|p. 43}}",
       "aka": "No. 55, #55, Universal Combination Plane",
@@ -8337,7 +8434,7 @@
           "Less common, according to Leach{{r:leach-bg-10}}"
         ]
       ],
-      "body": "The Stanley No. 72 is a chamfer plane. Patrick Leach dates it from 1886 to 1938{{r:leach-bg-10}}. His figures for it: 9 in. long, 1⅝ in. cutter, 3⅜ lb{{r:leach-bg-10}}. He counts it among the less common Stanley planes{{r:leach-bg-10}}.\n\n## In Stanley's catalogues\n- 1892: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.00{{r:stanley-1892|p. 46}}.\n- About 1900: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.00{{r:stanley-1900|p. 7}}.\n- 1902: 9 in. long, $2.00{{r:stanley-1902|p. 39}}.\n- 1907: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.20{{r:stanley-1907|p. 63}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan10.htm Blood and Gore, planes #71 to #87].",
+      "body": "The Stanley No. 72 is a chamfer plane. Patrick Leach dates it from 1886 to 1938{{r:leach-bg-10}}. His figures for it: 9 in. long, 1⅝ in. cutter, 3⅜ lb{{r:leach-bg-10}}. He counts it among the less common Stanley planes{{r:leach-bg-10}}.\n\n## In Stanley's catalogues\n- 1892: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.00{{r:stanley-1892|p. 46}}.\n- About 1900: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.00{{r:stanley-1900|p. 7}}.\n- 1902: 9 in. long, $2.00{{r:stanley-1902|p. 39}}.\n- 1907: No. 72 chamfer plane, 9 in., 1⅝ in. cutter, $2.20{{r:stanley-1907|p. 63}}.\n\n## For collectors\nBrown Tool Auctions' sale of March 2017 offered a prototype from [[justus-traut|Justus Traut's]] workshop of what became the No. 72, with its original patent papers, along with a Traut scraper attachment that never entered the line{{r:brown-auction-2017}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan10.htm Blood and Gore, planes #71 to #87].",
       "img": "img/cat/1902-72.jpg",
       "cap": "Chamfer plane, pictured with the Nos. 72 and 72½, from the 1902 catalogue{{r:stanley-1902|p. 39}}",
       "aka": "No. 72, #72, Chamfer plane",
@@ -11770,7 +11867,7 @@
           "22 in. long, 2⅜ in. cutter, 8¾ lb{{r:leach-bg-15}}"
         ]
       ],
-      "body": "The Stanley No. 607 is a [[bed-rock-planes|Bed Rock]] jointer. Patrick Leach dates it from 1898 to 1943{{r:leach-bg-15}}. His figures for it: 22 in. long, 2⅜ in. cutter, 8¾ lb{{r:leach-bg-15}}.\n\n## In Stanley's catalogues\n- 1902: 22 in. long, $4.20; No. 607C the same{{r:stanley-1902|p. 26}}.\n- 1907: No. 607 jointer, 22 in., 2⅜ in. cutter, $4.60{{r:stanley-1907|p. 39}}.\n- 1912: No. 607 or 607C, 22 in., 2⅜ in. cutter, 8¾ lb, $4.40{{r:stanley-1912|p. 4}}.\n- 1934: $7.80, corrugated No. 607C $8.20; rosewood handle and knob{{r:stanley-1934|p. 77}}.\n- About 1958: No Bed Rock planes listed{{r:stanley-1958|p. 33–47}}.\n\n## For collectors\nLeach has no notes specific to this size. His general Bed Rock notes, and his checklist for Bailey-pattern planes, are summarized under [[bed-rock-planes]] and [[bailey-planes]]{{r:leach-bg-15}}.\n\n## Versions\n- No. 607C, with a corrugated bottom: made 1898–1935{{r:leach-bg-15}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan15.htm Blood and Gore, planes #602 to #608C].",
+      "body": "The Stanley No. 607 is a [[bed-rock-planes|Bed Rock]] jointer. Patrick Leach dates it from 1898 to 1943{{r:leach-bg-15}}. His figures for it: 22 in. long, 2⅜ in. cutter, 8¾ lb{{r:leach-bg-15}}.\n\n## In Stanley's catalogues\n- 1902: 22 in. long, $4.20; No. 607C the same{{r:stanley-1902|p. 26}}.\n- 1907: No. 607 jointer, 22 in., 2⅜ in. cutter, $4.60{{r:stanley-1907|p. 39}}.\n- 1912: No. 607 or 607C, 22 in., 2⅜ in. cutter, 8¾ lb, $4.40{{r:stanley-1912|p. 4}}.\n- 1934: $7.80, corrugated No. 607C $8.20; rosewood handle and knob{{r:stanley-1934|p. 77}}.\n- About 1958: No Bed Rock planes listed{{r:stanley-1958|p. 33–47}}.\n\n## For collectors\nLeach has no notes specific to this size. His general Bed Rock notes, and his checklist for Bailey-pattern planes, are summarized under [[bed-rock-planes]] and [[bailey-planes]]{{r:leach-bg-15}}.\n\nAt the same October 2016 auction in Louisville, an early No. 607 sold for $95 and one with square sides for $130{{r:thorson-2017|p. 8}}.\n\n## Versions\n- No. 607C, with a corrugated bottom: made 1898–1935{{r:leach-bg-15}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan15.htm Blood and Gore, planes #602 to #608C].",
       "img": "img/cat/1902-br-jack.jpg",
       "cap": "Bed Rock jack plane, pictured with the Nos. 605 to 608, from the 1902 catalogue{{r:stanley-1902|p. 26}}",
       "aka": "No. 607, No. 607C, #607, #607C, Bed Rock jointer",
@@ -11820,7 +11917,7 @@
           "24 in. long, 2⅝ in. cutter, 9¾ lb{{r:leach-bg-15}}"
         ]
       ],
-      "body": "The Stanley No. 608 is a [[bed-rock-planes|Bed Rock]] jointer. Patrick Leach dates it from 1898 to 1940{{r:leach-bg-15}}. His figures for it: 24 in. long, 2⅝ in. cutter, 9¾ lb{{r:leach-bg-15}}.\n\n## In Stanley's catalogues\n- 1902: 24 in. long, $5.00; No. 608C the same{{r:stanley-1902|p. 26}}.\n- 1907: No. 608 jointer, 24 in., 2⅝ in. cutter, $5.50{{r:stanley-1907|p. 39}}.\n- 1912: No. 608 or 608C, 24 in., 2⅝ in. cutter, 9¾ lb, $5.25{{r:stanley-1912|p. 4}}.\n- 1934: $9.30, corrugated No. 608C $9.75; rosewood handle and knob{{r:stanley-1934|p. 77}}.\n- About 1958: No Bed Rock planes listed{{r:stanley-1958|p. 33–47}}.\n\n## For collectors\nLeach has no notes specific to this size. His general Bed Rock notes, and his checklist for Bailey-pattern planes, are summarized under [[bed-rock-planes]] and [[bailey-planes]]{{r:leach-bg-15}}.\n\n## Versions\n- No. 608C, with a corrugated bottom: made 1898–1935{{r:leach-bg-15}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan15.htm Blood and Gore, planes #602 to #608C].",
+      "body": "The Stanley No. 608 is a [[bed-rock-planes|Bed Rock]] jointer. Patrick Leach dates it from 1898 to 1940{{r:leach-bg-15}}. His figures for it: 24 in. long, 2⅝ in. cutter, 9¾ lb{{r:leach-bg-15}}.\n\n## In Stanley's catalogues\n- 1902: 24 in. long, $5.00; No. 608C the same{{r:stanley-1902|p. 26}}.\n- 1907: No. 608 jointer, 24 in., 2⅝ in. cutter, $5.50{{r:stanley-1907|p. 39}}.\n- 1912: No. 608 or 608C, 24 in., 2⅝ in. cutter, 9¾ lb, $5.25{{r:stanley-1912|p. 4}}.\n- 1934: $9.30, corrugated No. 608C $9.75; rosewood handle and knob{{r:stanley-1934|p. 77}}.\n- About 1958: No Bed Rock planes listed{{r:stanley-1958|p. 33–47}}.\n\n## For collectors\nLeach has no notes specific to this size. His general Bed Rock notes, and his checklist for Bailey-pattern planes, are summarized under [[bed-rock-planes]] and [[bailey-planes]]{{r:leach-bg-15}}.\n\nAt the Mid-West Tool Collectors Association's auction in Louisville in October 2016, a No. 608C with square sides sold for $190{{r:thorson-2017|p. 8}}.\n\n## Versions\n- No. 608C, with a corrugated bottom: made 1898–1935{{r:leach-bg-15}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan15.htm Blood and Gore, planes #602 to #608C].",
       "img": "img/cat/1902-br-jack.jpg",
       "cap": "Bed Rock jack plane, pictured with the Nos. 605 to 608, from the 1902 catalogue{{r:stanley-1902|p. 26}}",
       "aka": "No. 608, No. 608C, #608, #608C, Bed Rock jointer",
@@ -12088,6 +12185,205 @@
       ],
       "see": [
         "stanley-rule-and-level"
+      ]
+    },
+    {
+      "id": "stanley-pocket-catalogues",
+      "title": "Stanley pocket catalogues",
+      "type": "Topic",
+      "short": "Small booklets and fold-out brochures Stanley mailed to customers and packed with its tools, 1870 to the 1960s",
+      "info": [
+        [
+          "Publisher",
+          "[[stanley-rule-and-level|Stanley Rule & Level]]"
+        ],
+        [
+          "Issued",
+          "1870 to the 1960s{{r:heckel-2017|p. 24}}"
+        ],
+        [
+          "Size",
+          "About 3½ × 6½ in.{{r:heckel-2017|p. 24}}"
+        ],
+        [
+          "Forms",
+          "Booklets and fold-out brochures{{r:heckel-2017|p. 24}}"
+        ]
+      ],
+      "img": null,
+      "cap": "",
+      "body": "Stanley's pocket catalogues were small printed booklets and fold-out brochures, usually about 3½ by 6½ inches. They were cheap to mail to anyone who wrote in, and Stanley also packed them in the shipping boxes of many of its tools. The first appeared in 1870, soon after Stanley took on [[leonard-bailey|Leonard Bailey's]] bench planes, and the company kept producing them into the 1960s{{r:heckel-2017|p. 24}}. Alongside the big trade catalogues such as the [[source:stanley-1914|Catalogue No. 34]], they are a good record of how Stanley sold its tools to ordinary buyers.\n\nDavid E. Heckel's 2017 article for the Mid-West Tool Collectors Association traces the pocket catalogues Stanley issued for its [[stanley-tool-sets|tool sets]], from the first walnut cabinets of 1922 to the last small set catalogue of 1935{{r:heckel-2017|p. 24–26}}. This article describes each one from his account and the catalogue pages photographed in it.\n\n## The pocket catalogues for tool sets\n### 1870: the first pocket catalogue\nStanley's first pocket-sized catalogue came out in 1870, among the company's first catalogues of any kind{{r:stanley-pocket-1870}}{{r:heckel-2017|p. 24}}. Heckel doesn't give its title.\n\n### 1922: Stanley Tools in Cabinets, Boxes and Sets\nThe first of three set catalogues of 1922 listed five cabinets and boxes made of black walnut, which Heckel calls the first tool sets Stanley offered for sale. They were expensive: the No. 850 cabinet with 50 tools cost $95.00, and even the No. 801 box with 15 tools was $20.00{{r:stanley-pocket-1922-cabinets}}{{r:heckel-2017|p. 24}}. The page shown for the No. 850 describes a walnut cabinet 29 inches high, 25 wide and 8½ deep, weighing 72 pounds, with panelled doors on brass-plated hinges, a lock and key, carrying handles on the sides, and a drawer at the bottom divided for small tools, nails and screws{{r:heckel-2017|p. 24}}. Stanley made the walnut boxes only in 1922 and switched to oak in 1923{{r:heckel-2017|p. 24}}.\n\n### 1922: Stanley Tool Chests No. 888\nThe second 1922 catalogue was aimed at boys in the Boy Scouts of America, and showed boys making and mending things. The No. 888 chest came in four assortments, A to D, from $35.00 down to $15.00; Heckel thinks that put them beyond many boys{{r:stanley-pocket-1922-888}}{{r:heckel-2017|p. 24}}. The pages pictured show Assortment A with 22 tools at $35.00 and Assortment C with 12 tools at $15.00, under the heading \"These Tool Chests are produced for the Boy Scouts of America\"{{r:heckel-2017|p. 24}}. Heckel calls this catalogue very scarce{{r:heckel-2017|p. 25}}.\n\n### 1922: Stanley Tools in Chests and Cabinets\nThe third 1922 catalogue showed five of the cheaper sets. The chests and the cabinet were wood and the box was a fibre material, but Heckel notes they still held Stanley's better-quality tools{{r:stanley-pocket-1922-chests}}{{r:heckel-2017|p. 25}}. The chests pictured are wooden, finished in a dark Mission stain{{r:heckel-2017|p. 25}}.\n\n### About 1923–24: Stanley Tools – in sets\nThis catalogue introduced the [[stanley-four-square|Four Square]] line. It listed 16 sets, five of them Four Square, and unfolded into a 10½ × 12½ inch sheet instead of a booklet. Some sets were printed in full colour, and six came packed in cardboard boxes with a plan for making your own tool chest{{r:stanley-pocket-four-square}}{{r:heckel-2017|p. 25}}. Heckel gives no printed date; he describes it with the launch of Four Square, developed in 1923 and first sold in 1924{{r:heckel-2017|p. 25}}. The Mid-West Tool Collectors Association reprinted it among the brochures in a special publication sent to members in 2002{{r:mwtca-special-2002}}{{r:heckel-2017|p. 25}}.\n\n### November 1923: Stanley Tool Assortments\nThis catalogue was illustrated with paintings by the artist G. W. Gage, showing a homeowner in a jacket, or a vest and tie, making things for his house. Stanley also sold the same pictures as six advertising posters on heavy board, for hardware stores to display beside the sets{{r:stanley-pocket-1923-assortments}}{{r:heckel-2017|p. 25–26}}. One poster pictured in the article is headed \"Pals\" over \"Stanley Tools in Chests\"{{r:heckel-2017|p. 26}}.\n\n### 1935: Stanley Tools in Sets\nThe last small set catalogue came out in 1935. Its cover carries \"The Tool Box of America\" logo, which Stanley began using in 1934, and it folds out to 10½ × 12½ inches. It offered Stanley's first metal tool boxes, and two sets with the new numbered Four Square tools of 1935{{r:stanley-pocket-1935-sets}}{{r:heckel-2017|p. 26}}. Its pages, headed \"Stanley Tools in Sets – for Pleasure and Profit\" and \"A Stanley Tool Chest – The Ideal Gift\", list{{r:heckel-2017|p. 26}}:\n- No. 881, 9 tools, $5.00, and No. 880, 14 tools, $8.00, in wooden chests\n- In metal boxes: No. 882, 9 tools, $5.60; No. 882A, 10 tools, $6.00; No. 882AB, 15 tools, $8.00\n- No. 876, 14 tools, $10.00, and No. 875, 25 tools, $15.00\n\nAfter 1935, Stanley showed its tool sets in the regular No. 34 catalogues instead, for about the next 40 years{{r:heckel-2017|p. 26}}.\n\n## For collectors\nHeckel singles out the No. 888 Boy Scout catalogue as very scarce{{r:heckel-2017|p. 25}}.",
+      "aka": "pocket catalog pocket catalogs brochure booklet tool sets Stanley Tools in Sets Cabinets Boxes and Sets Tool Chests No. 888 Boy Scouts Tool Assortments Gage posters Tool Box of America",
+      "cats": [
+        "Topics",
+        "Stanley history",
+        "Catalogues"
+      ],
+      "see": [
+        "stanley-tool-sets",
+        "stanley-four-square",
+        "stanley-rule-and-level"
+      ],
+      "needs": [
+        "Photos or scans of each pocket catalogue (owner's own or with permission)",
+        "The title and contents of the 1870 pocket catalogue",
+        "Pocket catalogues for tools other than sets, 1870s–1960s"
+      ]
+    },
+    {
+      "id": "stanley-tool-sets",
+      "title": "Stanley tool sets",
+      "type": "Topic",
+      "short": "Cabinets, chests and boxes of Stanley tools sold as sets, from 1922",
+      "info": [
+        [
+          "Maker",
+          "[[stanley-rule-and-level|Stanley]]"
+        ],
+        [
+          "First sold",
+          "1922{{r:heckel-2017|p. 24}}"
+        ],
+        [
+          "Catalogues",
+          "[[stanley-pocket-catalogues|Pocket catalogues]], then the No. 34 catalogues{{r:heckel-2017|p. 24–26}}"
+        ],
+        [
+          "Materials",
+          "Black walnut (1922), then oak, wood, fibre and from 1935 metal{{r:heckel-2017|p. 24–26}}"
+        ]
+      ],
+      "img": null,
+      "cap": "",
+      "body": "Stanley sold assortments of its tools in cabinets, chests and boxes from 1922, according to David E. Heckel, who calls the walnut cabinets of that year the first tool sets Stanley offered{{r:heckel-2017|p. 24}}. The sets were advertised in a run of [[stanley-pocket-catalogues|pocket catalogues]] until 1935, and after that in the regular No. 34 catalogues{{r:heckel-2017|p. 24–26}}.\n\n## The first sets, 1922\nThe 1922 sets came in black walnut and were costly. The No. 850 cabinet with 50 tools was $95.00, and the No. 801 box with 15 tools $20.00{{r:heckel-2017|p. 24}}. Heckel sets the price against wages of the time: about $30.61 a week for a skilled worker and $22.45 for an unskilled one{{r:heckel-2017|p. 24}}. Walnut lasted only that year; from 1923 the boxes were oak{{r:heckel-2017|p. 24}}.\n\nThe same year Stanley made the No. 888 tool chests for the Boy Scouts of America, in assortments A to D from $35.00 down to $15.00, and a range of cheaper chests in wood and a box in fibre, still filled with its better tools{{r:heckel-2017|p. 24–25}}.\n\n## Four Square sets, 1923–24\nThe [[stanley-four-square|Four Square]] line, aimed at homeowners, came with five sets of its own among the 16 in the catalogue that introduced it. Six of the sets came in cardboard boxes with a plan for building a tool chest{{r:heckel-2017|p. 25}}.\n\n## Selling the sets\nFor the November 1923 catalogue Stanley used paintings by G. W. Gage of men making things at home, and sold the same pictures to hardware stores as six display posters{{r:heckel-2017|p. 25–26}}.\n\n## Metal boxes, 1935\nThe 1935 catalogue offered Stanley's first metal tool boxes, the Nos. 882, 882A and 882AB with 9, 10 and 15 tools at $5.60, $6.00 and $8.00, beside wooden chests from the 9-tool No. 881 at $5.00 to the 25-tool No. 875 at $15.00{{r:heckel-2017|p. 26}}.",
+      "aka": "tool chest tool cabinet tool box set No. 850 No. 801 No. 888 Boy Scouts No. 875 No. 876 No. 880 No. 881 No. 882 882A 882AB walnut oak metal box",
+      "cats": [
+        "Topics",
+        "Stanley history",
+        "Tool sets"
+      ],
+      "see": [
+        "stanley-pocket-catalogues",
+        "stanley-four-square",
+        "stanley-christmas-boxes"
+      ],
+      "needs": [
+        "Contents lists for each set from the catalogues",
+        "Sets in the No. 34 catalogues, 1934–1970s",
+        "Photos of real sets"
+      ]
+    },
+    {
+      "id": "stanley-four-square",
+      "title": "Stanley Four Square",
+      "type": "Topic",
+      "short": "Stanley's line of tools for homeowners, launched in the 1920s",
+      "info": [
+        [
+          "Maker",
+          "[[stanley-rule-and-level|Stanley]]"
+        ],
+        [
+          "Developed",
+          "1923{{r:heckel-2017|p. 25}}"
+        ],
+        [
+          "First sold",
+          "1924{{r:heckel-2017|p. 25}}"
+        ],
+        [
+          "Market",
+          "Homeowners and do-it-yourselfers{{r:heckel-2017|p. 25}}"
+        ]
+      ],
+      "img": null,
+      "cap": "",
+      "body": "Four Square was a line of Stanley tools developed in 1923 for homeowners and the do-it-yourself market, and first sold to them in 1924{{r:heckel-2017|p. 25}}. The pocket catalogue that introduced it, ''Stanley Tools – in sets'', offered five Four Square sets among 16 [[stanley-tool-sets|tool sets]]{{r:heckel-2017|p. 25}}. In 1935 Stanley brought out new numbered Four Square tools, two sets of which appear in that year's ''Stanley Tools in Sets'' catalogue{{r:heckel-2017|p. 26}}.",
+      "aka": "4 Square Four-Square FOUR SQUARE household tools homeowner do it yourself",
+      "cats": [
+        "Topics",
+        "Stanley history"
+      ],
+      "see": [
+        "stanley-tool-sets",
+        "stanley-pocket-catalogues"
+      ],
+      "needs": [
+        "Which tools were in the Four Square line, with numbers and dates",
+        "How Four Square tools are marked",
+        "Catalogue listings"
+      ]
+    },
+    {
+      "id": "copper-plated-stanley-tools",
+      "title": "Copper-plated Stanley tools",
+      "type": "Topic",
+      "short": "Levels and plane parts found with a bare copper finish, probably from around the Second World War",
+      "info": [
+        [
+          "Maker",
+          "[[stanley-rule-and-level|Stanley]]"
+        ],
+        [
+          "Known examples",
+          "No. 37G levels; parts of a No. 92 and a No. 45{{r:wanamaker-2017|p. 37}}"
+        ],
+        [
+          "Period",
+          "Around the Second World War{{r:wanamaker-2017|p. 37}}"
+        ]
+      ],
+      "img": null,
+      "cap": "",
+      "body": "A few Stanley levels and plane parts turn up with a bare copper finish instead of nickel. George Wanamaker, who had collected Stanley tools for 40 years without noticing one, bought a 24-inch copper-plated level at the Mid-West Tool Collectors Association meeting in Louisville in October 2016 and set out to explain it{{r:wanamaker-2017|p. 37}}.\n\n## The No. 37G level\nApart from its vials, vial holders and screws, Wanamaker's level is copper-plated all over. The vial covers are blued sheet metal, and the centre one is marked No. 37G and Made in U.S.A. In the catalogues the No. 37G is a plumb and level with covered vials and a nickel-plated finish. The previous owner told him he had seen copper-plated 37G levels in five lengths{{r:wanamaker-2017|p. 37}}. He also said that [[source:walter|John Walter's guide]] mentions, under the No. 36 level, that Stanley made some copper-plated levels around the Second World War{{r:walter}}{{r:wanamaker-2017|p. 37}}.\n\nWanamaker also found online a [[stanley-no-92|No. 92]] shoulder plane with several copper-plated parts, and a report of a [[stanley-no-45|No. 45]] with copper-plated parts{{r:wanamaker-2017|p. 37}}.\n\n## Wanamaker's explanation\nStanley plated iron parts with copper before nickel, because nickel holds better on copper than on bare iron. Wanamaker believes the copper-plated tools are ordinary nickel-finish tools whose plating stopped halfway: they had their copper coat when the United States entered the war, nickel became a war material, and Stanley sold them as they were. Copper was soon restricted too, so only parts plated before the war would have it, and during the war most plated finishes gave way to bluing. That, he says, is why they are so scarce, and why the finish was neither an experiment nor a cheap option{{r:wanamaker-2017|p. 37}}.\n\nHe points out that the level has no letter for copper, while Stanley did make at least one tool sold with a copper finish, the No. 100C framing square, whose C marks the copper version of the steel No. 100{{r:wanamaker-2017|p. 37}}.\n\nThis is one collector's explanation, and he asks for comments from anyone with more information{{r:wanamaker-2017|p. 37}}.\n\n## For collectors\nA copper finish on a tool catalogued as nickel-plated is not necessarily a later replating. On Wanamaker's account it may be an unfinished wartime tool{{r:wanamaker-2017|p. 37}}.",
+      "aka": "copper plated copper plating copper finish No. 37G level No. 36 level World War II wartime nickel No. 100C framing square",
+      "cats": [
+        "Topics",
+        "Levels",
+        "Stanley history",
+        "World War II"
+      ],
+      "see": [
+        "stanley-no-23s",
+        "stanley-no-23-level",
+        "bailey-planes"
+      ],
+      "needs": [
+        "Catalogue entries for the No. 37G level",
+        "Photos of copper-plated examples",
+        "Other tools found with copper plating"
+      ]
+    },
+    {
+      "id": "stanley-model-shop-rules",
+      "title": "Stanley model shop rules",
+      "type": "Topic",
+      "short": "Rules kept in Stanley's model shop as samples and for research, and how to recognize them",
+      "info": [
+        [
+          "Maker",
+          "[[stanley-rule-and-level|Stanley]]"
+        ],
+        [
+          "Markings",
+          "Tags, India ink, or engraving on the joint{{r:lynk-2017|p. 27}}"
+        ]
+      ],
+      "img": null,
+      "cap": "",
+      "body": "Stanley kept examples of rules in a model shop, as samples, special orders and objects of study. Other departments could borrow them: a storage record card for the model shop says a record of loans is on its back. Scott Lynk, who researches Stanley's special and custom rules, describes three ways to recognize a model shop rule: a tag, writing in India ink, or engraving on the brass joint{{r:lynk-2017|p. 27–28}}.\n\n## Model shop tags\nThe tag is the commonest mark. Lynk has found these kinds, and dates them roughly{{r:lynk-2017|p. 27}}:\n- A tag marked Department 11: about 1900 to 1920.\n- \"Must be returned to Dept. 58 Stanley Tools\": about the 1920s to 1930s. One such tag carries the name A. L. Stowell on the back, a name Lynk has seen on several tags.\n- White and green tags saying to return the rule to the Stanley Rule and Level Engineering Department: about the 1940s.\n- A tag asking for return to the Stanley Tools Research and Product Engineering Department, which Lynk dates from the late 1800s to the 1900s.\n\n## India ink\nSome rules have numbers written on them in black India ink{{r:lynk-2017|p. 28}}. Examples Lynk gives:\n- A button caliper marked \"Special\" 625 Sample, and a cork measure marked Model No. 3839, metric on the back for finding the centre of a cork.\n- \"S.O./A/9098/10/4/15\": S.O. means special order, 9098 is the model shop entry number and 10/4/15 the date it was entered. On every special-order rule he has seen, the letter is A or B, and he doesn't know what they mean.\n- A rule dated January 6, 1904 with storage number 1235, and standard catalogue rules dated 9/22/36 on the back; he has seen about a dozen of these.\n\n## Engraved joints\nLynk has recorded three rules with engraving on the brass joint, among them a No. 36½ model dated 2/21/36, which is described further in ''Stanley Special and Custom Rules''{{r:stanley-special-custom-rules|pp. 112–114}}{{r:lynk-2017|p. 28}}.\n\n## Other makers' rules\nThe model shop also held rules by other makers with model shop numbers: an E. A. Stearns No. 28, a Lufkin No. 762 (the same as Stanley's No. 70), an Upson Nut Co. No. 53 and a Stevens & Co. No. 42½. Lynk believes Stanley kept them to compare and study{{r:lynk-2017|p. 28}}.\n\n## A very early example\nLynk, John Hartness and Bill Youart believe a log cane marked 92/A/75 in black ink is a very early model shop rule, perhaps from 1875. It is marked Stanley Rule and Level in small early block letters but has no model number, and it differs from the standard No. 48½ cane, including its Doyle scale{{r:lynk-2017|p. 29}}.\n\nLynk notes his research may not be complete and welcomes more information{{r:lynk-2017|p. 29}}.",
+      "aka": "model shop rule tag Dept. 58 Department 11 engineering department special order sample India ink Stowell log cane 92/A/75",
+      "cats": [
+        "Topics",
+        "Rules",
+        "Stanley history"
+      ],
+      "see": [
+        "stanley-rule-and-level"
+      ],
+      "needs": [
+        "Photos of model shop tags (owner's own or with permission)",
+        "Stanley's standard rule numbers mentioned here, as articles"
       ]
     }
   ],
@@ -12474,6 +12770,10 @@
     "…that Stanley's 1912 booklet said one [[stanley-no-55-plane|No. 55]] could replace a full line of 93 fancy wood planes?",
     "…that the [[stanley-odd-jobs|Odd Jobs]] was sold as \"Ten Tools in One\" for 75 cents?",
     "…that Stanley's 1907 catalogue told buyers to recognize a genuine [[bed-rock-planes|Bed Rock]] plane \"by the Cap\"?",
-    "…that in 1907 Stanley asked anyone ordering a frog for a [[bailey-planes|Bailey plane]] to say whether the plane was the old or the new style?"
+    "…that in 1907 Stanley asked anyone ordering a frog for a [[bailey-planes|Bailey plane]] to say whether the plane was the old or the new style?",
+    "…that Stanley's first tool sets, in 1922, came in black walnut, and the 50-tool [[stanley-tool-sets|No. 850 cabinet]] cost $95?",
+    "…that in 1922 Stanley made [[stanley-tool-sets|tool chests]] for the Boy Scouts of America, from $15 to $35?",
+    "…that a collector thinks Stanley's rare [[copper-plated-stanley-tools|copper-plated levels]] are nickel-plated levels left unfinished when nickel went to war?",
+    "…that Stanley's model shop lent out sample rules to other departments, and kept rivals' rules for study? ([[stanley-model-shop-rules|more]])"
   ]
 }

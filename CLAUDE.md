@@ -2,7 +2,7 @@
 
 This repository is a Wikipedia-style encyclopedia of antique hand tools. It is a static site: `index.html` renders everything from two data files. GitHub Pages serves the repository as-is, so there is no build step.
 
-The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the live site is https://stanleytoolswiki.github.io/. Commits go out as "Stanley Tools Wiki" <stanleytoolswiki@gmail.com> through the `stanleytoolswiki` GitHub account, set in this repository's local git config. Never commit or push under any other name, email or account.
+The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the live site is https://stanleytoolswiki.com/ (a Porkbun domain; its DNS points at GitHub Pages, and the `CNAME` file in the repository names the domain, so keep that file). The old address https://stanleytoolswiki.github.io/ redirects there. Commits go out as "Stanley Tools Wiki" <stanleytoolswiki@gmail.com> through the `stanleytoolswiki` GitHub account, set in this repository's local git config. Never commit or push under any other name, email or account.
 
 ## Working in Claude Code
 - Preview the site locally with `python3 -m http.server 8000` in this folder, then open http://localhost:8000. Opening `index.html` directly from disk won't load the data files.

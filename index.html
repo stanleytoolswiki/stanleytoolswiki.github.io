@@ -219,6 +219,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
+const SITE_VERSION=2;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -711,6 +712,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#view',ART.map(a=>({Articl
 
 // 'no-cache' asks the server whether the data changed (cheap when it hasn't), so new articles show up right after an update
 fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(m=>fetch(m.file,{cache:'no-cache'}).then(r=>r.json()))).then(cs=>[w,cs])).then(([w,cs])=>{
+  // if the browser kept an older copy of this page, reload once to get the new one (bump SITE_VERSION here and site_version in wiki.json together)
+  if((w.site_version||0)>SITE_VERSION&&!sessionStorage.getItem('reloaded-'+w.site_version)){sessionStorage.setItem('reloaded-'+w.site_version,'1');location.reload();return}
   S=w.sources;ART=w.articles;RD=w.redirects||{};FEAT=w.featured||[];DYK=w.dyk||[];for(const a of ART)byId[a.id]=a;
   (w.catalogues||[]).forEach((m,n)=>{const C=K[m.key]={meta:m,secs:cs[n],byId:{},pageOf:{},list:[]};
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}

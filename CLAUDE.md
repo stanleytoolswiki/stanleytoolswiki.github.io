@@ -102,6 +102,8 @@ Readers without a GitHub account use the "Email a correction" link at the foot o
 
 giscus setup: Discussions is on for this repository, and `config.js` uses the built-in **Announcements** category (announcement type, so only maintainers and the giscus app start threads; GitHub's API can't create categories). The repo ID and category ID are filled in. The giscus app (github.com/apps/giscus) must be installed on this repository for Talk pages to work.
 
+After changing `index.html`, raise `SITE_VERSION` near the top of its script and `site_version` at the top of `wiki.json` to the same new number: browsers holding an older copy of the page then reload it once by themselves.
+
 After changing `config.js`, bump the `?v=` date on its `<script>` tag in `index.html` so browsers don't keep the old copy (GitHub Pages lets them cache it for 10 minutes).
 
 When the owner pastes in Talk page comments or emailed corrections, or asks you to check the Talk pages (read them with the `gh` CLI):

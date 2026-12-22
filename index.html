@@ -429,7 +429,7 @@ function catSection(k,c){
   const rel=ART.filter(a=>{const m=JSON.stringify(a).match(rx)||[];return m.some(x=>(x.match(/\d+/g)||[]).some(n=>+n>=lo&&+n<=hi))});
   const others=CATKEYS.filter(x=>x!==k&&K[x].byId[c.id]);
   V.innerHTML=`<div class="crumb"><a href="#sources">Sources</a> › <a href="#source-${src}">${esc(C.meta.title)}</a></div>
-   <h1 class="atitle">${esc(c.title)}</h1><p class="short">${esc(C.meta.title)} · page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}</p>
+   <h1 class="atitle">${esc(c.title)}</h1><p class="short">${esc(C.meta.title)}${lo?` · page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}`:''}</p>
    <p style="max-width:70ch">${esc(c.intro)}</p>
    ${rel.length?`<p><b>Wiki articles drawing on these pages:</b> ${rel.map(a=>`<a href="#${a.id}">${esc(a.title)}</a>`).join(' · ')}</p>`:''}
    ${others.length?`<p><b>Same section in other catalogues:</b> ${others.map(x=>`<a href="#c${x}-${c.id}">${esc(K[x].meta.title)}</a>`).join(' · ')}</p>`:''}
@@ -534,7 +534,7 @@ function buildIdx(){
   IDX=ART.map(a=>({kind:'Article',label:famOf(a).name+(a.typestudy?' · identify':''),href:a.id,title:a.title,sub:a.short,t:norm(a.title),h:norm(a.title)+' '+norm(a.aka),b:norm(plain(a.body+' '+a.info.map(r=>r.join(' ')).join(' '))),raw:plain(a.body)}))
    .concat(Object.entries(RD).filter(([k,r])=>byId[r.to]).map(([k,r])=>({kind:'Article',label:'→ '+byId[r.to].title,href:k,title:r.title,sub:r.note||'See '+byId[r.to].title,t:norm(r.title),h:norm(r.title),b:'',raw:r.note||''})))
    .concat(Object.entries(S).map(([k,s])=>({kind:'Source',href:'source-'+k,title:s.title,sub:s.kind,t:norm(s.title),h:norm(s.cite),b:'',raw:''})))
-   .concat(CATKEYS.flatMap(k=>K[k].secs.map(c=>({kind:k+' catalogue',href:'c'+k+'-'+c.id,title:c.title,sub:'Pages '+c.pp.join('–'),t:norm(c.title),h:norm(c.title+' '+c.aka+' '+c.models.join(' ')),b:norm(c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')),raw:c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')}))));
+   .concat(CATKEYS.flatMap(k=>K[k].secs.map(c=>({kind:k+' catalogue',href:'c'+k+'-'+c.id,title:c.title,sub:c.pp[0]?'Pages '+c.pp.join('–'):'',t:norm(c.title),h:norm(c.title+' '+c.aka+' '+c.models.join(' ')),b:norm(c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')),raw:c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')}))));
 }
 const esc_re=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function termRx(w){

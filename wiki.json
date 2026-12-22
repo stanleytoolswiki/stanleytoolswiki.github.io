@@ -1,6 +1,59 @@
 {
   "catalogues": [
     {
+      "key": "1892",
+      "source": "stanley-1892",
+      "file": "catalogue-1892.json",
+      "title": "Stanley Rule & Level Co. price list (January 1892)",
+      "pre": "p1892",
+      "img": "img/c1892/s{i:2}.jpg",
+      "per": 4,
+      "ar": "576/900",
+      "note": "The January 1892 price list and illustrated catalogue, 65 printed pages with covers and a dealers' discount sheet. Scanned by Google from a 1972 reprint; a few pages carry Google's mark."
+    },
+    {
+      "key": "1900",
+      "source": "stanley-1900",
+      "file": "catalogue-1900.json",
+      "title": "Improved Labor-Saving Carpenters' Tools (about 1900)",
+      "pre": "p1900",
+      "img": "img/c1900/s{i:2}.jpg",
+      "per": 4,
+      "ar": "514/900",
+      "note": "A 20-page pocket booklet of planes and other carpenters' tools. Undated and unnumbered: page numbers here count from the front cover."
+    },
+    {
+      "key": "1902",
+      "source": "stanley-1902",
+      "file": "catalogue-1902.json",
+      "title": "Stanley Catalogue No. 28 (1902)",
+      "pre": "p1902",
+      "img": "img/c1902/p{i:2}.jpg",
+      "note": "An excerpt: catalogue pages 26–48, mostly planes. Page 45 is missing."
+    },
+    {
+      "key": "1907",
+      "source": "stanley-1907",
+      "file": "catalogue-1907.json",
+      "title": "Stanley Catalogue No. 34, 2nd edition (1907)",
+      "pre": "p1907",
+      "img": "img/c1907/s{i:2}.jpg",
+      "per": 4,
+      "ar": "564/900",
+      "note": "The full 1907 catalogue, 144 printed pages with covers, from rules and levels through planes, braces and mitre boxes to reference tables. No pages missing."
+    },
+    {
+      "key": "1912",
+      "source": "stanley-1912",
+      "file": "catalogue-1912.json",
+      "title": "Stanley Tools: Standard the World Over (1912 booklet)",
+      "pre": "p1912",
+      "img": "img/c1912/s{i:2}.jpg",
+      "per": 4,
+      "ar": "514/900",
+      "note": "A 24-page booklet, copyright 1912, showing a selection of Stanley tools."
+    },
+    {
       "key": "1914",
       "source": "stanley-1914",
       "file": "articles.json",
@@ -8,17 +61,6 @@
       "pre": "page",
       "img": "img/p{i:3}.jpg",
       "note": "The complete catalogue, 144 pages."
-    },
-    {
-      "key": "1958",
-      "source": "stanley-1958",
-      "file": "catalogue-1958.json",
-      "title": "Stanley Catalog No. 34 (about 1958)",
-      "pre": "p1958",
-      "img": "img/c1958/s{i:2}.jpg",
-      "per": 4,
-      "ar": "639/905",
-      "note": "A post-war Catalog No. 34 from Stanley Tools, Division of The Stanley Works, dated about 1958. 228 pages, with no pages missing. Page text was read by machine from the scan and has errors; the page images are the authority."
     },
     {
       "key": "1934",
@@ -32,13 +74,15 @@
       "note": "The 1929 catalogue (Catalogue No. 34, The Stanley Works) as reissued in April 1934, with a lettered supplement of new tools at the front. About 220 pages; pages 18–19 are missing from the scan."
     },
     {
-      "key": "1902",
-      "source": "stanley-1902",
-      "file": "catalogue-1902.json",
-      "title": "Stanley Catalogue No. 28 (1902)",
-      "pre": "p1902",
-      "img": "img/c1902/p{i:2}.jpg",
-      "note": "An excerpt: catalogue pages 26–48, mostly planes. Page 45 is missing."
+      "key": "1958",
+      "source": "stanley-1958",
+      "file": "catalogue-1958.json",
+      "title": "Stanley Catalog No. 34 (about 1958)",
+      "pre": "p1958",
+      "img": "img/c1958/s{i:2}.jpg",
+      "per": 4,
+      "ar": "639/905",
+      "note": "A post-war Catalog No. 34 from Stanley Tools, Division of The Stanley Works, dated about 1958. 228 pages, with no pages missing. Page text was read by machine from the scan and has errors; the page images are the authority."
     }
   ],
   "sources": {
@@ -408,6 +452,34 @@
       "cite": "Leach, Patrick. \"Patrick's Blood and Gore: Planes #602 to #608C.\" The Superior Works, www.supertool.com. Retrieved December 2026. Leach offers it free for educational use, with credit to him and www.supertool.com.",
       "url": "https://supertool.com/StanleyBG/stan15.htm",
       "added": "2026-12-21"
+    },
+    "stanley-1892": {
+      "title": "Stanley Rule & Level Co. price list (January 1892)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Price List of U. S. Standard Boxwood and Ivory Rules, Plumbs and Levels, Try Squares, Bevels, Gauges, Mallets, Iron and Wood Adjustable Planes, Spoke Shaves, Screw Drivers, Awl Hafts, Handles, &c.'' New Britain, Conn., January 1892, with a discount sheet dated January 1, 1892. Known here through the July 1972 reprint by H. C. Maddocks, Jr., West Boylston, Mass., as digitized by Google from an Indiana University Libraries copy. Printed pages 1–65 with covers; the reprinter's added pages and Google's notice pages are left out.",
+      "added": "2026-12-21",
+      "reader": "1892"
+    },
+    "stanley-1900": {
+      "title": "Improved Labor-Saving Carpenters' Tools (about 1900)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Improved Labor-Saving Carpenters' Tools, Including Bailey's Adjustable Planes''. New Britain, Conn. Undated 20-page pocket booklet; the year 1900 comes from the scan's file name. Its pages are unnumbered and are counted here from the front cover. Scan supplied by the wiki's owner.",
+      "added": "2026-12-21",
+      "reader": "1900"
+    },
+    "stanley-1907": {
+      "title": "Stanley Catalogue No. 34, 2nd edition (1907)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Catalogue No. 34'' (2nd edition), ''A Mechanic's Reference Book''. New Britain, Conn., 1907. 144 printed pages with covers. This copy carries the stamp of Daniel Rinehart, hardware dealer, Waynesboro, Pa. Scan supplied by the wiki's owner.",
+      "added": "2026-12-21",
+      "reader": "1907"
+    },
+    "stanley-1912": {
+      "title": "Stanley Tools: Standard the World Over (1912 booklet)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Stanley Tools: Standard the World Over''. New Britain, Conn., copyright 1912. A 24-page booklet with covers showing a selection of tools; it refers readers to Catalogue No. 34 for the full line. Scan supplied by the wiki's owner.",
+      "added": "2026-12-21",
+      "reader": "1912"
     }
   },
   "articles": [

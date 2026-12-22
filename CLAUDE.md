@@ -20,7 +20,7 @@ The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the
 - `wiki.json` → `redirects` maps other model numbers to the article that covers them (see House rules).
 - `img/cat/` holds catalogue figures cropped for article infoboxes.
 - `img/` holds the 1914 page scans (`p001.jpg` to `p144.jpg`), other catalogues' scans in their own folders (`img/c1902/`), and article figures (`fig-*.jpg`).
-- `index.html` is the site itself. Change it only when the owner asks for a new feature or a change to the layout.
+- `index.html` is the site itself. Change it only when the owner asks for a new feature or a change to the layout. Many readers are older collectors: keep text at 15px or larger (body 18px), links in reading text underlined, labels in plain words ("Discussion", not "Talk"; "typed text read by computer", not "OCR"), and every page with an obvious next step.
 
 ## Source format (in `wiki.json` → `sources`)
 
@@ -79,6 +79,7 @@ Markup inside `info`, `cap` and `body`:
 - When one article covers several model numbers (Nos. 9½, 15, 16 and 17; Nos. 51 and 52), every other number gets a redirect in `wiki.json` under `redirects`: `{"stanley-no-15-block-plane": {"title": "Stanley No. 15 block plane", "to": "stanley-no-9-half", "note": "The 7-inch version of the No. 9½."}}`. Redirects show in search, open the target article with a "Redirected from" line, and make `[[stanley-no-15-block-plane]]` a working link. Only give a number its own article when there's enough to say that differs.
 - Patrick Leach's Blood and Gore (supertool.com): his entry page says the content is copyrighted but free to use for educational purposes, as long as you give proper reference and credit to Patrick Leach and www.supertool.com. (His older preface says no part may be reproduced without written permission, so stay modest.) So: summarize specific points from his entries in the wiki's own words, each footnoted to the right part of his guide, and keep the "Further reading" links. Never paste or closely reword whole entries, never mirror his guide page by page, and never use his photos. Build plane listings from the catalogues first and add Leach where he adds something.
 - Every plane in Leach's guide now has an article or a redirect. Starter articles built from his entry headers carry a `leach` field (`{"page": 12, "num": "110"}`) naming the part of his guide (stanN.htm) and the entry. To finish one, read that entry in full and add "Dates and changes" and "For collectors" sections in the wiki's own words, footnoted to `leach-bg-N` (part 2 is `leach-bg`), then add the 1902 and 1914 catalogue listings, and remove the matching items from `needs`.
+- Each article has at most one `## In Stanley's catalogues` section: add new catalogues to its dated list, never a second section.
 - Don't name an article section or infobox row after a single catalogue ("In the 1914 catalogue", "1914 listing"). When a tool appears in several catalogues, give one dated list or timeline under "In Stanley's catalogues", and add each new catalogue to it.
 
 - Write every article in your own words. Never paste the source's text. Short quotes (under 15 words) are fine for key wording, like a memo.

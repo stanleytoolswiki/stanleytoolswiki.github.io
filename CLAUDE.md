@@ -128,6 +128,10 @@ An article can carry a `typestudy` object, rendered as an interactive "Identify 
 
 Both rotate weekly from lists in `wiki.json`. `featured` is a list of `{id, img, alt, text}`: `text` is a short summary in the wiki's markup (`'''bold'''` for the title, `[[links]]`), and every fact in it must already be footnoted in the article itself. `dyk` is a list of one-line facts starting "…that" and ending "?", each linking the article that sources it. The page shows one featured article and four facts a week, the same for every visitor. When an article is finished or a new find comes in, add it to these lists.
 
+## Visit counts
+
+GoatCounter (no cookies) counts visits; the dashboard is stanleytoolswiki.goatcounter.com, owned by the owner's account. The script tag sits under `config.js` in `index.html` with `no_onload`, and `countView()` counts each `#page` (article, catalogue page, search) as its own view a moment after the reader settles on it. GoatCounter ignores localhost, so the preview server never adds counts. The About page's Privacy section describes this; keep it accurate if analytics change.
+
 ## Tool families and navigation
 
 The main page, Browse and each article's breadcrumb group articles into tool families. The list is `FAMS` near the top of the script in `index.html`: each family has a name, the categories (`cats`) that put an article in it, a picture and a one-line blurb. An article belongs to the first family whose categories it has. When you start a new kind of tool (saws, braces, rules…), give its articles a shared category and add a family for it with a catalogue picture. Articles with a `typestudy` appear automatically under "Identify your tool"; give the type study a `range` such as "1883–1971".

@@ -193,6 +193,8 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <div id="zoom"><img alt=""></div>
 
 <script src="config.js?v=2026-12-21"></script>
+<!-- visit counts: GoatCounter (no cookies); each #page is counted as its own view by countView() -->
+<script data-goatcounter="https://stanleytoolswiki.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
@@ -483,6 +485,8 @@ function about(){
   </ul>
   <h2 style="margin:22px 0 8px">Catalogues and pictures</h2>
   <p>The catalogue pages are scans of Stanley's own trade catalogues. Each catalogue's page says where its scan came from. Catalogues published in 1930 or earlier are in the public domain in the US; later ones are included only where they can be shared. Photos of real tools are the wiki's own or used with the owner's permission.</p>
+  <h2 style="margin:22px 0 8px">Privacy</h2>
+  <p style="max-width:70ch">The wiki counts visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal information: it records which pages are read, where readers came from and roughly which country, so the most useful articles get worked on first. Talk pages are run by giscus and GitHub, and anything posted there is public.</p>
   <h2 style="margin:22px 0 8px">Help improve it</h2>
   <p>Corrections, research, catalogue scans and photos of your own tools are all welcome. You can:</p>
   <ul>
@@ -572,6 +576,19 @@ function results(q){
   V.innerHTML=`<h1 class="atitle">Search results</h1><p class="short">For “${esc(q)}”</p>${r.length?`<ul class="res">${r.map(({x})=>`<li><a class="t" href="#${x.href}">${esc(x.title)}</a><div class="m">${esc(x.kind)} · ${esc(x.sub)}</div>${snip(x.raw,q)?`<p>${snip(x.raw,q)}</p>`:''}</li>`).join('')}</ul>`:'<p>No results. It may be a good subject for a new article.</p>'}`;
 }
 
+// count each view of an article, catalogue page or search with GoatCounter; wait a moment so typing a search or
+// clicking through quickly counts only where the reader settles. GoatCounter itself ignores localhost.
+let cvT=0;
+function countView(){
+  clearTimeout(cvT);
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(/^ref-\d+$/.test(h))return;
+  cvT=setTimeout(()=>{
+    const go=()=>window.goatcounter.count({path:'/'+h,title:(document.querySelector('#view h1')?.textContent||'Main page').trim()});
+    if(window.goatcounter&&window.goatcounter.count)go();
+    else{let n=0;const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go()}else if(++n>20)clearInterval(t)},500)}
+  },1200);
+}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(!h.startsWith('search-'))Q.value='';
@@ -633,7 +650,7 @@ V.addEventListener('click',e=>{
 });
 document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.style.display='none');
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('zoom').style.display='none'});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();countView()});
 addEventListener('claude:export',e=>e.detail.setRows('#view',ART.map(a=>({Article:a.title,Kind:a.type,Summary:a.short,Text:plain(a.body)}))));
 
 fetch('wiki.json').then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(m=>fetch(m.file).then(r=>r.json()))).then(cs=>[w,cs])).then(([w,cs])=>{
@@ -642,7 +659,7 @@ fetch('wiki.json').then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});
   for(const a of ART){const txt=JSON.stringify(a);for(const m of txt.matchAll(/\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g)){(back[m[1]]??=[]);if(!back[m[1]].includes(a.id))back[m[1]].push(a.id)}for(const id of a.see){(back[id]??=[]);if(!back[id].includes(a.id))back[id].push(a.id)}}
-  buildIdx();route();
+  buildIdx();route();countView();
 }).catch(err=>{V.innerHTML='<p>Could not load the wiki.</p>';console.error(err)});
 }
 </script>

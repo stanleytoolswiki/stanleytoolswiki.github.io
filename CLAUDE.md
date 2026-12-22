@@ -97,7 +97,7 @@ Each article has a Talk tab, and `#discuss` is a general community page. `config
 
 Readers without a GitHub account use the "Email a correction" link at the foot of every article (and in starter-article boxes). It opens an email to stanleytoolswiki@gmail.com with the subject `Correction: <article title> [<article id>]`. Until giscus is set up, the Talk tabs show a note pointing to that email address.
 
-To switch on giscus, the owner: (1) turns on Discussions under Settings → General → Features and creates a category called Talk (Announcement type, so only giscus and maintainers start threads); (2) installs the giscus app (github.com/apps/giscus) on this repository only; (3) goes to giscus.app, enters the repository and the Talk category, and copies the repo ID (starts `R_`) and category ID (starts `DIC_`) into `config.js`. `repo` is already filled in.
+giscus setup: Discussions is on for this repository, and `config.js` uses the built-in **Announcements** category (announcement type, so only maintainers and the giscus app start threads; GitHub's API can't create categories). The repo ID and category ID are filled in. The giscus app (github.com/apps/giscus) must be installed on this repository for Talk pages to work.
 
 When the owner pastes in Talk page comments or emailed corrections, or asks you to check the Talk pages (read them with the `gh` CLI):
 

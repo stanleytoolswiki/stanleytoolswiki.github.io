@@ -16,9 +16,9 @@ window.WIKI_CONFIG = {
 
     giscus: {
       repo: "stanleytoolswiki/stanleytoolswiki.github.io",
-      repoId: "",        // from giscus.app, starts with "R_"
-      category: "Talk",
-      categoryId: ""     // from giscus.app, starts with "DIC_"
+      repoId: "R_kgDOWb_sVg",
+      category: "Announcements",   // GitHub's built-in announcement-type category: only maintainers and giscus start threads
+      categoryId: "DIC_kwDOWb_sVs4DODrJ"
     }
   }
 };

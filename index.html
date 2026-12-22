@@ -280,12 +280,12 @@ function article(a,via){
    <p class="short">${esc(a.short)}</p>
    ${a.typestudy?`<button class="cta" data-goto="ts">${esc(a.typestudy.title||'Identify your type')} →</button>`:''}
    <div id="tocbox"></div>
-   ${a.needs&&a.needs.length?`<div class="stub"><b>Starter article.</b> This article is still being built. Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="#talk-${a.id}">Add it on the Talk page.</a></div>`:''}
+   ${a.needs&&a.needs.length?`<div class="stub"><b>Starter article.</b> This article is still being built. Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="${mailFix(a)}">Email it in</a> or <a href="#talk-${a.id}">add it on the Talk page</a>.</div>`:''}
    <div class="abody">${body}
    ${a.see.length?`<h2>See also</h2><ul>${a.see.map(id=>`<li><a href="#${id}"${exists(id)?'':' class="red"'}>${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
    ${refList(ctx)}
    ${bl.length?`<h2>What links here</h2><ul class="links">${bl.map(id=>`<li><a href="#${id}">${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
-   <p class="note" style="margin-top:24px">Spotted a mistake, or have a source to add? <a href="#talk-${a.id}">Discuss this article</a>.</p>
+   <p class="note" style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="#talk-${a.id}">discuss this article</a>.</p>
    <div class="cats">Categories: ${a.cats.map(c=>`<a href="#category-${c.toLowerCase().replace(/\W+/g,'-')}">${esc(c)}</a>`).join('')}</div></div>`;
   if(a.typestudy)typeStudy(a,document.getElementById('tsbox')||V.querySelector('.abody'));
   if(window._goTS&&a.typestudy){window._goTS=false;setTimeout(()=>goTo('ts'),60)}
@@ -485,13 +485,16 @@ function about(){
   </div>`;
 }
 
-// discussions: Cusdis (no account needed, comments approved by the owner) or giscus (GitHub Discussions)
+// discussions: giscus (GitHub Discussions, the default) or Cusdis (deprecated in 2026, kept only for old setups)
+const WIKI_MAIL='stanleytoolswiki@gmail.com';
+// mailto link with the article named in the subject, so emailed corrections arrive labelled
+const mailFix=a=>`mailto:${WIKI_MAIL}?subject=${encodeURIComponent('Correction: '+a.title+' ['+a.id+']')}`;
 const DC=(window.WIKI_CONFIG||{}).discussions||{};
-const PROV=DC.provider||'cusdis',CU=DC.cusdis||{},GI=DC.giscus||{};
+const PROV=DC.provider||'giscus',CU=DC.cusdis||{},GI=DC.giscus||{};
 const discOn=()=>PROV==='giscus'?!!(GI.repo&&GI.repoId&&GI.categoryId):!!CU.appId;
 let cusdisLoaded=false;
 function threadBox(id,term,box){
-  if(!discOn()){box.innerHTML=`<div class="talknote"><b>Discussions aren't switched on yet.</b> They start working once the wiki is on GitHub and a comment service is set up. The steps are under "Discussions" in CLAUDE.md:<ol><li>Make a free account at cusdis.com and add the site.</li><li>Copy its App ID into config.js.</li></ol></div>`;return}
+  if(!discOn()){box.innerHTML=`<div class="talknote"><b>Discussions aren't switched on yet.</b> Until they are, please <a href="mailto:${WIKI_MAIL}">email your correction, source or photo</a>; it will be added to the article with a footnote crediting you.</div>`;return}
   if(PROV==='giscus'){
     box.innerHTML='<div class="giscus"></div>';
     const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
@@ -507,7 +510,7 @@ function threadBox(id,term,box){
   if(cusdisLoaded&&window.CUSDIS){window.CUSDIS.renderTo(el)}
   else{cusdisLoaded=true;const sc=document.createElement('script');sc.src=host+'/js/cusdis.es.js';sc.async=true;document.body.appendChild(sc)}
 }
-const talkRules=`<div class="talknote"><b>How Talk pages work.</b> Use this page to suggest corrections, add sources, ask questions or share photos of your own examples. Please say where your information comes from: a catalogue, a patent, a book, or a tool in your hands. Good additions get written into the article with a footnote crediting you. No account is needed; just give a name.</div>`;
+const talkRules=`<div class="talknote"><b>How Talk pages work.</b> Use this page to suggest corrections, add sources, ask questions or share photos of your own examples. Please say where your information comes from: a catalogue, a patent, a book, or a tool in your hands. Good additions get written into the article with a footnote crediting you. ${PROV==='giscus'?`Commenting needs a free GitHub account. No account? <a href="mailto:${WIKI_MAIL}">Email your addition</a> instead.`:'No account is needed; just give a name.'}</div>`;
 function talk(a){
   V.innerHTML=`<div class="crumb"><a href="#">Main page</a> › <a href="#${a.id}">${esc(a.title)}</a></div>
    <h1 class="atitle" style="border:0;padding-bottom:0">Talk: ${esc(a.title)}</h1>

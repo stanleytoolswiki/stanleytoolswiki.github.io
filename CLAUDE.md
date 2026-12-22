@@ -92,16 +92,16 @@ Markup inside `info`, `cap` and `body`:
 
 Each article has a Talk tab, and `#discuss` is a general community page. `config.js` chooses the comment service:
 
-- **Cusdis** (the default): readers comment with just a name, no account. Nothing appears until the owner approves it in the Cusdis dashboard, or with the approve link in the notification email. Each article's thread uses the article id as its page id, and the community page uses `community`. The free Cloud plan allows 100 approved comments a month; Cloud Pro removes the limit.
-- **giscus**: comments are stored in this repository's GitHub Discussions, and commenters need a GitHub account. Each article's thread is titled `Talk: <article title> [<article id>]`.
+- **giscus** (the default): comments are stored in this repository's GitHub Discussions, and commenters need a free GitHub account. Each article's thread is titled `Talk: <article title> [<article id>]`; the community page uses `Community discussion`.
+- **Cusdis**: deprecated by its maker in July 2026 (repository archived). The code path remains in `index.html` but don't use it for new setups.
 
-To switch on Cusdis, the owner: (1) signs up at cusdis.com and adds a website; (2) copies its App ID into `config.js` under `cusdis.appId`; (3) turns on email notifications in the Cusdis dashboard so new comments arrive by email.
+Readers without a GitHub account use the "Email a correction" link at the foot of every article (and in starter-article boxes). It opens an email to stanleytoolswiki@gmail.com with the subject `Correction: <article title> [<article id>]`. Until giscus is set up, the Talk tabs show a note pointing to that email address.
 
-To switch on giscus instead: set `provider` to `"giscus"`, turn on Discussions under Settings → General → Features with a category called Talk, install the giscus app (github.com/apps/giscus) on this repository only, then copy the repo ID and category ID from giscus.app into `config.js`.
+To switch on giscus, the owner: (1) turns on Discussions under Settings → General → Features and creates a category called Talk (Announcement type, so only giscus and maintainers start threads); (2) installs the giscus app (github.com/apps/giscus) on this repository only; (3) goes to giscus.app, enters the repository and the Talk category, and copies the repo ID (starts `R_`) and category ID (starts `DIC_`) into `config.js`. `repo` is already filled in.
 
-When the owner pastes in Talk page comments (or, with giscus, asks you to check the Talk pages, which you can read with the `gh` CLI):
+When the owner pastes in Talk page comments or emailed corrections, or asks you to check the Talk pages (read them with the `gh` CLI):
 
-1. Treat each useful comment as a new source: add it to `sources` with `"kind": "Talk page comment"`, the commenter's name, the date and the article it was posted on.
+1. Treat each useful comment as a new source: add it to `sources` with `"kind": "Talk page comment"` (or `"Emailed correction"`), the commenter's name, the date and the article it was posted on.
 2. Propose article changes the same way as for pasted material, and apply them once the owner approves. Never post, approve or delete comments yourself.
 
 ## Adding a new catalogue

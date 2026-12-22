@@ -196,7 +196,11 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-let W={},S={},ART=[],byId={},back={},RD={};
+let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
+// shuffle a copy of xs, the same way for the same seed
+const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// md() plus '''bold'''
+const mdBold=t=>t.split("'''").map((p,i)=>i%2?`<b>${md(p)}</b>`:md(p)).join('');
 // catalogues: K[key]={meta,secs,byId,pageOf,list}; registry comes from wiki.json "catalogues"
 const K={};let CATKEYS=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -352,6 +356,10 @@ function home(){
   const recent=Object.entries(S).filter(([k,s])=>!s.via).sort((a,b)=>b[1].added.localeCompare(a[1].added));
   const wanted=Object.keys(back).filter(id=>!exists(id));
   const nts=ART.filter(a=>a.typestudy).length;
+  // featured article and "Did you know" rotate weekly (lists in wiki.json "featured" and "dyk"); everyone sees the same ones in a given week
+  const wk=Math.floor((Date.now()/864e5+3)/7),feats=FEAT.filter(f=>exists(f.id));
+  const feat=feats.length?feats[wk%feats.length]:null;
+  const dyk=seeded(DYK,wk).slice(0,4);
   V.innerHTML=`<section class="hero"><h1>Stanley Tools Wiki</h1>
    <p>An encyclopedia of antique hand tools: who made them, how they changed, and how to date the one in your hands. Every fact is footnoted. <b>${ART.length}</b> articles, <b>${Object.keys(S).length}</b> sources, <b>${CATKEYS.length}</b> catalogues.</p>
    <div class="sbox"><input id="q2" type="search" placeholder="Try 151, spoke shave, Bed Rock, Leonard Bailey…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg2" role="listbox"></div></div></section>
@@ -363,17 +371,12 @@ function home(){
   <h2 class="secthead">Tool families</h2>
   <div class="fams">${FAMS.filter(f=>famArts(f).length).map(f=>`<a class="fam" href="#fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>
   <div class="mp"><div>
-   <section class="panel feat"><h2>Featured article</h2><div>
-    <img src="img/fig-circular-1914.jpg" alt="Stanley circular planes Nos. 113, 20 and 20½ from the 1914 catalogue">
-    <h3><a href="#stanley-no-13">Stanley No. 13</a></h3>
-    <p>The <b>Stanley No. 13</b> was the first circular plane <a href="#leonard-bailey">Leonard Bailey</a> designed for Stanley, first sold around 1869–70. Bailey's contract paid him a quarter for every one sold, and the royalty kept coming after he left in 1875. Stanley's way out was a new design, the <a href="#stanley-no-113">No. 113</a>. Bailey answered with an even better plane, the <a href="#bailey-victor-no-20">Victor No. 20</a>, and Stanley ended up buying him out a second time. <a href="#stanley-no-13">Full article</a></p>
-   </div></section>
-   <section class="panel dyk"><h2>Did you know…</h2><div><ul>
-    <li>…that the <a href="#stanley-no-23s">Stanley No. 23S declivity level</a> was approved for shipyards in July 1943 and probably made for only a few months?</li>
-    <li>…that stores disliked leftover <a href="#stanley-christmas-boxes">Christmas boxes</a>, so in the early 1950s Stanley switched to sleeves that slid over the regular box?</li>
-    <li>…that Stanley made the <a href="#stanley-no-78">No. 78</a> rabbet plane for 88 years, and collectors sort it into 18 types?</li>
-    <li>…that every <a href="#low-angle-block-planes">low-angle block plane</a> sold in both 1902 and 1914 went up by exactly 10 cents?</li>
-   </ul></div></section>
+   ${feat?`<section class="panel feat"><h2>Featured article</h2><div>
+    ${feat.img?`<img src="${esc(feat.img)}" alt="${esc(feat.alt||'')}">`:''}
+    <h3><a href="#${feat.id}">${esc(titleOf(feat.id))}</a></h3>
+    <p>${mdBold(feat.text)} <a href="#${feat.id}">Full article</a></p>
+   </div></section>`:''}
+   ${dyk.length?`<section class="panel dyk"><h2>Did you know…</h2><div><ul>${dyk.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></section>`:''}
   </div><div>
    <section class="panel recent"><h2>Recently added sources</h2><div><ul>${recent.slice(0,5).map(([k,s])=>`<li><a href="#source-${k}">${esc(s.title)}</a><br><small>${esc(s.kind)} · added ${esc(s.added)}</small></li>`).join('')}</ul><a href="#sources">All sources</a></div></section>
    <section class="panel"><h2>Help build it</h2><div><p style="margin-top:0"><b>${ART.filter(a=>a.needs&&a.needs.length).length}</b> articles need production dates, type studies, patents or photos. <a href="#needs-work">See the research list</a>.</p><p style="margin-bottom:0"><b>${wanted.length}</b> subjects are linked but not written yet: ${wanted.slice(0,6).map(id=>`<a class="red" href="#${id}">${esc(pretty(id))}</a>`).join(' · ')}${wanted.length>6?` · <a href="#wanted">more</a>`:''}</p></div></section>
@@ -634,7 +637,7 @@ addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#view',ART.map(a=>({Article:a.title,Kind:a.type,Summary:a.short,Text:plain(a.body)}))));
 
 fetch('wiki.json').then(r=>r.json()).then(w=>Promise.all((w.catalogues||[]).map(m=>fetch(m.file).then(r=>r.json()))).then(cs=>[w,cs])).then(([w,cs])=>{
-  S=w.sources;ART=w.articles;RD=w.redirects||{};for(const a of ART)byId[a.id]=a;
+  S=w.sources;ART=w.articles;RD=w.redirects||{};FEAT=w.featured||[];DYK=w.dyk||[];for(const a of ART)byId[a.id]=a;
   (w.catalogues||[]).forEach((m,n)=>{const C=K[m.key]={meta:m,secs:cs[n],byId:{},pageOf:{},list:[]};
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});

@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=6;
+const SITE_VERSION=7;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -485,12 +485,12 @@ function catBook(k,target){
     const head=c=>{const lo=c.pp[0],hi=c.pp[1];
       const rel=used.filter(([a,ns])=>ns.some(n=>n>=lo&&n<=hi)).map(x=>x[0]);
       const others=CATKEYS.filter(x=>x!==k&&K[x].byId[c.id]);
-      return `<header class="bsec" id="c${k}-${c.id}"><h2>${esc(c.title)}</h2>
+      return `<div class="bsec" id="c${k}-${c.id}"><h2>${esc(c.title)}</h2>
        <p class="short">${lo?`Page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}`:''}</p>
        ${c.intro?`<p style="max-width:70ch">${esc(c.intro)}</p>`:''}
        ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="#c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
        ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
-       ${c.models.length?`<p class="note">Model numbers in this section: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}</header>`};
+       ${c.models.length?`<p class="note">Model numbers in this section: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}</div>`};
     const page=pg=>`<section class="page" id="${pageHash(k,pg.p)}"><h3>${pg.label?esc(pg.label):'Page '+pg.p}</h3>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
      ${pg.t&&pg.t.length?`<details><summary>Show the typed text of page ${pg.p} (read by computer, may have mistakes)</summary>${pg.t.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}</section>`;
     V.innerHTML=`<div id="book-${k}"><div class="crumb"><a href="#catalogues">Catalogues</a> › <a href="#source-${src}">About this catalogue</a></div>

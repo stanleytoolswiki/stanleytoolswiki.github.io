@@ -90,7 +90,7 @@ Markup inside `info`, `cap` and `body`:
 - Credit researchers by name when the owner provides it. Facts from a single collector are that collector's findings: say so when they are opinions ("arguably the best ever made").
 - When sources disagree, keep both versions, each with its footnote, in a `!! Sources differ.` box.
 - Keep ids lowercase with hyphens. Never rename an existing id: other articles link to it.
-- In the US, works published in 1930 or earlier are public domain as of 2026, and the cutoff moves forward one year every January 1 (1931 in 2027, and so on). Catalogues inside the cutoff can be shown in full. Later catalogues: use their facts (models, prices, sizes, dates) with citations and describe them in your own words, but don't publish their page scans or text unless the owner confirms the copyright wasn't renewed or has permission.
+- In the US, works published in 1930 or earlier are public domain as of 2026, and the cutoff moves forward one year every January 1 (1931 in 2027, and so on). The owner decided (December 2026) that Stanley's trade catalogues and price lists of every year are published in full, scans and text: US works from 1931 to 1963 kept copyright only if it was renewed, and trade catalogues were almost never renewed. This covers catalogues only; books, magazine articles and collectors' photos keep their own rules.
 
 ## Discussions (Talk pages)
 
@@ -114,7 +114,7 @@ When the owner pastes in Talk page comments or emailed corrections, or asks you 
 
 ## Pocket catalogues
 
-Small catalogues known only from a few pictures are sources with a `pocket` object: `year`, `sort` (number for ordering), `blurb`, `article` (the article that tells their story), and optionally `cover` and `pages` (`[[image, caption], …]`). They are listed under "Pocket catalogues" on the Catalogues page, and each source page shows its pictures. Pictures live in `img/pocket/`. The owner decided that flat photos of catalogue pages published in 1930 or earlier may be taken from collector publications, credited in the source's `cite`; anything published after the cutoff stays out until the owner confirms its copyright wasn't renewed (the 1935 *Stanley Tools in Sets* is held back for this reason).
+Small catalogues known only from a few pictures are sources with a `pocket` object: `year`, `sort` (number for ordering), `blurb`, `article` (the article that tells their story), and optionally `cover` and `pages` (`[[image, caption], …]`). They are listed under "Pocket catalogues" on the Catalogues page, and each source page shows its pictures. Pictures live in `img/pocket/`. The owner decided that flat photos of catalogue pages published in 1930 or earlier may be taken from collector publications, credited in the source's `cite`; later Stanley pocket catalogues are covered by the owner's decision on trade catalogues (see House rules).
 
 ## Adding a new catalogue
 
@@ -123,7 +123,7 @@ Small catalogues known only from a few pictures are sources with a `pocket` obje
 3. Add the catalogue to `wiki.json` → `catalogues` (key, source id, file, title, page prefix such as `p1902`, image pattern such as `img/c1902/p{i:2}.jpg`, and a short note), and add its source with `"reader": "<key>"`.
 4. Read prices and dimensions from the page images, not the machine-read text, before putting them in articles. Cite them as `{{r:<source-id>|p. N}}` with the printed page number. Link sections with `[[c<year>:<section-id>|text]]` (`[[cat:…]]` still means 1914).
 5. Update every article the catalogue touches: add dated prices, sizes and descriptions alongside the other years, so articles show how each model changed.
-6. Check the public domain cutoff (see House rules) before showing a catalogue's scans. After the cutoff, add it as a source and cite its facts, without a page reader.
+6. Every Stanley trade catalogue gets a page reader with its scans, whatever its year (the owner's decision; see House rules).
 
 ## Type studies (identification tool)
 

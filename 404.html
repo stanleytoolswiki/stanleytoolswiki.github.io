@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanley Tools Wiki</title>
+<script>
+// The wiki's pages live after a # (stanleytoolswiki.com/#stanley-no-1).
+// Visit counts and some shared links show them without it (/stanley-no-1),
+// which GitHub Pages can't find, so send those readers to the right page.
+(function(){
+  var p = location.pathname.replace(/^\/+|\/+$/g, '');
+  if (p && p !== '404.html') location.replace('/#' + p);
+})();
+</script>
+<style>
+body{font:18px/1.6 Georgia,serif;max-width:40em;margin:60px auto;padding:0 20px;color:#222}
+a{color:#0645ad;text-decoration:underline}
+</style>
+</head>
+<body>
+<h1 style="font-weight:normal">Page not found</h1>
+<p>This page isn't on the Stanley Tools Wiki.</p>
+<p><a href="/">Go to the main page</a> or use the search box there.</p>
+</body>
+</html>

@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=5;
+const SITE_VERSION=6;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -678,7 +678,7 @@ function route(){
   for(const k of CATKEYS){
     if(h.startsWith('c'+k+'-')&&K[k].byId[h.slice(k.length+2)]){catBook(k,h);return}
     if(h==='pages-'+k||(k==='1914'&&h==='pages')){pages(k);return top()}
-    const pm=h.match(new RegExp('^'+K[k].meta.pre+'-([A-Za-z0-9]+)$'));
+    const pm=h.match(new RegExp('^'+K[k].meta.pre+'-(.+)$'));
     if(pm&&K[k].pageOf[pm[1]]){catBook(k,h);return}
   }
   if(h==='catalogues'){catalogues();return top()}

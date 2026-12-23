@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stanley Tools Wiki</title>
 <script>
-// The wiki's pages live after a # (stanleytoolswiki.com/#stanley-no-1).
-// Visit counts and some shared links show them without it (/stanley-no-1),
-// which GitHub Pages can't find, so send those readers to the right page.
+// Articles have real pages (stanleytoolswiki.com/stanley-no-1). Addresses without a
+// page of their own (a catalogue page, a search) open the main page, which shows them.
 (function(){
   var p = location.pathname.replace(/^\/+|\/+$/g, '');
   if (p && p !== '404.html') location.replace('/#' + p);

@@ -4,8 +4,14 @@ This repository is a Wikipedia-style encyclopedia of antique hand tools. It is a
 
 The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the live site is https://stanleytoolswiki.com/ (a Porkbun domain; its DNS points at GitHub Pages, and the `CNAME` file in the repository names the domain, so keep that file). The old address https://stanleytoolswiki.github.io/ redirects there. Commits go out as "Stanley Tools Wiki" <stanleytoolswiki@gmail.com> through the `stanleytoolswiki` GitHub account, set in this repository's local git config. Never commit or push under any other name, email or account.
 
+## Addresses and publishing
+- Every page has a real address: stanleytoolswiki.com/stanley-no-4, /c1914-bench-planes, /source-walter, /page-69. Inside `index.html` links are written `href="/id"`; the script catches clicks and shows the page without reloading. Old `#id` links still work and are turned into the new form.
+- A GitHub Action (`.github/workflows/pages.yml`) publishes the site on every push to main. It runs `build/site.py`, which copies the tracked files (leaving out CLAUDE.md, build/ and .github/) and writes one HTML file per article, redirect, catalogue section and source, each with its own title, description, link-preview tags and the text already in it, plus `sitemap.xml` and `robots.txt`. Those files are never committed (the repository stays under 512 files). Run `python3 build/site.py /tmp/_site` to check a build; a page id that clashes with a real file stops the build.
+- Addresses without their own file (a single catalogue page, a search) fall through to `404.html`, which sends the reader to the main page with the address, and the script shows the right page.
+- Google Search Console and Bing Webmaster Tools are set up by the owner (domain check through a DNS record at Porkbun). The sitemap is https://stanleytoolswiki.com/sitemap.xml.
+
 ## Working in Claude Code
-- Preview the site locally with `python3 -m http.server 8000` in this folder, then open http://localhost:8000. Opening `index.html` directly from disk won't load the data files.
+- Preview the site locally with `python3 -m http.server 8000` in this folder, then open http://localhost:8000. Pages open from the links; reloading a page other than the main page needs the published-style server, so for that build the site (`python3 build/site.py /tmp/_site`) and serve that folder with a server that tries `<path>.html`. Opening `index.html` directly from disk won't load the data files.
 - `wiki.json` is the source of truth: edit it directly. Keep it valid JSON (check with `python3 -m json.tool wiki.json > /dev/null`) before committing.
 - `private-sources/` holds full copies of sources for fact-checking: Patrick Leach's Blood and Gore pages (`leach/stanN.htm` and `.txt`, part N of his guide). It is listed in `.gitignore` and must never be committed or published. Save new web pages and PDFs the owner wants checked there too.
 - When finished with a change, commit with a short message saying what changed, and push only when the owner asks.

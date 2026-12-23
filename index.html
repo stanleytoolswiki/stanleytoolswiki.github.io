@@ -42,7 +42,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 @media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px;padding-top:12px}.menu{display:block}.side{display:none;border-bottom:1px solid var(--line);padding-bottom:6px}.side.open{display:block}.side ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 8px}.side li a{padding:8px 0}}
 </style>
 <header><div class="wrap">
-<a class="brand" href="#">Stanley Tools Wiki<small>The collectors' encyclopedia</small></a>
+<a class="brand" href="/">Stanley Tools Wiki<small>The collectors' encyclopedia</small></a>
 <div class="sbox"><input id="q" type="search" placeholder="Search tools, model numbers, makers…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg" role="listbox"></div></div>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
 </div></header>
@@ -50,9 +50,9 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 <div class="wrap layout">
 <nav class="side" id="side" aria-label="Wiki navigation">
 <h4>Read</h4>
-<ul><li><a href="#">Main page</a></li><li><a href="#type-studies">Identify your tool</a></li><li><a href="#browse">Browse by family</a></li><li><a href="#sources">Sources</a></li><li><a href="#catalogues">Catalogues</a></li><li><a href="#" id="rand">Random article</a></li></ul>
+<ul><li><a href="/">Main page</a></li><li><a href="/type-studies">Identify your tool</a></li><li><a href="/browse">Browse by family</a></li><li><a href="/sources">Sources</a></li><li><a href="/catalogues">Catalogues</a></li><li><a href="/" id="rand">Random article</a></li></ul>
 <h4>Contribute</h4>
-<ul><li><a href="#discuss">Community discussion</a></li><li><a href="#needs-work">Needs work</a></li><li><a href="#wanted">Wanted articles</a></li><li><a href="#about">About this wiki</a></li></ul>
+<ul><li><a href="/discuss">Community discussion</a></li><li><a href="/needs-work">Needs work</a></li><li><a href="/wanted">Wanted articles</a></li><li><a href="/about">About this wiki</a></li></ul>
 </nav>
 
 <style>
@@ -215,7 +215,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 </div>
 
 <style>footer{background:var(--zone);border-top:1px solid var(--line);padding:20px 0;font-size:15.5px;color:var(--mute)}</style>
-<footer><div class="wrap">Stanley Tools Wiki · an independent collectors' project, not affiliated with Stanley Black &amp; Decker<br><a href="#about">About this wiki</a> · <a href="mailto:stanleytoolswiki@gmail.com">Contact</a> · <a href="#catalogues">Catalogue credits</a></div></footer>
+<footer><div class="wrap">Stanley Tools Wiki · an independent collectors' project, not affiliated with Stanley Black &amp; Decker<br><a href="/about">About this wiki</a> · <a href="mailto:stanleytoolswiki@gmail.com">Contact</a> · <a href="/catalogues">Catalogue credits</a></div></footer>
 <div id="zoom"><button class="zclose" type="button">Close ✕</button><img alt=""></div>
 <button class="backref" id="backref" type="button">↑ Back to where you were</button>
 
@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=7;
+const SITE_VERSION=8;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -275,11 +275,11 @@ function md(src,ctx){
     return `<sup class="r"><a href="#ref-${n+1}" data-ref="${n+1}">[${n+1}]</a></sup>`;
   });
   h=h.replace(/\[(https?:\/\/[^\s\]]+) ([^\]]+)\]/g,'<a href="$1" target="_blank" rel="noopener" class="ext">$2</a>');
-  h=h.replace(/\[\[page:([\w-]+)\|([^\]]+)\]\]/g,'<a href="#$1">$2</a>');
+  h=h.replace(/\[\[page:([\w-]+)\|([^\]]+)\]\]/g,'<a href="/$1">$2</a>');
   h=h.replace(/\[\[(cat|c\d{4}|source):([\w-]+)(?:\|([^\]]+))?\]\]/g,(m,k,id,t)=>{
-    if(k==='source')return `<a href="#source-${id}">${t||id}</a>`;
-    const key=k==='cat'?'1914':k.slice(1);return `<a href="#c${key}-${id}">${t||esc(K[key]?.byId[id]?.title||id)}</a>`});
-  h=h.replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g,(m,id,t)=>`<a href="#${id}"${exists(id)?'':' class="red" title="No article yet"'}>${t||esc(titleOf(id))}</a>`);
+    if(k==='source')return `<a href="/source-${id}">${t||id}</a>`;
+    const key=k==='cat'?'1914':k.slice(1);return `<a href="/c${key}-${id}">${t||esc(K[key]?.byId[id]?.title||id)}</a>`});
+  h=h.replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g,(m,id,t)=>`<a href="/${id}"${exists(id)?'':' class="red" title="No article yet"'}>${t||esc(titleOf(id))}</a>`);
   return h;
 }
 function blocks(body,ctx){
@@ -304,7 +304,7 @@ function cite(id,loc){const s=S[id];if(!s)return esc(id);let h=md(s.cite);if(loc
 function refList(ctx){
   if(!ctx.keys.length)return '';
   return `<h2 id="s-references">References</h2><ol class="refs">${ctx.keys.map((k,i)=>{const [id,loc]=k.split('|');const s=S[id]||{};
-    return `<li id="ref-${i+1}">${cite(id,loc)}${s.reader&&loc&&K[s.reader]&&/pp?\.\s*([A-Z](?![a-z])|\d)/.test(loc)?` <a href="#${pageHash(s.reader,(loc.match(/pp?\.\s*([A-Z](?![a-z])|\d+)/)||[])[1])}">View page</a>`:''}${s.via?` <span class="via">Cited in: ${cite(s.via)}</span>`:''} <a href="#source-${id}" class="note">About this source</a></li>`}).join('')}</ol>`;
+    return `<li id="ref-${i+1}">${cite(id,loc)}${s.reader&&loc&&K[s.reader]&&/pp?\.\s*([A-Z](?![a-z])|\d)/.test(loc)?` <a href="/${pageHash(s.reader,(loc.match(/pp?\.\s*([A-Z](?![a-z])|\d+)/)||[])[1])}">View page</a>`:''}${s.via?` <span class="via">Cited in: ${cite(s.via)}</span>`:''} <a href="/source-${id}" class="note">About this source</a></li>`}).join('')}</ol>`;
 }
 
 function article(a,via){
@@ -316,25 +316,25 @@ function article(a,via){
   const cut=body.indexOf('</p>');body=cut>0?body.slice(0,cut+4)+ibox+body.slice(cut+4):ibox+body;
   const bl=(back[a.id]||[]).filter(x=>x!==a.id);
   const fam=famOf(a);
-  V.innerHTML=`<div class="crumb"><a href="#">Main page</a> › <a href="#fam-${slug(fam.name)}">${esc(fam.name)}</a></div>
+  V.innerHTML=`<div class="crumb"><a href="/">Main page</a> › <a href="/fam-${slug(fam.name)}">${esc(fam.name)}</a></div>
    <h1 class="atitle" style="border:0;padding-bottom:0">${esc(a.title)}</h1>
-   <nav class="tabs" aria-label="Page views"><a class="on" href="#${a.id}">Article</a><a href="#talk-${a.id}">Discussion</a></nav>
+   <nav class="tabs" aria-label="Page views"><a class="on" href="/${a.id}">Article</a><a href="/talk-${a.id}">Discussion</a></nav>
    ${via?`<p class="redir">Redirected from <b>${esc(via.title)}</b>${via.note?'. '+esc(via.note):''}</p>`:''}
    <p class="short">${esc(a.short)}</p>
    ${a.typestudy?`<button class="cta" data-goto="ts">${esc(a.typestudy.title||'Identify your type')} →</button>`:''}
    <div id="tocbox"></div>
    <div class="abody">${body}
-   ${a.see.length?`<h2>See also</h2><ul>${a.see.map(id=>`<li><a href="#${id}"${exists(id)?'':' class="red"'}>${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
+   ${a.see.length?`<h2>See also</h2><ul>${a.see.map(id=>`<li><a href="/${id}"${exists(id)?'':' class="red"'}>${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
    ${refList(ctx)}
-   ${bl.length?`<h2>What links here</h2><ul class="links">${bl.map(id=>`<li><a href="#${id}">${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
-   ${a.needs&&a.needs.length?`<div class="stub" style="margin-top:26px"><b>${a.cats.includes('Starter articles')?'This article is just a start.':'Still being researched.'}</b> Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="${mailFix(a)}">Email it in</a> or <a href="#talk-${a.id}">add it on the discussion page</a>.</div>`:''}
-   <p class="note" style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="#talk-${a.id}">discuss this article</a>.</p>
-   <div class="cats">Categories: ${a.cats.map(c=>`<a href="#category-${c.toLowerCase().replace(/\W+/g,'-')}">${esc(c)}</a>`).join('')}</div></div>`;
+   ${bl.length?`<h2>What links here</h2><ul class="links">${bl.map(id=>`<li><a href="/${id}">${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
+   ${a.needs&&a.needs.length?`<div class="stub" style="margin-top:26px"><b>${a.cats.includes('Starter articles')?'This article is just a start.':'Still being researched.'}</b> Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="${mailFix(a)}">Email it in</a> or <a href="/talk-${a.id}">add it on the discussion page</a>.</div>`:''}
+   <p class="note" style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="/talk-${a.id}">discuss this article</a>.</p>
+   <div class="cats">Categories: ${a.cats.map(c=>`<a href="/category-${c.toLowerCase().replace(/\W+/g,'-')}">${esc(c)}</a>`).join('')}</div></div>`;
   if(a.typestudy)typeStudy(a,document.getElementById('tsbox')||V.querySelector('.abody'));
   if(window._goTS&&a.typestudy){window._goTS=false;setTimeout(()=>goTo('ts'),60)}
   const hs=[...V.querySelectorAll('.abody > h2')];
   if(hs.length>=4){hs.forEach((h,i)=>{if(!h.id)h.id='s'+i});
-    document.getElementById('tocbox').outerHTML=`<details class="toc"${innerWidth>700?' open':''}><summary>Contents</summary><ol>${hs.map(h=>`<li><a href="#${a.id}" data-goto="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol></details>`}
+    document.getElementById('tocbox').outerHTML=`<details class="toc"${innerWidth>700?' open':''}><summary>Contents</summary><ol>${hs.map(h=>`<li><a href="/${a.id}" data-goto="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol></details>`}
 }
 
 // interactive type study: answer questions, matching types light up
@@ -355,7 +355,7 @@ function typeStudy(a,box){
   // footnote for the source: reuse the article's reference list if present
   const refs=[...V.querySelectorAll('.refs li')];
   document.getElementById('tsref').innerHTML=(T.sources||[T.source]).filter(Boolean).map(sid=>{const hit=refs.findIndex(li=>li.innerHTML.includes('#source-'+sid+'"'));
-    return hit>=0?`<a href="#ref-${hit+1}" data-ref="${hit+1}">[${hit+1}]</a>`:`<a href="#source-${sid}">${esc(S[sid]?.title||sid)}</a>`}).join(' ')+' (see References)';
+    return hit>=0?`<a href="#ref-${hit+1}" data-ref="${hit+1}">[${hit+1}]</a>`:`<a href="/source-${sid}">${esc(S[sid]?.title||sid)}</a>`}).join(' ')+' (see References)';
   const upd=()=>{
     const keys=Object.keys(ans);
     const known=(t,f)=>{const x=val(t,f);return x!==undefined&&x!=='?'};
@@ -382,7 +382,7 @@ function missing(id){
   const bl=back[id]||[];
   V.innerHTML=`<h1 class="atitle">${esc(pretty(id))}</h1><p class="short">This article hasn't been written yet.</p>
   <p>When you add material about this subject, it can become a full article. These pages already link here:</p>
-  <ul>${bl.map(x=>`<li><a href="#${x}">${esc(titleOf(x))}</a></li>`).join('')||'<li>None</li>'}</ul><p><a href="#wanted">See all wanted articles</a></p>`;
+  <ul>${bl.map(x=>`<li><a href="/${x}">${esc(titleOf(x))}</a></li>`).join('')||'<li>None</li>'}</ul><p><a href="/wanted">See all wanted articles</a></p>`;
 }
 
 function home(){
@@ -397,22 +397,22 @@ function home(){
    <p>An encyclopedia of antique hand tools: who made them, how they changed, and how to date the one in your hands. Every fact is footnoted. <b>${ART.length}</b> articles, <b>${Object.keys(S).length}</b> sources, <b>${CATKEYS.length}</b> catalogues.</p>
    <div class="sbox"><input id="q2" type="search" placeholder="Try 151, spoke shave, Bed Rock, Leonard Bailey…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg2" role="listbox"></div></div></section>
   <nav class="go" aria-label="Start here">
-   <a class="main" href="#type-studies"><div class="gi"><img src="img/cat/1907-frog-new-old.jpg" alt="Stanley's new and old Bailey plane frogs, from the 1907 catalogue"></div><b>Identify your tool</b><span>Answer a few questions and find its type and dates. ${nts} tools so far.</span></a>
-   <a href="#browse"><div class="gi"><img src="img/cat/browse-montage.jpg" alt="A Bailey plane, a No. 51 spoke shave and a level, from Stanley's catalogues"></div><b>Browse by family</b><span>Bench planes, spoke shaves, levels and more.</span></a>
-   <a href="#catalogues"><div class="gi"><img src="img/cat/1892-cover.jpg" alt="Cover of Stanley's 1892 price list"></div><b>Read old catalogues</b><span>${CATKEYS.length} Stanley catalogues, ${catSpan()}, page by page and searchable, plus ${Object.values(S).filter(x=>x.pocket).length} pocket catalogues.</span></a>
+   <a class="main" href="/type-studies"><div class="gi"><img src="img/cat/1907-frog-new-old.jpg" alt="Stanley's new and old Bailey plane frogs, from the 1907 catalogue"></div><b>Identify your tool</b><span>Answer a few questions and find its type and dates. ${nts} tools so far.</span></a>
+   <a href="/browse"><div class="gi"><img src="img/cat/browse-montage.jpg" alt="A Bailey plane, a No. 51 spoke shave and a level, from Stanley's catalogues"></div><b>Browse by family</b><span>Bench planes, spoke shaves, levels and more.</span></a>
+   <a href="/catalogues"><div class="gi"><img src="img/cat/1892-cover.jpg" alt="Cover of Stanley's 1892 price list"></div><b>Read old catalogues</b><span>${CATKEYS.length} Stanley catalogues, ${catSpan()}, page by page and searchable, plus ${Object.values(S).filter(x=>x.pocket).length} pocket catalogues.</span></a>
   </nav>
   <h2 class="secthead">Tool families</h2>
-  <div class="fams">${FAMS.filter(f=>famArts(f).length).map(f=>`<a class="fam" href="#fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>
+  <div class="fams">${FAMS.filter(f=>famArts(f).length).map(f=>`<a class="fam" href="/fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>
   <div class="mp"><div>
    ${feat?`<section class="panel feat"><h2>Featured article</h2><div>
     ${feat.img?`<img src="${esc(feat.img)}" alt="${esc(feat.alt||'')}">`:''}
-    <h3><a href="#${feat.id}">${esc(titleOf(feat.id))}</a></h3>
-    <p>${mdBold(feat.text)} <a href="#${feat.id}">Full article</a></p>
+    <h3><a href="/${feat.id}">${esc(titleOf(feat.id))}</a></h3>
+    <p>${mdBold(feat.text)} <a href="/${feat.id}">Full article</a></p>
    </div></section>`:''}
    ${dyk.length?`<section class="panel dyk"><h2>Did you know…</h2><div><ul>${dyk.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></section>`:''}
   </div><div>
-   <section class="panel recent"><h2>Recently added sources</h2><div><ul>${recent.slice(0,5).map(([k,s])=>`<li><a href="#source-${k}">${esc(s.title)}</a><br><small>${esc(s.kind)} · added ${esc(s.added)}</small></li>`).join('')}</ul><a href="#sources">All sources</a></div></section>
-   <section class="panel"><h2>Help build it</h2><div><p style="margin-top:0"><b>${ART.filter(a=>a.needs&&a.needs.length).length}</b> articles need production dates, type studies, patents or photos. <a href="#needs-work">See the research list</a>.</p><p style="margin-bottom:0"><b>${wanted.length}</b> subjects are linked but not written yet: ${wanted.slice(0,6).map(id=>`<a class="red" href="#${id}">${esc(pretty(id))}</a>`).join(' · ')}${wanted.length>6?` · <a href="#wanted">more</a>`:''}</p></div></section>
+   <section class="panel recent"><h2>Recently added sources</h2><div><ul>${recent.slice(0,5).map(([k,s])=>`<li><a href="/source-${k}">${esc(s.title)}</a><br><small>${esc(s.kind)} · added ${esc(s.added)}</small></li>`).join('')}</ul><a href="/sources">All sources</a></div></section>
+   <section class="panel"><h2>Help build it</h2><div><p style="margin-top:0"><b>${ART.filter(a=>a.needs&&a.needs.length).length}</b> articles need production dates, type studies, patents or photos. <a href="/needs-work">See the research list</a>.</p><p style="margin-bottom:0"><b>${wanted.length}</b> subjects are linked but not written yet: ${wanted.slice(0,6).map(id=>`<a class="red" href="/${id}">${esc(pretty(id))}</a>`).join(' · ')}${wanted.length>6?` · <a href="/wanted">more</a>`:''}</p></div></section>
   </div></div>`;
   attachSuggest(document.getElementById('q2'),document.getElementById('sugg2'));
 }
@@ -421,32 +421,32 @@ function typeStudies(){
   const xs=ART.filter(a=>a.typestudy);
   const range=T=>{const ys=T.types.map(t=>(t.dates.match(/\d{4}/g)||[])).flat().map(Number);return ys.length?Math.min(...ys)+'–'+Math.max(...ys):''};
   V.innerHTML=`<h1 class="atitle">Identify your tool</h1><p class="short">Pick your tool, then answer a few questions about what you can see on it. The wiki narrows it down to a type and a date range.</p>
-   <div class="fams">${xs.map(a=>`<a class="fam" href="#${a.id}" data-ts="1"><div class="im"><img src="${a.img||famOf(a).img}" alt="" loading="lazy"></div><b>${esc(a.typestudy.title||a.title)}</b><span>${a.typestudy.types.length} types · ${esc(a.typestudy.range||range(a.typestudy))}</span></a>`).join('')}</div>
-   <section class="panel"><h2>Don't see your tool?</h2><div><p style="margin:0">More type studies are being added. If you know of one, or want to help build one from your own tools, <a href="#discuss">say so on the community page</a>. The <a href="#needs-work">research list</a> shows which tools still need one.</p></div></section>`;
+   <div class="fams">${xs.map(a=>`<a class="fam" href="/${a.id}" data-ts="1"><div class="im"><img src="${a.img||famOf(a).img}" alt="" loading="lazy"></div><b>${esc(a.typestudy.title||a.title)}</b><span>${a.typestudy.types.length} types · ${esc(a.typestudy.range||range(a.typestudy))}</span></a>`).join('')}</div>
+   <section class="panel"><h2>Don't see your tool?</h2><div><p style="margin:0">More type studies are being added. If you know of one, or want to help build one from your own tools, <a href="/discuss">say so on the community page</a>. The <a href="/needs-work">research list</a> shows which tools still need one.</p></div></section>`;
 }
 
 function browse(mode,fam){
-  const tabs=`<nav class="btabs" aria-label="Browse views"><a href="#browse"${mode==='family'?' class="on"':''}>By family</a><a href="#browse-az"${mode==='az'?' class="on"':''}>A to Z</a><a href="#browse-kind"${mode==='kind'?' class="on"':''}>By kind</a></nav>`;
-  const row=a=>`<li><a class="t" href="#${a.id}">${esc(a.title)}</a>${a.typestudy?' <small class="note">· has an identification tool</small>':''}<p>${esc(a.short)}</p></li>`;
+  const tabs=`<nav class="btabs" aria-label="Browse views"><a href="/browse"${mode==='family'?' class="on"':''}>By family</a><a href="/browse-az"${mode==='az'?' class="on"':''}>A to Z</a><a href="/browse-kind"${mode==='kind'?' class="on"':''}>By kind</a></nav>`;
+  const row=a=>`<li><a class="t" href="/${a.id}">${esc(a.title)}</a>${a.typestudy?' <small class="note">· has an identification tool</small>':''}<p>${esc(a.short)}</p></li>`;
   let h='';
-  if(mode==='az'){const xs=[...ART].sort((x,y)=>x.title.localeCompare(y.title,undefined,{numeric:true}));h=`<ul class="az">${xs.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a> <small>${esc(famOf(a).name)}</small></li>`).join('')}</ul>`}
+  if(mode==='az'){const xs=[...ART].sort((x,y)=>x.title.localeCompare(y.title,undefined,{numeric:true}));h=`<ul class="az">${xs.map(a=>`<li><a href="/${a.id}">${esc(a.title)}</a> <small>${esc(famOf(a).name)}</small></li>`).join('')}</ul>`}
   else if(mode==='kind')h=TYPES.map(([t,l])=>{const xs=ART.filter(a=>a.type===t).sort((x,y)=>x.title.localeCompare(y.title,undefined,{numeric:true}));return xs.length?`<h2 style="margin:24px 0 6px;font-size:21px">${l}</h2><ul class="res" style="margin-top:0">${xs.map(row).join('')}</ul>`:''}).join('');
   else{const fs=fam?FAMS.filter(f=>slug(f.name)===fam):FAMS.filter(f=>famArts(f).length);
-    if(fam){const f=fs[0];V.innerHTML=`<div class="crumb"><a href="#browse">Browse by family</a></div><h1 class="atitle">${esc(f?.name||pretty(fam))}</h1><p class="short">${esc(f?.blurb||'')}</p><ul class="res">${f?famArts(f).map(row).join(''):''}</ul>`;return}
-    h=`<div class="fams">${fs.map(f=>`<a class="fam" href="#fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>`}
+    if(fam){const f=fs[0];V.innerHTML=`<div class="crumb"><a href="/browse">Browse by family</a></div><h1 class="atitle">${esc(f?.name||pretty(fam))}</h1><p class="short">${esc(f?.blurb||'')}</p><ul class="res">${f?famArts(f).map(row).join(''):''}</ul>`;return}
+    h=`<div class="fams">${fs.map(f=>`<a class="fam" href="/fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>`}
   V.innerHTML=`<h1 class="atitle">Browse</h1><p class="short">${ART.length} articles.</p>${tabs}${h}`;
 }
 function category(slug){
   const xs=ART.filter(a=>a.cats.some(c=>c.toLowerCase().replace(/\W+/g,'-')===slug));
   const name=xs[0]?.cats.find(c=>c.toLowerCase().replace(/\W+/g,'-')===slug)||pretty(slug);
-  V.innerHTML=`<div class="crumb">Category</div><h1 class="atitle">${esc(name)}</h1><ul class="res">${xs.map(a=>`<li><a class="t" href="#${a.id}">${esc(a.title)}</a><p>${esc(a.short)}</p></li>`).join('')}</ul>`;
+  V.innerHTML=`<div class="crumb">Category</div><h1 class="atitle">${esc(name)}</h1><ul class="res">${xs.map(a=>`<li><a class="t" href="/${a.id}">${esc(a.title)}</a><p>${esc(a.short)}</p></li>`).join('')}</ul>`;
 }
 
 function citers(id){return ART.filter(a=>JSON.stringify(a).includes('{{r:'+id))}
 function sources(){
   const list=Object.entries(S);
   V.innerHTML=`<h1 class="atitle">Sources</h1><p class="short">Everything this wiki draws on. Sources known only through another source are marked "cited in."</p>
-  <ul class="res">${list.map(([k,s])=>`<li><a class="t" href="#source-${k}">${esc(s.title)}</a><div class="m">${esc(s.kind)} · cited by ${citers(k).length} article${citers(k).length===1?'':'s'}${s.via?' · cited in another source':''}</div></li>`).join('')}</ul>`;
+  <ul class="res">${list.map(([k,s])=>`<li><a class="t" href="/source-${k}">${esc(s.title)}</a><div class="m">${esc(s.kind)} · cited by ${citers(k).length} article${citers(k).length===1?'':'s'}${s.via?' · cited in another source':''}</div></li>`).join('')}</ul>`;
 }
 function source(id){
   const s=S[id];if(!s){missing(id);return}
@@ -456,24 +456,24 @@ function source(id){
     const k=s.reader,C=K[k],groups=[...new Set(C.secs.map(c=>c.cat))];
     const first=C.list.find(pg=>!pg.missing);
     reader=`<section class="readcat">
-     ${first?`<a class="rc-cover" href="#${pageHash(k,first.p)}"><img src="${cimg(k,first)}" style="${cpos(k,first)}" alt="First page of the catalogue"></a>`:''}
+     ${first?`<a class="rc-cover" href="/${pageHash(k,first.p)}"><img src="${cimg(k,first)}" style="${cpos(k,first)}" alt="First page of the catalogue"></a>`:''}
      <div><h2>Read the whole catalogue</h2>
       <p>Every page is here to read: the scan, plus its machine-read text for searching.</p>
-      <p class="rc-go"><a class="rc-btn" href="#pages-${k}">See all ${C.list.length} pages</a>${first?`<a class="rc-btn alt" href="#${pageHash(k,first.p)}">Start at the first page</a>`:''}</p>
+      <p class="rc-go"><a class="rc-btn" href="/pages-${k}">See all ${C.list.length} pages</a>${first?`<a class="rc-btn alt" href="/${pageHash(k,first.p)}">Start at the first page</a>`:''}</p>
       ${C.meta.note?`<p class="note" style="margin:0">${esc(C.meta.note)}</p>`:''}</div></section>
     <h2 style="margin:22px 0 6px">Jump to a section</h2>
-    ${groups.map(g=>`<h3 style="margin:14px 0 4px;font-size:17px">${esc(g)}</h3><p style="margin:0">${C.secs.filter(c=>c.cat===g).map(c=>`<a href="#c${k}-${c.id}">${esc(c.title)}</a>`).join(' · ')}</p>`).join('')}`;
+    ${groups.map(g=>`<h3 style="margin:14px 0 4px;font-size:17px">${esc(g)}</h3><p style="margin:0">${C.secs.filter(c=>c.cat===g).map(c=>`<a href="/c${k}-${c.id}">${esc(c.title)}</a>`).join(' · ')}</p>`).join('')}`;
   }
-  V.innerHTML=`<div class="crumb"><a href="#sources">Sources</a></div><h1 class="atitle">${esc(s.title)}</h1>
+  V.innerHTML=`<div class="crumb"><a href="/sources">Sources</a></div><h1 class="atitle">${esc(s.title)}</h1>
   <p class="short">${s.pocket?'Pocket catalogue · '+esc(s.pocket.year):esc(s.kind)+' · added '+esc(s.added)}</p>
-  ${s.pocket?`<p style="max-width:70ch;font-size:19px">${esc(s.pocket.blurb)} <a href="#${s.pocket.article}">Read about it</a> · <a href="#catalogues">All catalogues</a></p>
+  ${s.pocket?`<p style="max-width:70ch;font-size:19px">${esc(s.pocket.blurb)} <a href="/${s.pocket.article}">Read about it</a> · <a href="/catalogues">All catalogues</a></p>
    <div class="gallery">${s.pocket.cover?`<figure class="cover"><img src="${esc(s.pocket.cover)}" alt="Cover" data-z="${esc(s.pocket.cover)}"><figcaption>Cover</figcaption></figure>`:'<p class="note">No picture of this catalogue yet. If you have one, please <a href="mailto:${WIKI_MAIL}">email it in</a>.</p>'}${(s.pocket.pages||[]).map(([im,c])=>`<figure><img src="${esc(im)}" alt="${esc(c)}" data-z="${esc(im)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
    <p class="note">Click or tap a picture to see it larger.</p>`:''}
   ${reader}
   <p${reader?' style="margin-top:24px"':''}><b>Full citation:</b> ${cite(id)}</p>
-  ${s.via?`<p>This wiki knows this source through ${cite(s.via)} <a href="#source-${s.via}">(see that source)</a>. Checking the original directly would strengthen the articles that cite it.</p>`:''}
-  ${usedBy.length?`<p><b>Other works it cites:</b></p><ul>${usedBy.map(([k])=>`<li><a href="#source-${k}">${esc(S[k].title)}</a></li>`).join('')}</ul>`:''}
-  <h2 style="margin:24px 0 6px">Articles that cite it</h2><ul>${cs.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')||'<li>None yet</li>'}</ul>`;
+  ${s.via?`<p>This wiki knows this source through ${cite(s.via)} <a href="/source-${s.via}">(see that source)</a>. Checking the original directly would strengthen the articles that cite it.</p>`:''}
+  ${usedBy.length?`<p><b>Other works it cites:</b></p><ul>${usedBy.map(([k])=>`<li><a href="/source-${k}">${esc(S[k].title)}</a></li>`).join('')}</ul>`:''}
+  <h2 style="margin:24px 0 6px">Articles that cite it</h2><ul>${cs.map(a=>`<li><a href="/${a.id}">${esc(a.title)}</a></li>`).join('')||'<li>None yet</li>'}</ul>`;
 }
 
 function catBook(k,target){
@@ -488,18 +488,18 @@ function catBook(k,target){
       return `<div class="bsec" id="c${k}-${c.id}"><h2>${esc(c.title)}</h2>
        <p class="short">${lo?`Page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}`:''}</p>
        ${c.intro?`<p style="max-width:70ch">${esc(c.intro)}</p>`:''}
-       ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="#c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
-       ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
+       ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="/c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
+       ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
        ${c.models.length?`<p class="note">Model numbers in this section: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}</div>`};
     const page=pg=>`<section class="page" id="${pageHash(k,pg.p)}"><h3>${pg.label?esc(pg.label):'Page '+pg.p}</h3>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
      ${pg.t&&pg.t.length?`<details><summary>Show the typed text of page ${pg.p} (read by computer, may have mistakes)</summary>${pg.t.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}</section>`;
-    V.innerHTML=`<div id="book-${k}"><div class="crumb"><a href="#catalogues">Catalogues</a> › <a href="#source-${src}">About this catalogue</a></div>
+    V.innerHTML=`<div id="book-${k}"><div class="crumb"><a href="/catalogues">Catalogues</a> › <a href="/source-${src}">About this catalogue</a></div>
      <h1 class="atitle">${esc(C.meta.title)}</h1>
      <p class="short">${C.list.length} pages in one long scroll, in the order they were printed. Click or tap a page to see it larger.</p>
-     <div class="booknav"><label>Go to section: <select onchange="if(this.value)location.hash=this.value">${C.secs.map(c=>`<option value="c${k}-${c.id}">${esc(c.title)}${c.pp[0]?' (p. '+c.pp[0]+')':''}</option>`).join('')}</select></label>
-      <a href="#pages-${k}">See all pages as small pictures</a></div>
+     <div class="booknav"><label>Go to section: <select onchange="if(this.value)go(this.value)">${C.secs.map(c=>`<option value="c${k}-${c.id}">${esc(c.title)}${c.pp[0]?' (p. '+c.pp[0]+')':''}</option>`).join('')}</select></label>
+      <a href="/pages-${k}">See all pages as small pictures</a></div>
      ${C.secs.map(c=>head(c)+c.pages.map(page).join('')).join('')}
-     <p style="margin:30px 0"><b>End of the catalogue.</b> <a href="#catalogues">Back to all catalogues</a> · <a href="#source-${src}">About this catalogue</a></p></div>`;
+     <p style="margin:30px 0"><b>End of the catalogue.</b> <a href="/catalogues">Back to all catalogues</a> · <a href="/source-${src}">About this catalogue</a></p></div>`;
   }
   const sel=V.querySelector('.booknav select'),sec=K[k].secs.find(c=>target===`c${k}-${c.id}`||c.pages.some(pg=>pageHash(k,pg.p)===target));
   if(sel&&sec)sel.value=`c${k}-${sec.id}`;
@@ -508,34 +508,34 @@ function catBook(k,target){
 }
 function pages(k){
   const C=K[k];
-  V.innerHTML=`<div class="crumb"><a href="#source-${C.meta.source}">${esc(C.meta.title)}</a></div><h1 class="atitle">All ${C.list.length} pages</h1><div class="grid">${C.list.filter(pg=>!pg.missing).map(pg=>`<a href="#${pageHash(k,pg.p)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="">${pg.label?esc(pg.label):'p. '+pg.p}</a>`).join('')}</div>`;
+  V.innerHTML=`<div class="crumb"><a href="/source-${C.meta.source}">${esc(C.meta.title)}</a></div><h1 class="atitle">All ${C.list.length} pages</h1><div class="grid">${C.list.filter(pg=>!pg.missing).map(pg=>`<a href="/${pageHash(k,pg.p)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="">${pg.label?esc(pg.label):'p. '+pg.p}</a>`).join('')}</div>`;
 }
 function catalogues(){
   const pk=Object.entries(S).filter(([k,x])=>x.pocket).sort((a,b)=>a[1].pocket.sort-b[1].pocket.sort);
   V.innerHTML=`<h1 class="atitle">Catalogues</h1><p class="short">Stanley's own trade catalogues and price lists, scanned page by page, from 1892 to about 1958.</p>
   <h2 class="secthead">Full catalogues</h2>
-  <ul class="res">${CATKEYS.map(k=>{const C=K[k];return `<li><a class="t" href="#source-${C.meta.source}">${esc(C.meta.title)}</a><div class="m">${C.list.length} pages · ${C.secs.length} sections${C.meta.note?' · '+esc(C.meta.note):''}</div></li>`}).join('')}</ul>
+  <ul class="res">${CATKEYS.map(k=>{const C=K[k];return `<li><a class="t" href="/source-${C.meta.source}">${esc(C.meta.title)}</a><div class="m">${C.list.length} pages · ${C.secs.length} sections${C.meta.note?' · '+esc(C.meta.note):''}</div></li>`}).join('')}</ul>
   ${pk.length?`<h2 class="secthead" style="margin-top:28px">Pocket catalogues</h2>
-  <p style="max-width:70ch">Small booklets and fold-out brochures Stanley mailed to customers and packed with its tools. <a href="#stanley-pocket-catalogues">Read their story</a>.</p>
-  <div class="pocket">${pk.map(([k,x])=>`<a href="#source-${k}"><div class="im">${x.pocket.cover?`<img src="${esc(x.pocket.cover)}" alt="" loading="lazy">`:'No picture yet'}</div><b>${esc(x.title.replace(/ \([^)]*\)$/,''))}</b><span>${esc(x.pocket.year)} · ${esc(x.pocket.blurb)}</span></a>`).join('')}</div>`:''}`;
+  <p style="max-width:70ch">Small booklets and fold-out brochures Stanley mailed to customers and packed with its tools. <a href="/stanley-pocket-catalogues">Read their story</a>.</p>
+  <div class="pocket">${pk.map(([k,x])=>`<a href="/source-${k}"><div class="im">${x.pocket.cover?`<img src="${esc(x.pocket.cover)}" alt="" loading="lazy">`:'No picture yet'}</div><b>${esc(x.title.replace(/ \([^)]*\)$/,''))}</b><span>${esc(x.pocket.year)} · ${esc(x.pocket.blurb)}</span></a>`).join('')}</div>`:''}`;
 }
 function needsWork(){
   const xs=ART.filter(a=>a.needs&&a.needs.length);
   const fams=[...new Set(xs.map(a=>a.family||'Other'))];
   V.innerHTML=`<h1 class="atitle">Needs work</h1><p class="short">${xs.length} starter articles, built from catalogue listings and waiting for more sources. Use this as a research list.</p>
-  ${fams.map(f=>`<h2 style="margin:24px 0 6px;font-size:21px">${esc(f)}</h2><ul class="res" style="margin-top:0">${xs.filter(a=>(a.family||'Other')===f).map(a=>`<li><a class="t" href="#${a.id}">${esc(a.title)}</a><div class="m">Needs: ${a.needs.map(esc).join(' · ')}</div></li>`).join('')}</ul>`).join('')}`;
+  ${fams.map(f=>`<h2 style="margin:24px 0 6px;font-size:21px">${esc(f)}</h2><ul class="res" style="margin-top:0">${xs.filter(a=>(a.family||'Other')===f).map(a=>`<li><a class="t" href="/${a.id}">${esc(a.title)}</a><div class="m">Needs: ${a.needs.map(esc).join(' · ')}</div></li>`).join('')}</ul>`).join('')}`;
 }
 function wanted(){
   const w=Object.keys(back).filter(id=>!exists(id));
   V.innerHTML=`<h1 class="atitle">Wanted articles</h1><p class="short">Subjects that existing articles link to but nobody has written yet. Red links lead here.</p>
-  <ul class="res">${w.map(id=>`<li><a class="t red" href="#${id}">${esc(pretty(id))}</a><div class="m">Linked from ${back[id].map(x=>esc(titleOf(x))).join(', ')}</div></li>`).join('')}</ul>`;
+  <ul class="res">${w.map(id=>`<li><a class="t red" href="/${id}">${esc(pretty(id))}</a><div class="m">Linked from ${back[id].map(x=>esc(titleOf(x))).join(', ')}</div></li>`).join('')}</ul>`;
 }
 function about(){
   const tools=ART.filter(a=>(a.cats||[]).includes('Tools')).length, cats=CATKEYS.length;
   V.innerHTML=`<h1 class="atitle">About Stanley Tools Wiki</h1><p class="short">An independent encyclopedia of antique hand tools, for collectors and the people who still use them.</p>
   <div style="max-width:72ch">
   <h2 style="margin:22px 0 8px">What this is</h2>
-  <p>The wiki covers old hand tools, the companies and people who made them, and how the tools changed over the years. Most of it so far is about Stanley planes. It has ${ART.length} articles, ${tools} of them on tools and tool types, and ${cats} of Stanley's own catalogues that you can <a href="#catalogues">read page by page</a>.</p>
+  <p>The wiki covers old hand tools, the companies and people who made them, and how the tools changed over the years. Most of it so far is about Stanley planes. It has ${ART.length} articles, ${tools} of them on tools and tool types, and ${cats} of Stanley's own catalogues that you can <a href="/catalogues">read page by page</a>.</p>
   <p>It is run by Seth, a collector of antique tools, as a hobby. It is free to read.</p>
   <section class="panel" style="margin:22px 0"><h2>Not affiliated with Stanley</h2><div><p style="margin:0">Stanley Tools Wiki is an independent collectors' project. It is not affiliated with, endorsed by or connected to Stanley Black &amp; Decker, Inc. or The Stanley Works. "Stanley" and the names of Stanley tools are trademarks of their owners, used here only to identify the tools described.</p></div></section>
   <h2 style="margin:22px 0 8px">How the articles are made</h2>
@@ -554,8 +554,8 @@ function about(){
   <p>Corrections, research, catalogue scans and photos of your own tools are all welcome. You can:</p>
   <ul>
    <li>Email <a href="mailto:stanleytoolswiki@gmail.com">stanleytoolswiki@gmail.com</a></li>
-   <li>Post on the <a href="#discuss">community discussion</a> page${discOn()?", or on an article's Discussion tab to discuss that article":""}</li>
-   <li>See what's missing: <a href="#needs-work">articles that need work</a> and <a href="#wanted">wanted articles</a></li>
+   <li>Post on the <a href="/discuss">community discussion</a> page${discOn()?", or on an article's Discussion tab to discuss that article":""}</li>
+   <li>See what's missing: <a href="/needs-work">articles that need work</a> and <a href="/wanted">wanted articles</a></li>
   </ul>
   <p>If something here uses your work and you'd like it credited differently or taken down, email the address above.</p>
   </div>`;
@@ -588,9 +588,9 @@ function threadBox(id,term,box){
 }
 const talkRules=`<div class="talknote"><b>How discussion pages work.</b> Use this page to suggest corrections, add sources, ask questions or share photos of your own examples. Please say where your information comes from: a catalogue, a patent, a book, or a tool in your hands. Good additions get written into the article with a footnote crediting you. ${PROV==='giscus'?`Commenting needs a free GitHub account. No account? <a href="mailto:${WIKI_MAIL}">Email your addition</a> instead.`:'No account is needed; just give a name.'}</div>`;
 function talk(a){
-  V.innerHTML=`<div class="crumb"><a href="#">Main page</a> › <a href="#${a.id}">${esc(a.title)}</a></div>
+  V.innerHTML=`<div class="crumb"><a href="/">Main page</a> › <a href="/${a.id}">${esc(a.title)}</a></div>
    <h1 class="atitle" style="border:0;padding-bottom:0">Discussion: ${esc(a.title)}</h1>
-   <nav class="tabs" aria-label="Page views"><a href="#${a.id}">Article</a><a class="on" href="#talk-${a.id}">Discussion</a></nav>
+   <nav class="tabs" aria-label="Page views"><a href="/${a.id}">Article</a><a class="on" href="/talk-${a.id}">Discussion</a></nav>
    ${talkRules}<div id="tbox"></div>`;
   threadBox(a.id,'Talk: '+a.title+' ['+a.id+']',document.getElementById('tbox'));
 }
@@ -636,7 +636,7 @@ function search(q){
 function snip(raw,q){const w=norm(q).split(' ')[0];const i=raw.toLowerCase().indexOf(w);if(i<0||!raw)return '';const s=Math.max(0,i-60);return (s?'…':'')+esc(raw.slice(s,i+100)).replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'…'}
 function results(q){
   const r=search(q);
-  V.innerHTML=`<h1 class="atitle">Search results</h1><p class="short">For “${esc(q)}”</p>${r.length?`<ul class="res">${r.map(({x})=>`<li><a class="t" href="#${x.href}">${esc(x.title)}</a><div class="m">${esc(x.kind)} · ${esc(x.sub)}</div>${snip(x.raw,q)?`<p>${snip(x.raw,q)}</p>`:''}</li>`).join('')}</ul>`:'<p>No results. It may be a good subject for a new article.</p>'}`;
+  V.innerHTML=`<h1 class="atitle">Search results</h1><p class="short">For “${esc(q)}”</p>${r.length?`<ul class="res">${r.map(({x})=>`<li><a class="t" href="/${x.href}">${esc(x.title)}</a><div class="m">${esc(x.kind)} · ${esc(x.sub)}</div>${snip(x.raw,q)?`<p>${snip(x.raw,q)}</p>`:''}</li>`).join('')}</ul>`:'<p>No results. It may be a good subject for a new article.</p>'}`;
 }
 
 // count each view of an article, catalogue page or search with GoatCounter; wait a moment so typing a search or
@@ -644,7 +644,7 @@ function results(q){
 let cvT=0;
 function countView(){
   clearTimeout(cvT);
-  const h=decodeURIComponent(location.hash.slice(1));
+  const h=curRoute();
   if(/^ref-\d+$/.test(h)||h==='dont-count-me'||localStorage.getItem('skipgc')==='t')return;
   cvT=setTimeout(()=>{
     const go=()=>window.goatcounter.count({path:'/'+h,title:(document.querySelector('#view h1')?.textContent||'Main page').trim()});
@@ -652,7 +652,7 @@ function countView(){
     else{let n=0;const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go()}else if(++n>20)clearInterval(t)},500)}
   },1200);
 }
-// owner's switch: stanleytoolswiki.com/#dont-count-me stops this browser being counted (GoatCounter honours skipgc too)
+// owner's switch: stanleytoolswiki.com/dont-count-me stops this browser being counted (GoatCounter honours skipgc too)
 function dontCount(){
   const off=localStorage.getItem('skipgc')==='t';
   V.innerHTML=`<h1 class="atitle">Visit counting in this browser</h1>
@@ -661,8 +661,15 @@ function dontCount(){
    <p class="note">This only affects this browser on this device. Do it once on each phone, tablet and computer you use. Clearing the browser's data turns it off.</p>`;
   document.getElementById('gctog').onclick=()=>{if(off)localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t');dontCount()};
 }
+// the page being shown: from the address (/stanley-no-4), or an old-style #address
+function curRoute(){
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^ref-\d+$/.test(h))return h;
+  return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/^index$/,'');
+}
+function go(h){h=String(h).replace(/^[#/]+/,'');history.pushState(null,'','/'+encodeURI(h));route();setTitle();countView()}
+function setTitle(){const t=document.querySelector('#view h1')?.textContent.trim();document.title=curRoute()&&t?t+' – Stanley Tools Wiki':'Stanley Tools Wiki'}
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
+  const h=curRoute();
   if(!h.startsWith('search-'))Q.value='';
   document.getElementById('zoom').style.display='none';document.getElementById('backref').style.display='none';
   const top=()=>scrollTo(0,0);
@@ -699,12 +706,12 @@ function attachSuggest(inp,box){
   const close=()=>{box.style.display='none';act=-1};
   const draw=()=>{const q=inp.value.trim();if(!q){close();return}
     items=search(q).slice(0,7);
-    box.innerHTML=items.map((r,i)=>`<a href="#${r.x.href}" class="${i===act?'on':''}" role="option"><span>${esc(r.x.title)}</span><small>${esc(r.x.label||r.x.kind)}</small></a>`).join('')+`<a href="#search-${encodeURIComponent(q.replace(/\s+/g,'-'))}" class="all">See all results for “${esc(q)}”</a>`;
+    box.innerHTML=items.map((r,i)=>`<a href="/${r.x.href}" class="${i===act?'on':''}" role="option"><span>${esc(r.x.title)}</span><small>${esc(r.x.label||r.x.kind)}</small></a>`).join('')+`<a href="/search-${encodeURIComponent(q.replace(/\s+/g,'-'))}" class="all">See all results for “${esc(q)}”</a>`;
     box.style.display='block'};
   let tm;inp.addEventListener('input',()=>{clearTimeout(tm);act=-1;tm=setTimeout(draw,120)});
   inp.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(box.style.display!=='block')return;e.preventDefault();act=Math.max(-1,Math.min(items.length-1,act+(e.key==='ArrowDown'?1:-1)));draw()}
-    else if(e.key==='Enter'){const q=inp.value.trim();if(!q)return;const to=act>=0&&items[act]?items[act].x.href:'search-'+q.replace(/\s+/g,'-');close();location.hash=to;inp.blur()}
+    else if(e.key==='Enter'){const q=inp.value.trim();if(!q)return;const to=act>=0&&items[act]?items[act].x.href:'search-'+q.replace(/\s+/g,'-');close();go(to);inp.blur()}
     else if(e.key==='Escape')close()});
   inp.addEventListener('blur',()=>setTimeout(close,180));
   box.addEventListener('mousedown',e=>e.preventDefault());
@@ -714,16 +721,23 @@ attachSuggest(Q,document.getElementById('sugg'));
 const MB=document.getElementById('menu'),SIDE=document.getElementById('side');
 MB.addEventListener('click',()=>{const o=SIDE.classList.toggle('open');MB.setAttribute('aria-expanded',o)});
 SIDE.addEventListener('click',e=>{if(e.target.closest('a')){SIDE.classList.remove('open');MB.setAttribute('aria-expanded','false')}});
-document.getElementById('rand').addEventListener('click',e=>{e.preventDefault();location.hash=ART[Math.floor(Math.random()*ART.length)].id});
+document.getElementById('rand').addEventListener('click',e=>{e.preventDefault();go(ART[Math.floor(Math.random()*ART.length)].id)});
 V.addEventListener('click',e=>{
   const g=e.target.closest('[data-goto]');if(g){e.preventDefault();goTo(g.dataset.goto);return}
   if(e.target.closest('a[data-ts]'))window._goTS=true;
-  const r=e.target.closest('a[data-ref]');if(r){e.preventDefault();const el=document.getElementById('ref-'+r.dataset.ref);if(el){const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';el.scrollIntoView({block:'center'});history.replaceState(null,'',location.hash)}return}
+  const r=e.target.closest('a[data-ref]');if(r){e.preventDefault();const el=document.getElementById('ref-'+r.dataset.ref);if(el){const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';el.scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname)}return}
   const z=e.target.closest('[data-z]');if(z){const d=document.getElementById('zoom');const zi=d.querySelector('img');zi.src=z.dataset.z;zi.style.cssText=z.dataset.zs||'';d.style.display='block';d.scrollTop=0}
 });
 document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.style.display='none');
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('zoom').style.display='none'});
-addEventListener('hashchange',()=>{route();countView()});
+// pages have real addresses (stanleytoolswiki.com/stanley-no-4); old #addresses are turned into those
+addEventListener('popstate',()=>{route();setTitle();countView()});
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||/^ref-\d+$/.test(h))return;history.replaceState(null,'','/'+encodeURI(h));route();setTitle();countView()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const href=a.getAttribute('href');if(!/^\/[^.]*$/.test(href))return;
+  e.preventDefault();go(decodeURIComponent(href.slice(1)));
+});
 addEventListener('claude:export',e=>e.detail.setRows('#view',ART.map(a=>({Article:a.title,Kind:a.type,Summary:a.short,Text:plain(a.body)}))));
 
 // 'no-cache' asks the server whether the data changed (cheap when it hasn't), so new articles show up right after an update
@@ -735,7 +749,8 @@ fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.c
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});
   for(const a of ART){const txt=JSON.stringify(a);for(const m of txt.matchAll(/\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g)){(back[m[1]]??=[]);if(!back[m[1]].includes(a.id))back[m[1]].push(a.id)}for(const id of a.see){(back[id]??=[]);if(!back[id].includes(a.id))back[id].push(a.id)}}
-  buildIdx();route();countView();
+  {const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^ref-\d+$/.test(h))history.replaceState(null,'','/'+encodeURI(h))}
+  buildIdx();route();setTitle();countView();
 }).catch(err=>{console.error('load failed',err&&err.stack||err);V.innerHTML='<p style="font-size:20px">Sorry, the wiki didn\'t load properly.</p><p><button type="button" onclick="location.reload()" style="padding:12px 20px;font-size:18px;cursor:pointer">Try again</button></p><p class="note">If it keeps happening, email stanleytoolswiki@gmail.com.</p>';console.error(err)});
 }
 </script>

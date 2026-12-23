@@ -190,6 +190,12 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 <style>
 .page{margin:30px 0;border-top:1px solid var(--line);padding-top:16px}
 .page h2{font-size:21px;margin-bottom:10px}
+.page h3{font-size:19px;margin:0 0 10px}
+.page,.bsec{scroll-margin-top:70px}
+.bsec{margin:44px 0 0;padding:18px 0 0;border-top:3px solid var(--ink)}
+.bsec h2{font-size:26px;margin:0 0 4px}
+.booknav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.booknav select{font-size:16.5px;padding:6px;max-width:min(520px,90vw)}
 .scan{background:var(--scan);border:1px solid var(--line);padding:8px;max-width:760px;cursor:zoom-in}
 .scan img{width:100%;display:block;aspect-ratio:396/540;height:auto}
 details{margin-top:10px;max-width:70ch}summary{cursor:pointer;color:var(--link);font-size:16.5px;padding:8px 0}
@@ -219,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=4;
+const SITE_VERSION=5;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -470,25 +476,35 @@ function source(id){
   <h2 style="margin:24px 0 6px">Articles that cite it</h2><ul>${cs.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')||'<li>None yet</li>'}</ul>`;
 }
 
-function catSection(k,c){
-  const C=K[k],src=C.meta.source,lo=c.pp[0],hi=c.pp[1];
-  const rx=new RegExp('\\{\\{r:'+src+'\\|pp?\\. ([\\d–, ]+)\\}\\}','g');
-  const rel=ART.filter(a=>{const m=JSON.stringify(a).match(rx)||[];return m.some(x=>(x.match(/\d+/g)||[]).some(n=>+n>=lo&&+n<=hi))});
-  const others=CATKEYS.filter(x=>x!==k&&K[x].byId[c.id]);
-  const yl=x=>({'1900':'about 1900','1958':'about 1958'}[x]||x);
-  const si=C.secs.indexOf(c),prev=C.secs[si-1],next=C.secs[si+1];
-  const nav=`<nav class="secnav" aria-label="Sections">${prev?`<a href="#c${k}-${prev.id}">← ${esc(prev.title)}</a>`:'<span></span>'}<a href="#source-${src}">All sections</a>${next?`<a href="#c${k}-${next.id}">${esc(next.title)} →</a>`:'<span></span>'}</nav>`;
-  V.innerHTML=`<div class="crumb"><a href="#sources">Sources</a> › <a href="#source-${src}">${esc(C.meta.title)}</a></div>
-   <h1 class="atitle">${esc(c.title)}</h1><p class="short">${esc(C.meta.title)}${lo?` · page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}`:''}</p>
-   <p style="max-width:70ch">${esc(c.intro)}</p>
-   ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="#c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
-   ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
-   ${c.models.length?`<p class="note">Model numbers on these pages: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}
-   <p class="note">Click or tap a page to see it larger.</p>
-   ${nav}
-   ${c.pages.map(pg=>`<section class="page" id="${pageHash(k,pg.p)}"><h2>${pg.label?esc(pg.label):'Page '+pg.p}</h2>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
-   ${pg.t&&pg.t.length?`<details${c.pages.length===1?' open':''}><summary>Show the typed text of page ${pg.p} (read by computer, may have mistakes)</summary>${pg.t.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}</section>`).join('')}
-   ${nav}`;
+function catBook(k,target){
+  const C=K[k],src=C.meta.source;
+  if(!document.getElementById('book-'+k)){
+    const rx=new RegExp('\\{\\{r:'+src+'\\|pp?\\. ([\\d–, ]+)\\}\\}','g');
+    const used=ART.map(a=>[a,(JSON.stringify(a).match(rx)||[]).flatMap(x=>(x.match(/\d+/g)||[]).map(Number))]).filter(x=>x[1].length);
+    const yl=x=>({'1900':'about 1900','1958':'about 1958'}[x]||x);
+    const head=c=>{const lo=c.pp[0],hi=c.pp[1];
+      const rel=used.filter(([a,ns])=>ns.some(n=>n>=lo&&n<=hi)).map(x=>x[0]);
+      const others=CATKEYS.filter(x=>x!==k&&K[x].byId[c.id]);
+      return `<header class="bsec" id="c${k}-${c.id}"><h2>${esc(c.title)}</h2>
+       <p class="short">${lo?`Page${hi>lo?"s":""} ${lo}${hi>lo?'–'+hi:''}`:''}</p>
+       ${c.intro?`<p style="max-width:70ch">${esc(c.intro)}</p>`:''}
+       ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="#c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
+       ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="#${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
+       ${c.models.length?`<p class="note">Model numbers in this section: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}</header>`};
+    const page=pg=>`<section class="page" id="${pageHash(k,pg.p)}"><h3>${pg.label?esc(pg.label):'Page '+pg.p}</h3>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
+     ${pg.t&&pg.t.length?`<details><summary>Show the typed text of page ${pg.p} (read by computer, may have mistakes)</summary>${pg.t.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}</section>`;
+    V.innerHTML=`<div id="book-${k}"><div class="crumb"><a href="#catalogues">Catalogues</a> › <a href="#source-${src}">About this catalogue</a></div>
+     <h1 class="atitle">${esc(C.meta.title)}</h1>
+     <p class="short">${C.list.length} pages in one long scroll, in the order they were printed. Click or tap a page to see it larger.</p>
+     <div class="booknav"><label>Go to section: <select onchange="if(this.value)location.hash=this.value">${C.secs.map(c=>`<option value="c${k}-${c.id}">${esc(c.title)}${c.pp[0]?' (p. '+c.pp[0]+')':''}</option>`).join('')}</select></label>
+      <a href="#pages-${k}">See all pages as small pictures</a></div>
+     ${C.secs.map(c=>head(c)+c.pages.map(page).join('')).join('')}
+     <p style="margin:30px 0"><b>End of the catalogue.</b> <a href="#catalogues">Back to all catalogues</a> · <a href="#source-${src}">About this catalogue</a></p></div>`;
+  }
+  const sel=V.querySelector('.booknav select'),sec=K[k].secs.find(c=>target===`c${k}-${c.id}`||c.pages.some(pg=>pageHash(k,pg.p)===target));
+  if(sel&&sec)sel.value=`c${k}-${sec.id}`;
+  const el=target&&document.getElementById(target);
+  if(el)el.scrollIntoView();else scrollTo(0,0);
 }
 function pages(k){
   const C=K[k];
@@ -660,10 +676,10 @@ function route(){
   if(h.startsWith('source-')){source(h.slice(7));return top()}
   if(h.startsWith('category-')){category(h.slice(9));return top()}
   for(const k of CATKEYS){
-    if(h.startsWith('c'+k+'-')&&K[k].byId[h.slice(k.length+2)]){catSection(k,K[k].byId[h.slice(k.length+2)]);return top()}
+    if(h.startsWith('c'+k+'-')&&K[k].byId[h.slice(k.length+2)]){catBook(k,h);return}
     if(h==='pages-'+k||(k==='1914'&&h==='pages')){pages(k);return top()}
     const pm=h.match(new RegExp('^'+K[k].meta.pre+'-([A-Za-z0-9]+)$'));
-    if(pm&&K[k].pageOf[pm[1]]){catSection(k,K[k].pageOf[pm[1]]);document.getElementById(h)?.scrollIntoView();return}
+    if(pm&&K[k].pageOf[pm[1]]){catBook(k,h);return}
   }
   if(h==='catalogues'){catalogues();return top()}
   if(h==='wanted'){wanted();return top()}

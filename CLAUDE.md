@@ -84,6 +84,7 @@ Markup inside `info`, `cap` and `body`:
 - Each article has at most one `## In Stanley's catalogues` section: add new catalogues to its dated list, never a second section.
 - Don't name an article section or infobox row after a single catalogue ("In the 1914 catalogue", "1914 listing"). When a tool appears in several catalogues, give one dated list or timeline under "In Stanley's catalogues", and add each new catalogue to it.
 
+- Write like Wikipedia: state facts plainly and let the footnote say where they come from ("Stanley made it from 1898 to 1977.{{r:walter|p. 276}}", not "John Walter dates it from 1898 to 1977"). Name a source or person in the text only for an opinion ("Leach finds it awkward to hold"), inside a `!! Sources differ.` box, or for a named piece of research (Sheffield's type study, Kaune's Bed Rock study). Don't merge differing figures into one; when a fact rests on a single collector's observation, say so in the wording ("one collector reports…"). Footnotes carry the credit: one source per discussion thread, listing the people whose comments were used.
 - Write every article in your own words. Never paste the source's text. Short quotes (under 15 words) are fine for key wording, like a memo.
 - Every fact needs a footnote. Anything you know but can't source gets `{{cn}}`. Don't add facts from memory without marking them.
 - Credit researchers by name when the owner provides it. Facts from a single collector are that collector's findings: say so when they are opinions ("arguably the best ever made").

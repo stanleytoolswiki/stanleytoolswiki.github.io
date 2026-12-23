@@ -1,5 +1,5 @@
 {
-  "site_version": 2,
+  "site_version": 3,
   "catalogues": [
     {
       "key": "1892",
@@ -61,7 +61,7 @@
       "title": "Stanley Catalogue No. 34 (1914)",
       "pre": "page",
       "img": "img/p{i:3}.jpg",
-      "note": "The complete catalogue, 144 pages."
+      "note": "The complete catalogue, 144 pages. Scan courtesy of Lost Art Press, which published it free."
     },
     {
       "key": "1934",

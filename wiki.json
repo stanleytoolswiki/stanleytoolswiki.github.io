@@ -1,5 +1,5 @@
 {
-  "site_version": 3,
+  "site_version": 4,
   "catalogues": [
     {
       "key": "1892",
@@ -29,8 +29,10 @@
       "file": "catalogue-1902.json",
       "title": "Stanley Catalogue No. 28 (1902)",
       "pre": "p1902",
-      "img": "img/c1902/p{i:2}.jpg",
-      "note": "An excerpt: catalogue pages 26–48, mostly planes. Page 45 is missing."
+      "img": "img/c1902/s{i:2}.jpg",
+      "note": "An excerpt: catalogue pages 26–48, mostly planes. Page 45 is missing.",
+      "per": 8,
+      "ar": "758/1010"
     },
     {
       "key": "1907",
@@ -42,6 +44,17 @@
       "per": 4,
       "ar": "564/900",
       "note": "The full 1907 catalogue, 144 printed pages with covers, from rules and levels through planes, braces and mitre boxes to reference tables. No pages missing."
+    },
+    {
+      "key": "1909",
+      "source": "stanley-1909",
+      "file": "catalogue-1909.json",
+      "title": "Stanley Rule & Level Co. catalogue (1909)",
+      "pre": "p1909",
+      "img": "img/c1909/s{i:2}.jpg",
+      "per": 8,
+      "ar": "904/620",
+      "note": "The 1909 catalogue, printed landscape, 132 printed pages with covers: rules, levels, squares, gauges, planes, mitre boxes, braces, screw drivers and small tools. Most pages pair a photograph with a price table."
     },
     {
       "key": "1912",
@@ -60,8 +73,32 @@
       "file": "articles.json",
       "title": "Stanley Catalogue No. 34 (1914)",
       "pre": "page",
-      "img": "img/p{i:3}.jpg",
-      "note": "The complete catalogue, 144 pages. Scan courtesy of Lost Art Press, which published it free."
+      "img": "img/c1914/s{i:2}.jpg",
+      "note": "The complete catalogue, 144 pages. Scan courtesy of Lost Art Press, which published it free.",
+      "per": 8,
+      "ar": "760/1036"
+    },
+    {
+      "key": "1916",
+      "source": "stanley-1916",
+      "file": "catalogue-1916.json",
+      "title": "Stanley Catalogue No. 34 (copyright 1916)",
+      "pre": "p1916",
+      "img": "img/c1916/s{i:2}.jpg",
+      "per": 8,
+      "ar": "624/900",
+      "note": "Catalogue No. 34, copyright 1916, about 150 printed pages. It announces improved Bailey and Bed Rock planes, mitre boxes and Zig Zag rules, and new lines of breast drills, steel squares, hammers and small vises. The scan was labelled 1915, but the title page says copyrighted 1916."
+    },
+    {
+      "key": "1929",
+      "source": "stanley-1929",
+      "file": "catalogue-1929.json",
+      "title": "Stanley Catalogue No. 34 (1929)",
+      "pre": "p1929",
+      "img": "img/c1929/s{i:2}.jpg",
+      "per": 8,
+      "ar": "629/900",
+      "note": "The original 1929 edition of Catalogue No. 34, about 200 printed pages, with a section of new tools at the back. The same catalogue was reissued in April 1934 (see the 1934 entry)."
     },
     {
       "key": "1934",
@@ -73,6 +110,72 @@
       "per": 4,
       "ar": "640/900",
       "note": "The 1929 catalogue (Catalogue No. 34, The Stanley Works) as reissued in April 1934, with a lettered supplement of new tools at the front. About 220 pages; pages 18–19 are missing from the scan."
+    },
+    {
+      "key": "1940",
+      "source": "stanley-1940",
+      "file": "catalogue-1940.json",
+      "title": "Stanley Industrial Catalog No. 50 (1940)",
+      "pre": "p1940",
+      "img": "img/c1940/s{i:2}.jpg",
+      "per": 8,
+      "ar": "715/900",
+      "note": "A 58-page industrial catalogue dated October 1, 1940, showing the tools Stanley sold to factories and shops: rules, levels, planes, braces, screw drivers, chisels, soldering irons, hammers and anvil tools."
+    },
+    {
+      "key": "1941",
+      "source": "stanley-1941",
+      "file": "catalogue-1941.json",
+      "title": "Stanley Catalogue No. 34 (August 1941)",
+      "pre": "p1941",
+      "img": "img/c1941/s{i:2}.jpg",
+      "per": 8,
+      "ar": "625/900",
+      "note": "Catalogue No. 34, August 1941 edition, about 234 printed pages. Its opening note warns that wartime conditions made prices uncertain and stopped some tools for the time being."
+    },
+    {
+      "key": "1949",
+      "source": "stanley-1949",
+      "file": "catalogue-1949.json",
+      "title": "Stanley Catalog No. 34 (1949)",
+      "pre": "p1949",
+      "img": "img/c1949/s{i:2}.jpg",
+      "per": 8,
+      "ar": "648/900",
+      "note": "Catalog No. 34, 1949 edition, about 200 printed pages, opening with a separately numbered section of \"Yankee\" tools. Page text was read by machine; the page images are the authority."
+    },
+    {
+      "key": "1953",
+      "source": "stanley-1953",
+      "file": "catalogue-1953.json",
+      "title": "Stanley Catalog No. 34 (1953)",
+      "pre": "p1953",
+      "img": "img/c1953/s{i:2}.jpg",
+      "per": 8,
+      "ar": "637/900",
+      "note": "Catalog No. 34, 1953 edition, about 210 printed pages, with a quick index on the title page. Page text was read by machine; the page images are the authority."
+    },
+    {
+      "key": "1955",
+      "source": "stanley-1955",
+      "file": "catalogue-1955.json",
+      "title": "Stanley \"Do It Better\" Catalog No. 55A (1955)",
+      "pre": "p1955",
+      "img": "img/c1955/s{i:2}.jpg",
+      "per": 8,
+      "ar": "637/900",
+      "note": "A 48-page illustrated catalogue for homeowners and craftsmen, copyright 1955, with a dealer's imprint on the cover."
+    },
+    {
+      "key": "1957",
+      "source": "stanley-1957",
+      "file": "catalogue-1957.json",
+      "title": "Stanley Combined Price Book (March 1957)",
+      "pre": "p1957",
+      "img": "img/c1957/s{i:2}.jpg",
+      "per": 8,
+      "ar": "742/900",
+      "note": "A 74-page dealers' price book of March 11, 1957, covering the Stanley, Handyman, Russell Jennings, \"Yankee\" and Stanley-Atha lines, with small pictures and list prices."
     },
     {
       "key": "1958",
@@ -640,6 +743,69 @@
       "cite": "''Stanley Special and Custom Rules''. Book on Stanley's special-order and custom rules, cited by Scott Lynk (pp. 112–114). Not read directly.",
       "via": "lynk-2017",
       "added": "2026-12-21"
+    },
+    "stanley-1909": {
+      "title": "Stanley Rule & Level Co. catalogue (1909)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Carpenters' & Mechanics' Tools''. New Britain, Conn., copyright 1909. Landscape-format trade catalogue, 132 printed pages with covers. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1909"
+    },
+    "stanley-1916": {
+      "title": "Stanley Catalogue No. 34 (copyright 1916)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Rule & Level Co. ''Catalogue No. 34''. New Britain, Conn., copyright 1916. This copy carries the stamp of Matlack, Kerr & Co., hardware, Philadelphia. The owner's file was labelled 1915. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1916"
+    },
+    "stanley-1929": {
+      "title": "Stanley Catalogue No. 34 (1929)",
+      "kind": "Trade catalogue",
+      "cite": "The Stanley Works. ''Stanley Tools for Carpenters and Mechanics'', Catalogue No. 34. New Britain, Conn., copyright 1929. Dealer's stamp of Paterson Bros., New York. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1929"
+    },
+    "stanley-1940": {
+      "title": "Stanley Industrial Catalog No. 50 (1940)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools, Division of The Stanley Works. ''Industrial Catalog No. 50''. New Britain, Conn., dated October 1, 1940. Dealer's stamp of the Steinman Hardware Co., Lancaster, Pa. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1940"
+    },
+    "stanley-1941": {
+      "title": "Stanley Catalogue No. 34 (August 1941)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools, Division of The Stanley Works. ''Catalogue No. 34'', August 1941 edition. New Britain, Conn., copyright 1941. It notes that the national emergency had stopped some tools for the time being. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1941"
+    },
+    "stanley-1949": {
+      "title": "Stanley Catalog No. 34 (1949)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools, Division of The Stanley Works. ''Catalog No. 34'', 1949 edition. New Britain, Conn. Opens with a section of \"Yankee\" tools. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1949"
+    },
+    "stanley-1953": {
+      "title": "Stanley Catalog No. 34 (1953)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools, Division of The Stanley Works. ''Catalog No. 34'', 1953 edition. New Britain, Conn. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1953"
+    },
+    "stanley-1955": {
+      "title": "Stanley \"Do It Better\" Catalog No. 55A (1955)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools. ''Do It Better with Stanley Tools'', Catalog No. 55A. New Britain, Conn., copyright 1955. Dealer's imprint of Granite City Hardware Co., Quincy, Mass. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1955"
+    },
+    "stanley-1957": {
+      "title": "Stanley Combined Price Book (March 1957)",
+      "kind": "Trade catalogue",
+      "cite": "Stanley Tools, Division of The Stanley Works. ''Combined Price Book'': Stanley, Stanley Handyman, Russell Jennings, \"Yankee\" and Stanley-Atha tools. List prices, March 11, 1957. New Britain, Conn. Scan supplied by the wiki's owner.",
+      "added": "2026-12-22",
+      "reader": "1957"
     }
   },
   "articles": [

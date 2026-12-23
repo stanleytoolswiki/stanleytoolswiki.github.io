@@ -219,7 +219,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=3;
+const SITE_VERSION=4;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -496,7 +496,7 @@ function pages(k){
 }
 function catalogues(){
   const pk=Object.entries(S).filter(([k,x])=>x.pocket).sort((a,b)=>a[1].pocket.sort-b[1].pocket.sort);
-  V.innerHTML=`<h1 class="atitle">Catalogues</h1><p class="short">Period trade catalogues, scanned page by page. In the US, catalogues published in 1930 or earlier are public domain (as of 2026; the cutoff moves forward a year every January).</p>
+  V.innerHTML=`<h1 class="atitle">Catalogues</h1><p class="short">Stanley's own trade catalogues and price lists, scanned page by page, from 1892 to about 1958.</p>
   <h2 class="secthead">Full catalogues</h2>
   <ul class="res">${CATKEYS.map(k=>{const C=K[k];return `<li><a class="t" href="#source-${C.meta.source}">${esc(C.meta.title)}</a><div class="m">${C.list.length} pages · ${C.secs.length} sections${C.meta.note?' · '+esc(C.meta.note):''}</div></li>`}).join('')}</ul>
   ${pk.length?`<h2 class="secthead" style="margin-top:28px">Pocket catalogues</h2>
@@ -531,7 +531,7 @@ function about(){
    <li>Articles are drafted with the help of Claude, an AI assistant, from the sources listed in them. Seth reviews every change before it goes up.</li>
   </ul>
   <h2 style="margin:22px 0 8px">Catalogues and pictures</h2>
-  <p>The catalogue pages are scans of Stanley's own trade catalogues. Each catalogue's page says where its scan came from. Catalogues published in 1930 or earlier are in the public domain in the US; later ones are included only where they can be shared. Photos of real tools are the wiki's own or used with the owner's permission.</p>
+  <p>The catalogue pages are scans of Stanley's own trade catalogues. Each catalogue's page says where its scan came from. Trade catalogues from 1930 or earlier are in the public domain in the US. For later ones, US copyright lasted only if it was renewed, and trade catalogues were almost never renewed. Photos of real tools are the wiki's own or used with the owner's permission.</p>
   <h2 style="margin:22px 0 8px">Privacy</h2>
   <p style="max-width:70ch">The wiki counts visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal information: it records which pages are read, where readers came from and roughly which country, so the most useful articles get worked on first. Talk pages are run by giscus and GitHub, and anything posted there is public.</p>
   <h2 style="margin:22px 0 8px">Help improve it</h2>
@@ -720,7 +720,7 @@ fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.c
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});
   for(const a of ART){const txt=JSON.stringify(a);for(const m of txt.matchAll(/\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g)){(back[m[1]]??=[]);if(!back[m[1]].includes(a.id))back[m[1]].push(a.id)}for(const id of a.see){(back[id]??=[]);if(!back[id].includes(a.id))back[id].push(a.id)}}
   buildIdx();route();countView();
-}).catch(err=>{V.innerHTML='<p style="font-size:20px">Sorry, the wiki didn\'t load properly.</p><p><button type="button" onclick="location.reload()" style="padding:12px 20px;font-size:18px;cursor:pointer">Try again</button></p><p class="note">If it keeps happening, email stanleytoolswiki@gmail.com.</p>';console.error(err)});
+}).catch(err=>{console.error('load failed',err&&err.stack||err);V.innerHTML='<p style="font-size:20px">Sorry, the wiki didn\'t load properly.</p><p><button type="button" onclick="location.reload()" style="padding:12px 20px;font-size:18px;cursor:pointer">Try again</button></p><p class="note">If it keeps happening, email stanleytoolswiki@gmail.com.</p>';console.error(err)});
 }
 </script>
 </body>

@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=8;
+const SITE_VERSION=9;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -256,6 +256,7 @@ const FAMS=[
  {name:'Other planes',keys:['Planes'],img:'img/fig-bedrock-1902.jpg',blurb:'Planes not in a family yet'},
  {name:'Spoke shaves',keys:['Spoke shaves'],img:'img/fig-ss-all-1914.jpg',blurb:'Bailey iron spoke shaves, the No. 151 and more'},
  {name:'Levels',keys:['Levels'],img:'img/cat/1907-levels.jpg',blurb:'Plumbs and levels, including the wartime No. 23S'},
+ {name:'Squares and bevels',keys:['Squares and gauges'],img:'img/cat/1926-squares-plate.jpg',blurb:'Try squares, mitre squares, bevels, angle dividers and combination squares'},
  {name:'People',keys:['People','Inventors'],img:'',blurb:'Designers and inventors like Leonard Bailey'},
  {name:'Companies and history',keys:['Companies','Topics','Packaging','Stanley history'],img:'img/cat/1900-cover-plane-rider.jpg',blurb:'Stanley Rule & Level, Christmas boxes and more'}];
 const slug=x=>x.toLowerCase().replace(/\W+/g,'-').replace(/^-|-$/g,'');
@@ -613,7 +614,7 @@ function buildIdx(){
   IDX=ART.map(a=>({kind:'Article',label:famOf(a).name+(a.typestudy?' · identify':''),href:a.id,title:a.title,sub:a.short,t:norm(a.title),h:norm(a.title)+' '+norm(a.aka),b:norm(plain(a.body+' '+a.info.map(r=>r.join(' ')).join(' '))),raw:plain(a.body)}))
    .concat(Object.entries(RD).filter(([k,r])=>byId[r.to]).map(([k,r])=>({kind:'Article',label:'→ '+byId[r.to].title,href:k,title:r.title,sub:r.note||'See '+byId[r.to].title,t:norm(r.title),h:norm(r.title),b:'',raw:r.note||''})))
    .concat(Object.entries(S).map(([k,s])=>({kind:'Source',href:'source-'+k,title:s.title,sub:s.kind,t:norm(s.title),h:norm(s.cite),b:'',raw:''})))
-   .concat(CATKEYS.flatMap(k=>K[k].secs.map(c=>({kind:k+' catalogue',href:'c'+k+'-'+c.id,title:c.title,sub:c.pp[0]?'Pages '+c.pp.join('–'):'',t:norm(c.title),h:norm(c.title+' '+c.aka+' '+c.models.join(' ')),b:norm(c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')),raw:c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')}))));
+   .concat(CATKEYS.flatMap(k=>K[k].secs.map(c=>({kind:K[k].meta.label||k+' catalogue',href:'c'+k+'-'+c.id,title:c.title,sub:c.pp[0]?'Pages '+c.pp.join('–'):'',t:norm(c.title),h:norm(c.title+' '+c.aka+' '+c.models.join(' ')),b:norm(c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')),raw:c.intro+' '+c.pages.map(p=>(p.t||[]).join(' ')).join(' ')}))));
 }
 const esc_re=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function termRx(w){

@@ -2003,9 +2003,10 @@
         "Stanley history"
       ],
       "see": [
-        "stanley-no-23s"
+        "stanley-no-23s",
+        "stanley-no-278"
       ],
-      "body": "\nChristian Bodmer was an inventor in New Britain, Connecticut, who assigned his patents to the [[stanley-rule-and-level|Stanley Rule & Level Company]]{{r:pat-959296}}.\n\n## Level patents\nBodmer patented a spirit level in 1910{{r:pat-959296}} and a sighting attachment for levels in 1916{{r:pat-1189422}}. Stanley was already selling level sights in its 1914 catalogue, two years before that patent{{r:stanley-1914|p. 116}}. According to a collector, the adjustable vials of the [[stanley-no-23s]] use a patent by Bodmer and Ritter dated January 16, 1917{{r:fb-23s}}.\n\n## Other patents\nHe also patented a plane cap with James M. Burdick, filed in 1913. An Albert W. Ritter signed that patent as a witness{{r:pat-1069669}}. Whether he is the Ritter of the 1917 level patent needs checking.\n\n## Plane patents\nHis patent No. 960,256, dated June 7, 1910, was for a stronger and lighter rabbet plane frame. Its drawing shows a Stanley No. 289{{r:sheffield-2}}, and the text admits the old frame's weakness{{r:sheffield-1}}. Stanley applied the design to the [[stanley-no-78]], which kept the ribbed body until 1971{{r:sheffield-2}}.\n\nBodmer also patented a locking mechanism for squares, granted January 23, 1917, and a square-and-bevel combination tool granted November 18, 1919{{r:toolshed-145}}.\n\n!! Open question. The square patent was granted January 23, 1917, one week after the January 16, 1917 date given for the level vial patent{{r:toolshed-145}}{{r:fb-23s}}. They may be two separate patents, or one date may be mistaken. Checking the patent records would settle it.\n",
+      "body": "\nChristian Bodmer was an inventor in New Britain, Connecticut, who assigned his patents to the [[stanley-rule-and-level|Stanley Rule & Level Company]]{{r:pat-959296}}.\n\n## Level patents\nBodmer patented a spirit level in 1910{{r:pat-959296}} and a sighting attachment for levels in 1916{{r:pat-1189422}}. Stanley was already selling level sights in its 1914 catalogue, two years before that patent{{r:stanley-1914|p. 116}}. According to a collector, the adjustable vials of the [[stanley-no-23s]] use a patent by Bodmer and Ritter dated January 16, 1917{{r:fb-23s}}.\n\n## Other patents\nHe also patented a plane cap with James M. Burdick, filed in 1913. An Albert W. Ritter signed that patent as a witness{{r:pat-1069669}}. Whether he is the Ritter of the 1917 level patent needs checking.\n\n## Plane patents\nHis patent No. 960,256, dated June 7, 1910, was for a stronger and lighter rabbet plane frame. Its drawing shows a Stanley No. 289{{r:sheffield-2}}, and the text admits the old frame's weakness{{r:sheffield-1}}. Stanley applied the design to the [[stanley-no-78]], which kept the ribbed body until 1971{{r:sheffield-2}}.\n\nWalter's guide credits Bodmer with the basic patent for the [[stanley-no-278|No. 278]] rabbet and filletster plane, No. 1,201,433 of October 17, 1916, which Stanley had already been selling for a year, and with an August 23, 1910 patent for its spurs{{r:walter|pp. 455–456}}.\n\nBodmer also patented a locking mechanism for squares, granted January 23, 1917, and a square-and-bevel combination tool granted November 18, 1919{{r:toolshed-145}}.\n\n!! Open question. The square patent was granted January 23, 1917, one week after the January 16, 1917 date given for the level vial patent{{r:toolshed-145}}{{r:fb-23s}}. They may be two separate patents, or one date may be mistaken. Checking the patent records would settle it.\n",
       "img": null,
       "cap": null
     },
@@ -11030,7 +11031,7 @@
       "title": "Stanley No. 278 rabbet and filletster plane",
       "type": "Tool",
       "family": "Rabbet planes",
-      "short": "Rabbet and filletster plane, made 1915–1943",
+      "short": "Small rabbet and filletster plane with a removable nose, made 1915–1943",
       "info": [
         [
           "Maker",
@@ -11038,7 +11039,7 @@
         ],
         [
           "Type",
-          "Rabbet and filletster plane"
+          "[[rabbet-planes|Rabbet and filletster plane]]"
         ],
         [
           "Models",
@@ -11046,30 +11047,42 @@
         ],
         [
           "Made",
-          "1915–1943{{r:leach-bg-14}}"
+          "1915–1943{{r:leach-bg-14}}{{r:walter|p. 455}}"
+        ],
+        [
+          "Patents",
+          "[[christian-bodmer|Christian Bodmer]], October 17, 1916 (the plane) and August 23, 1910 (spurs){{r:walter|p. 455}}"
         ],
         [
           "Size",
-          "6¾ in. long, 1 in. cutter, 2 lb{{r:leach-bg-14}}"
+          "6¾ in. long, 1 in. cutter, 2 lb{{r:leach-bg-14}}{{r:stanley-1934|p. 91}}"
+        ],
+        [
+          "Finish",
+          "Japanned, with milled sides{{r:leach-bg-14}}"
         ],
         [
           "Scarcity",
           "Less common, according to Leach{{r:leach-bg-14}}"
         ]
       ],
-      "body": "The Stanley No. 278 is a rabbet and filletster plane. Patrick Leach dates it from 1915 to 1943{{r:leach-bg-14}}. His figures for it: 6¾ in. long, 1 in. cutter, 2 lb{{r:leach-bg-14}}. He counts it among the less common Stanley planes{{r:leach-bg-14}}.\n\n## In Stanley's catalogues\n- 1934: $3.65{{r:stanley-1934|p. 91}}.\n\n## Dates and changes\nJohn Walter dates the No. 278 from 1915 to 1943, under Christian Bodmer's patent of October 17, 1916 and his 1910 spurs. It is 6¾ inches long with a 1-inch cutter, a lever adjustment, two spurs, a fence for either side and a removable nose for bull-nose work; both sides are ground flat to use it on its side. He suggests it for replacing broken drawer sides on old furniture. Type 1 (1915–1921) has Bodmer's patent on the cutter; later ones keep it and add the Sweetheart trademark on the cap screw{{r:walter|p. 455}}.\n\n## For collectors\nWalter notes that fences and depth stops are often missing, and some planes have a [[stanley-no-78|No. 78]] fence instead. The right No. 278 fence has the hole for its rod in the middle; a No. 78 fence is offset, with one end much longer{{r:walter|p. 455}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan14.htm Blood and Gore, planes #201 to #444].",
+      "body": "The Stanley No. 278 is a small iron [[rabbet-planes|rabbet and filletster plane]] with a nose that comes off, so it can also work right up into corners. Stanley made it from 1915 to 1943{{r:leach-bg-14}}{{r:walter|p. 455}}. Patrick Leach counts it among the less common Stanley planes{{r:leach-bg-14}}.\n\n## In Stanley's catalogues\n- 1934: listed as the \"Rabbet and Filletster Plane\", 6¾ inches long with a 1-inch cutter, at $3.65. The catalogue says it lies flat on either side for right- or left-hand work, has an adjustable fence, two spurs and an adjustable depth gauge, a front that detaches for bull-nose work, and a cutter adjustable endwise. It shares the page with the larger [[stanley-no-78|No. 78]], A78 and [[stanley-no-289|No. 289]]{{r:stanley-1934|p. 91}}.\n\nThe plane came out after the 1914 catalogue, so it is not in the 1902 or 1914 catalogues shown on this site{{r:leach-bg-14}}.\n\n## How it works\nBoth sides are ground square to the sole, so the plane can lie on either side and work in either direction{{r:leach-bg-14}}{{r:walter|p. 455}}. The cutter sits bevel up at about 20 degrees. Its back has a row of parallel grooves, which a pressed-steel lever engages to set the depth of cut, and a screw-tightened lever cap found on no other Stanley plane holds it down{{r:leach-bg-14}}.\n\nThe nose piece is held on by a slotted screw. Taking it off turns the tool into a chisel plane for bull-nose work. The nose carries two spurs, one on each side, that fold out to score the grain when cutting across it{{r:leach-bg-14}}. A small depth stop fits on either side, seated in a V-groove and locked by a small nickel-plated thumbscrew, and a fence on an arm can also go on either side{{r:leach-bg-14}}. Walter suggests it for replacing the broken sides of drawers on old furniture{{r:walter|p. 455}}.\n\nLeach is less kind about its handling. A round opening about the size of a quarter is cast into the nose as a finger grip, but he says he has never worked out how to hold the plane comfortably, since the depth stop crowds the opening{{r:leach-bg-14}}.\n\n## Dates and changes\n- 1915: introduced{{r:leach-bg-14}}{{r:walter|p. 455}}. Stanley was selling it a year before [[christian-bodmer|Christian Bodmer]]'s basic patent, No. 1,201,433, was granted on October 17, 1916. The patent covers the removable front for bull-nose work, the depth stop, the adjustable fence and the lever adjustment{{r:walter|p. 456}}. Walter also lists Bodmer's patent of August 23, 1910 for the spurs{{r:walter|p. 455}}.\n- 1915–1921 (Walter's Type 1): the cutter is marked with the 1916 patent date, PAT. 10-17-16 on its heel{{r:leach-bg-14}}{{r:walter|p. 455}}.\n- After 1921: the cutter keeps the patent date, and the cap screw adds the Sweetheart trademark{{r:walter|p. 455}}.\n- 1943: discontinued{{r:leach-bg-14}}{{r:walter|p. 455}}.\n\nNeither Walter nor Leach divides the plane into more types than this.\n\n## For collectors\nPoints to check, from Walter and Leach:\n- '''Finish.''' The body is japanned with bare milled sides; the thumbscrews and the cap screw are nickel-plated{{r:leach-bg-14}}. Leach has owned one with nickel-plated sides and a friend reports another; he can't say whether the plating was done at the factory or later{{r:leach-bg-14}}.\n- '''Cutter.''' The cutter is made only for this plane. Watch for a cut-down cutter from a [[stanley-no-90-steel-cased-rabbet-plane|No. 90]]: where the cutter widens near its edge, an original has square edges, while a No. 90 cutter is bevelled along them{{r:leach-bg-14}}.\n- '''Lever cap.''' Also unique to this plane; check it for cracks and repairs{{r:leach-bg-14}}.\n- '''Nose screw.''' The slotted screw that holds the nose on is often chewed up from use{{r:leach-bg-14}}.\n- '''Fence and depth stop.''' Both are often missing, and the depth stop is small and fragile{{r:leach-bg-14}}{{r:walter|p. 455}}. Walter notes that a good fence or depth stop sells well on its own{{r:walter|p. 455}}.\n- '''Wrong fence.''' Many are offered with a fence taken from a [[stanley-no-78|No. 78]]. On the proper No. 278 fence the hole for the arm is in the middle, and there are no other holes; a No. 78 fence has its hole well off to one side, with one end much longer than the other{{r:leach-bg-14}}{{r:walter|p. 455}}.\n\n## Further reading\nPatrick Leach's collector notes on this plane: [https://supertool.com/StanleyBG/stan14.htm Blood and Gore, planes #201 to #444].",
       "img": "img/cat/1934-278.jpg",
       "cap": "The rabbet and filletster No. 278, from the 1934 catalogue{{r:stanley-1934|p. 91}}",
-      "aka": "No. 278, #278, Rabbet and filletster plane",
+      "aka": "No. 278, #278, Rabbet and filletster plane, rabbet and fillister plane, bull-nose rabbet",
       "cats": [
         "Tools",
         "Rabbet planes",
-        "Planes",
-        "Starter articles"
+        "Planes"
       ],
-      "see": [],
+      "see": [
+        "stanley-no-78",
+        "stanley-no-289",
+        "stanley-no-90-steel-cased-rabbet-plane",
+        "rabbet-planes",
+        "christian-bodmer"
+      ],
       "needs": [
-        "Listings from the 1902 and 1914 catalogues",
         "Photos of real examples"
       ],
       "leach": {

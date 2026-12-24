@@ -189,7 +189,8 @@ for sid, s in S.items():
 az = sorted(ART, key=lambda a: a['title'])
 alist = '<ul>' + ''.join(f'<li><a href="/{a["id"]}">{esc(a["title"])}</a>: {esc(a.get("short", ""))}</li>' for a in az) + '</ul>'
 urls.append(page('browse', 'Browse all articles', f'All {len(ART)} articles in the Stanley Tools Wiki, A to Z.', f'<h1 class="atitle">Browse all articles</h1>{alist}'))
-clist = '<ul>' + ''.join(f'<li><a href="/source-{m["source"]}">{esc(m["title"])}</a>: {esc(m.get("note", ""))}</li>' for m, _ in CATS) + '</ul>'
+CATGROUPS = [('34', 'Catalogue No. 34, every edition'), ('other', 'Other catalogues and price lists'), ('extra', 'Instruction booklets and collected pages')]
+clist = ''.join(f'<h2>{esc(h)}</h2><ul>' + ''.join(f'<li><a href="/source-{m["source"]}">{esc(m["title"])}</a>: {esc(m.get("note", ""))}</li>' for m, _ in CATS if m.get('group', 'other') == g) + '</ul>' for g, h in CATGROUPS)
 urls.append(page('catalogues', 'Catalogues', "Stanley's own trade catalogues and price lists, scanned page by page, with the typed text of every page.", f'<h1 class="atitle">Catalogues</h1>{clist}'))
 slist = '<ul>' + ''.join(f'<li><a href="/source-{k}">{esc(s["title"])}</a></li>' for k, s in S.items()) + '</ul>'
 urls.append(page('sources', 'Sources', 'Everything the Stanley Tools Wiki draws on: catalogues, books, research and collectors\' notes.', f'<h1 class="atitle">Sources</h1>{slist}'))

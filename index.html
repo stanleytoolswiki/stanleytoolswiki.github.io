@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=10;
+const SITE_VERSION=11;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -492,7 +492,7 @@ function catBook(k,target){
        ${others.length?`<p><b>The same pages in other years:</b> ${others.map(x=>`<a href="/c${x}-${c.id}" title="${esc(K[x].meta.title)}">${yl(x)}</a>`).join(' · ')}</p>`:''}
        ${rel.length?`<details class="readmore"><summary>${rel.length} wiki article${rel.length>1?'s':''} use${rel.length>1?'':'s'} these pages</summary><ul>${rel.map(a=>`<li><a href="/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></details>`:''}
        ${c.models.length?`<p class="note">Model numbers in this section: ${c.models.map(m=>'No. '+esc(m)).join(', ')}</p>`:''}</div>`};
-    const page=pg=>`<section class="page" id="${pageHash(k,pg.p)}"><h3>${pg.label?esc(pg.label):'Page '+pg.p}</h3>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
+    const page=pg=>`<section class="page" id="${pageHash(k,pg.p)}">${(pg.also||[]).map(n=>`<span id="${pageHash(k,n)}"></span>`).join('')}<h3>${pg.label?esc(pg.label):'Page '+pg.p}</h3>${pg.missing?'<p class="note">This page is missing from the scan.</p>':`<div class="scan" data-z="${cimg(k,pg)}" data-zs="${cpos(k,pg)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="Scan of catalogue page ${pg.p}"></div>`}
      ${pg.t&&pg.t.length?`<details><summary>Show the typed text of page ${pg.p} (read by computer, may have mistakes)</summary>${pg.t.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}</section>`;
     V.innerHTML=`<div id="book-${k}"><div class="crumb"><a href="/catalogues">Catalogues</a> › <a href="/source-${src}">About this catalogue</a></div>
      <h1 class="atitle">${esc(C.meta.title)}</h1>
@@ -511,11 +511,14 @@ function pages(k){
   const C=K[k];
   V.innerHTML=`<div class="crumb"><a href="/source-${C.meta.source}">${esc(C.meta.title)}</a></div><h1 class="atitle">All ${C.list.length} pages</h1><div class="grid">${C.list.filter(pg=>!pg.missing).map(pg=>`<a href="/${pageHash(k,pg.p)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt="">${pg.label?esc(pg.label):'p. '+pg.p}</a>`).join('')}</div>`;
 }
+const CATGROUPS=[['34','Catalogue No. 34, every edition','Stanley kept the number 34 for its main catalogue from 1907 to the late 1950s and printed it again and again. These are the editions on this wiki, oldest first.'],
+ ['other','Other catalogues and price lists',''],
+ ['extra','Instruction booklets and collected pages','Stanley\'s own booklets on using its tools, and catalogue pages on one subject gathered from many years.']];
 function catalogues(){
   const pk=Object.entries(S).filter(([k,x])=>x.pocket).sort((a,b)=>a[1].pocket.sort-b[1].pocket.sort);
   V.innerHTML=`<h1 class="atitle">Catalogues</h1><p class="short">Stanley's own trade catalogues and price lists, scanned page by page, from 1892 to about 1958.</p>
-  <h2 class="secthead">Full catalogues</h2>
-  <ul class="res">${CATKEYS.map(k=>{const C=K[k];return `<li><a class="t" href="/source-${C.meta.source}">${esc(C.meta.title)}</a><div class="m">${C.list.length} pages · ${C.secs.length} sections${C.meta.note?' · '+esc(C.meta.note):''}</div></li>`}).join('')}</ul>
+  ${CATGROUPS.map(([g,h,p])=>{const ks=CATKEYS.filter(k=>(K[k].meta.group||'other')===g);return ks.length?`<h2 class="secthead" style="margin-top:28px">${h}</h2>${p?`<p style="max-width:70ch">${p}</p>`:''}
+  <ul class="res">${ks.map(k=>{const C=K[k];return `<li><a class="t" href="/source-${C.meta.source}">${esc(C.meta.title)}</a><div class="m">${C.list.length} pages · ${C.secs.length} sections${C.meta.note?' · '+esc(C.meta.note):''}</div></li>`}).join('')}</ul>`:''}).join('')}
   ${pk.length?`<h2 class="secthead" style="margin-top:28px">Pocket catalogues</h2>
   <p style="max-width:70ch">Small booklets and fold-out brochures Stanley mailed to customers and packed with its tools. <a href="/stanley-pocket-catalogues">Read their story</a>.</p>
   <div class="pocket">${pk.map(([k,x])=>`<a href="/source-${k}"><div class="im">${x.pocket.cover?`<img src="${esc(x.pocket.cover)}" alt="" loading="lazy">`:'No picture yet'}</div><b>${esc(x.title.replace(/ \([^)]*\)$/,''))}</b><span>${esc(x.pocket.year)} · ${esc(x.pocket.blurb)}</span></a>`).join('')}</div>`:''}`;
@@ -747,7 +750,7 @@ fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.c
   if((w.site_version||0)>SITE_VERSION&&!sessionStorage.getItem('reloaded-'+w.site_version)){sessionStorage.setItem('reloaded-'+w.site_version,'1');location.reload();return}
   S=w.sources;ART=w.articles;RD=w.redirects||{};FEAT=w.featured||[];DYK=w.dyk||[];for(const a of ART)byId[a.id]=a;
   (w.catalogues||[]).forEach((m,n)=>{const C=K[m.key]={meta:m,secs:cs[n],byId:{},pageOf:{},list:[]};
-    for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;C.list.push(pg)}}
+    for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;(pg.also||[]).forEach(n=>C.pageOf[n]=x);C.list.push(pg)}}
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});
   for(const a of ART){const txt=JSON.stringify(a);for(const m of txt.matchAll(/\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g)){(back[m[1]]??=[]);if(!back[m[1]].includes(a.id))back[m[1]].push(a.id)}for(const id of a.see){(back[id]??=[]);if(!back[id].includes(a.id))back[id].push(a.id)}}
   {const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^ref-\d+$/.test(h))history.replaceState(null,'','/'+encodeURI(h))}

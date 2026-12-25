@@ -222,7 +222,7 @@ def page(route, title, desc, body, image=None, kind='WebPage', extra_head='', ca
             f'<meta name="twitter:card" content="summary_large_image">\n'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{extra_head}')
     doc = TEMPLATE.replace('<title>Stanley Tools Wiki</title>', head, 1)
-    doc = doc.replace('<main id="view"><p class="note">Loading…</p></main>', f'<main id="view">{body}</main>', 1)
+    doc = doc.replace('<main id="view"><p class="note">Loading…</p></main>', f'<main id="view" class="pre">{body}</main>', 1)
     assert head in doc and body in doc, route
     assert route not in MADE, 'two pages want the address /' + route
     MADE.add(route)

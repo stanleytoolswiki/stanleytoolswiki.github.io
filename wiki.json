@@ -1,5 +1,5 @@
 {
- "site_version": 13,
+ "site_version": 14,
  "catalogues": [
   {
    "key": "1892",
@@ -1388,7 +1388,8 @@
         "v": "folded",
         "label": "One-piece folded lever"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "knob",
@@ -1407,7 +1408,8 @@
         "v": "tall",
         "label": "Tall"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "toe",
@@ -1490,7 +1492,8 @@
         "v": "nolever",
         "label": "There is no lateral lever"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "frogscrew",
@@ -1555,7 +1558,8 @@
         "v": "diag",
         "label": "Brass, diagonal knurling"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "logo",
@@ -1570,7 +1574,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "hole",
@@ -1585,7 +1590,8 @@
         "v": "kidney",
         "label": "Kidney-shaped"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "ring",
@@ -1628,7 +1634,8 @@
         "label": "Stained, newer style"
        }
       ],
-      "help": "Cocobolo and rosewood look alike; if unsure, skip this."
+      "help": "Cocobolo and rosewood look alike; if unsure, skip this.",
+      "swap": true
      },
      {
       "id": "paint",
@@ -1695,7 +1702,8 @@
         "label": "A boxed STANLEY, MADE IN U.S.A. below, no heart"
        }
       ],
-      "help": "Cutters were often replaced, so use this last. From Roger K. Smith's study as reprinted in Walter; collectors know the marks by his letters (here Y and AA are taken together)."
+      "help": "Cutters were often replaced, so use this last. From Roger K. Smith's study as reprinted in Walter; collectors know the marks by his letters (here Y and AA are taken together).",
+      "swap": true
      }
     ],
     "types": [
@@ -2593,7 +2601,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "handle",
@@ -2639,7 +2648,8 @@
         "v": "small",
         "label": "Small (9/16 in.)"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "paint",
@@ -3192,7 +3202,8 @@
         "v": "none",
         "label": "No dates"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "bmark",
@@ -3230,7 +3241,8 @@
         "v": "logo",
         "label": "STANLEY in a notched rectangle only"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "kidney",
@@ -3245,7 +3257,8 @@
         "v": "no",
         "label": "No, a keyhole or round hole"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "finish",
@@ -3260,7 +3273,8 @@
         "v": "rough",
         "label": "Not plated, rough finish"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "boss",
@@ -3294,7 +3308,8 @@
         "v": "war",
         "label": "Hard rubber, or small steel"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "wood",
@@ -3309,7 +3324,8 @@
         "v": "hard",
         "label": "Stained hardwood (maple)"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "iron",
@@ -3345,7 +3361,8 @@
         "v": "BB",
         "label": "BB: a boxed STANLEY, MADE IN U.S.A. below, no heart"
        }
-      ]
+      ],
+      "swap": true
      }
     ],
     "types": [
@@ -3778,7 +3795,8 @@
         "v": "fence",
         "label": "On the fence"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "wheel",
@@ -3797,7 +3815,8 @@
         "v": "knurl",
         "label": "Wheel with diagonal knurling, no holes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "deco",
@@ -3905,7 +3924,8 @@
         "v": "arch",
         "label": "STANLEY on its arch, with a stippled surface"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "fface",
@@ -3924,7 +3944,8 @@
         "v": "fine",
         "label": "Two-piece fence with a fine adjustment for the rosewood face"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "fmark",
@@ -3955,7 +3976,8 @@
         "v": "none",
         "label": "No lettering"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "rib",
@@ -3985,7 +4007,8 @@
         "v": "slide",
         "label": "Slide through and are held by screws"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "screws",
@@ -4004,7 +4027,8 @@
         "v": "steel",
         "label": "Flat steel thumbscrews"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "horn",
@@ -4019,7 +4043,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "rivets",
@@ -4034,7 +4059,8 @@
         "v": "two",
         "label": "Two, near the top and bottom"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "wing",
@@ -4049,7 +4075,8 @@
         "v": "blunt",
         "label": "Blunt"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "wood",
@@ -4064,7 +4091,8 @@
         "v": "hard",
         "label": "Plain hardwood"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "gold",
@@ -4079,7 +4107,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "bead",
@@ -4094,7 +4123,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -5901,7 +5931,8 @@
         "v": "red",
         "label": "Orange or red"
        }
-      ]
+      ],
+      "swap": true
      }
     ],
     "types": [
@@ -6249,7 +6280,8 @@
         "v": "top",
         "label": "Cross-hatched face, lever on top pointing forward"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "profile",
@@ -6287,7 +6319,8 @@
         "v": "slot",
         "label": "A flat steel wheel on a post with a screwdriver slot in its top"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "lat",
@@ -6306,7 +6339,8 @@
         "v": "disc",
         "label": "Yes, pivoting on a round disc"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "latmark",
@@ -6341,7 +6375,8 @@
         "v": "first",
         "label": "STANLEY and three dates ending Jan. 17 '88, on a bent-up lever"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "throat",
@@ -6364,7 +6399,8 @@
         "v": "up",
         "label": "Eccentric lever with its tip bent up about ⅜ inch"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "handy",
@@ -6409,7 +6445,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "name",
@@ -6492,7 +6529,8 @@
         "v": "steel",
         "label": "Steel"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -7354,7 +7392,8 @@
         "label": "Several parts with a linkage underneath; it slides over the screw through a hole"
        }
       ],
-      "help": "Caps are easily swapped between planes, so check the body too."
+      "help": "Caps are easily swapped between planes, so check the body too.",
+      "swap": true
      },
      {
       "id": "capmark",
@@ -7381,7 +7420,8 @@
         "v": "none",
         "label": "Nothing"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "profile",
@@ -7426,7 +7466,8 @@
         "v": "disc",
         "label": "A lever pivoting on a round disc"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "latmark",
@@ -7461,7 +7502,8 @@
         "v": "none",
         "label": "Nothing"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "throat",
@@ -7480,7 +7522,8 @@
         "v": "plain",
         "label": "An eccentric lever with no date"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "rib",
@@ -7575,7 +7618,8 @@
         "v": "steel",
         "label": "A steel knob"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "iron",
@@ -7611,7 +7655,8 @@
         "label": "A boxed STANLEY over MADE IN U.S.A., no heart"
        }
       ],
-      "help": "Cutters were often swapped; the study names the marks with Roger Smith's letters."
+      "help": "Cutters were often swapped; the study names the marks with Roger Smith's letters.",
+      "swap": true
      }
     ],
     "types": [
@@ -8407,7 +8452,8 @@
         "v": "plain",
         "label": "Plain, no star"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "body",
@@ -8453,7 +8499,8 @@
         "v": "holes",
         "label": "Large wheel (about 1⅝ in.) pierced with four holes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "ribs",
@@ -8571,7 +8618,8 @@
         "label": "Larger \"J\" trademark (about 5/8 in. wide)"
        }
       ],
-      "help": "Cutters were often replaced, so treat this as a hint."
+      "help": "Cutters were often replaced, so treat this as a hint.",
+      "swap": true
      }
     ],
     "types": [
@@ -11389,7 +11437,8 @@
         "v": "short",
         "label": "Short, top and bottom"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "arms",
@@ -11427,7 +11476,8 @@
         "v": "flatflat",
         "label": "Flat top, with a flat-headed screw through the middle"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "defl",
@@ -11446,7 +11496,8 @@
         "v": "capstan",
         "label": "About 13/16 in. wide, flat capstan screws"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "thumb",
@@ -11465,7 +11516,8 @@
         "v": "slot",
         "label": "Solid, with a screwdriver slot"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "fence",
@@ -11493,7 +11545,8 @@
         "label": "One fence with four holes and STANLEY cast in the middle"
        }
       ],
-      "help": "Many Nos. 41 and 42 have both a wrap-around and a short fence."
+      "help": "Many Nos. 41 and 42 have both a wrap-around and a short fence.",
+      "swap": true
      },
      {
       "id": "fcut",
@@ -11512,7 +11565,8 @@
         "v": "capstan",
         "label": "A squared-off capstan screw"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "nut",
@@ -11527,7 +11581,8 @@
         "v": "flat",
         "label": "No, flat across the face"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "slit",
@@ -11546,7 +11601,8 @@
         "v": "steel",
         "label": "Slitter with a pressed steel depth stop"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "wing",
@@ -11561,7 +11617,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "nickel",
@@ -12108,7 +12165,8 @@
         "v": "screw",
         "label": "Each held by a small screw"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "guide",
@@ -12128,7 +12186,8 @@
         "label": "A separate fence on arms, with a rosewood face"
        }
       ],
-      "help": "If there are two empty screw holes in the sliding section, the guard plate is missing."
+      "help": "If there are two empty screw holes in the sliding section, the guard plate is missing.",
+      "swap": true
      },
      {
       "id": "screws",
@@ -12147,7 +12206,8 @@
         "v": "steel",
         "label": "Flat steel thumbscrews"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "bead",
@@ -12162,7 +12222,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "pat",
@@ -12177,7 +12238,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "horn",
@@ -12196,7 +12258,8 @@
         "v": "none",
         "label": "No horn at all"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "shoe",
@@ -12212,7 +12275,8 @@
         "label": "No"
        }
       ],
-      "help": "This extra stop was often thrown away, so a plane without one may still be an early type."
+      "help": "This extra stop was often thrown away, so a plane without one may still be an early type.",
+      "swap": true
      },
      {
       "id": "clip",
@@ -12227,7 +12291,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      }
     ],
     "types": [
@@ -12737,7 +12802,8 @@
         "v": "hard",
         "label": "Dark-stained hardwood"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "finish",
@@ -12767,7 +12833,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "usa",
@@ -12812,7 +12879,8 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "no50",
@@ -12827,7 +12895,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "pockets",
@@ -12876,7 +12945,8 @@
         "v": "steel",
         "label": "Flat steel thumbscrews"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "arms",
@@ -12891,7 +12961,8 @@
         "v": "long",
         "label": "About 6¾ inches"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -12925,7 +12996,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      }
     ],
     "types": [
@@ -13915,7 +13987,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "closer",
@@ -13934,7 +14007,8 @@
         "v": "bridge",
         "label": "Mounted on the arched bridge"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "holes",
@@ -13969,7 +14043,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "clamp",
@@ -13984,7 +14059,8 @@
         "v": "plain",
         "label": "No, plain"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "knobs",
@@ -14011,7 +14087,8 @@
         "v": "blue",
         "label": "Painted blue"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -14542,7 +14619,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "holes",
@@ -14577,7 +14655,8 @@
         "v": "yes",
         "label": "Yes"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "knobs",
@@ -14596,7 +14675,8 @@
         "v": "rose",
         "label": "Rosewood"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -18573,7 +18653,8 @@
         "v": "recplain",
         "label": "Recessed and unmarked; left-hand thread"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "lat",
@@ -18592,7 +18673,8 @@
         "v": "disc",
         "label": "Yes, pivoting on a round disc"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "latmark",
@@ -18615,7 +18697,8 @@
         "v": "none",
         "label": "No dates"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "knob",
@@ -18638,7 +18721,8 @@
         "v": "tall",
         "label": "Tall, about 2⅛ in., heavily varnished maple"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cap",
@@ -18653,7 +18737,8 @@
         "v": "pebble",
         "label": "Pebbled on top, recessed underneath"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "spring",
@@ -18672,7 +18757,8 @@
         "v": "na",
         "label": "No spring: the cap is recessed underneath"
        }
-      ]
+      ],
+      "swap": true
      },
      {
       "id": "cast",
@@ -18773,7 +18859,8 @@
         "label": "A boxed STANLEY, MADE IN U.S.A. below, no heart"
        }
       ],
-      "help": "Cutters were often replaced, so give this less weight than the body."
+      "help": "Cutters were often replaced, so give this less weight than the body.",
+      "swap": true
      }
     ],
     "types": [

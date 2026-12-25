@@ -138,6 +138,7 @@ An article can carry a `typestudy` object, rendered as an interactive "Identify 
 
 - Write questions about things a person can see on the tool in their hands, in plain words. Put the most telling features first.
 - Prefer body features over parts that were often swapped (blades, fences, screws), and say so in `credit`.
+- Give each feature about an often-swapped part (cap, cutter, knob, lateral, adjuster nut, fence, screws, handle) `"swap": true`. The tool counts body features double when no type fits every answer and names the closest types, with the swappable misfits flagged as possible replacements. Once a question about a swappable part can no longer change the result, it moves into a dimmed group further down; body questions always stay in view, since they are what reveals a swap. `points` must be a list of short strings.
 - Photos: save the owner's photos of real examples as `img/types/<article-id>/<type>.jpg` (about 800 px wide) and set `photo` on the type. Use only photos the owner took or has permission to use.
 - When two type studies disagree, keep one tool, note the disagreement in a `!! Sources differ.` box, and use `"?"` or a list of values where they conflict.
 

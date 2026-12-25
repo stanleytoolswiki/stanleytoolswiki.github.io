@@ -160,6 +160,10 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .ts .q b{display:block;font-size:17px;margin-bottom:6px}
 .ts .opts{display:flex;flex-wrap:wrap;gap:6px}
 .ts button.o{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:8px 14px;min-height:40px;font-size:16px;cursor:pointer}
+.ts .q.gone,.ts button.o.gone{display:none}
+.ts .tsmore{margin:10px 16px 0}
+.ts .tsmore:empty{display:none}
+.ts button.lnk{background:none;border:0;padding:0;font:inherit;color:var(--link,#0645ad);text-decoration:underline;cursor:pointer}
 .ts button.o.on{background:var(--red);border-color:var(--red);color:#fff}
 .ts .res{position:sticky;bottom:0;background:var(--warn);border-top:2px solid var(--red);padding:12px 16px;margin:0}
 .ts .res b{font-size:18px}
@@ -225,7 +229,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=12;
+const SITE_VERSION=13;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -341,14 +345,15 @@ function article(a,via){
 
 // interactive type study: answer questions, matching types light up
 function typeStudy(a,box){
-  const T=a.typestudy,ans={};
+  const T=a.typestudy,ans={};let showAll=false;
   const val=(t,f)=>t.f[f];
   const ok=(t,f,v)=>{const x=val(t,f);return x===undefined||x==='?'||(Array.isArray(x)?x.includes(v):x===v)};
   const optLabel=(f,v)=>{const F=T.features.find(z=>z.id===f);const o=F&&F.opts.find(z=>z.v===v);return o?o.label:v};
   const cell=(t,f)=>{const x=val(t,f);if(x===undefined||x==='?')return '<span class="note">not recorded</span>';return (Array.isArray(x)?x:[x]).map(v=>esc(optLabel(f,v))).join(' or ')};
   const ref=T.source?`{{r:${T.source}}}`:'';
   box.outerHTML=`<section class="ts" id="ts"><header><h2>${esc(T.title||'Identify your type')}</h2><p>${esc(T.intro||'Pick what you see on your tool. Types that don\'t match fade out. Skip anything you can\'t tell.')}</p></header>
-   <div id="tsq">${T.features.map(F=>`<div class="q"><b>${esc(F.q)}</b><div class="opts">${F.opts.map(o=>`<button class="o" data-f="${F.id}" data-v="${o.v}">${esc(o.label)}</button>`).join('')}</div>${F.help?`<p class="note" style="margin:6px 0 0">${esc(F.help)}</p>`:''}</div>`).join('')}</div>
+   <div id="tsq">${T.features.map(F=>`<div class="q" data-q="${F.id}"><b>${esc(F.q)}</b><div class="opts">${F.opts.map(o=>`<button class="o" data-f="${F.id}" data-v="${o.v}">${esc(o.label)}</button>`).join('')}</div>${F.help?`<p class="note" style="margin:6px 0 0">${esc(F.help)}</p>`:''}</div>`).join('')}</div>
+   <p class="note tsmore" id="tsmore"></p>
    <p class="res" id="tsres" aria-live="polite"></p>
    <div class="bar"><span id="tscount"></span><button id="tsreset">Start over</button></div>
    <div class="tcards" id="tscards">${T.types.map((t,i)=>`<article class="tcard" data-i="${i}"><div class="ph${t.photo?'':' empty'}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}" data-z="${esc(t.photo)}">`:'Photo wanted. Have one? Share it on the discussion page.'}</div><h3>${esc(t.name)}</h3><p class="d">${esc(t.dates)}</p><ul>${(t.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></article>`).join('')}</div>
@@ -367,6 +372,18 @@ function typeStudy(a,box){
     V.querySelectorAll('#tscards .tcard').forEach(c=>{const i=+c.dataset.i;c.classList.toggle('dim',!m[i]);c.style.opacity=m[i]&&!strong[i]&&keys.length?'.6':'';c.classList.toggle('hit',keys.length>0&&strong[i]&&ns<=3)});
     V.querySelectorAll('.ttable tr[data-i]').forEach(r=>r.classList.toggle('hit',keys.length>0&&strong[+r.dataset.i]));
     V.querySelectorAll('#tsq button.o').forEach(b=>b.classList.toggle('on',ans[b.dataset.f]===b.dataset.v));
+    // adapt the questions: hide answers that would leave no type, and questions that can no longer tell the remaining types apart
+    const live=T.types.filter((t,i)=>m[i]);let hidden=0;
+    T.features.forEach(F=>{
+      const q=V.querySelector(`#tsq .q[data-q="${F.id}"]`);if(!q)return;
+      const answered=ans[F.id]!==undefined,free=showAll||answered||!n||!keys.length;
+      let splits=false;
+      F.opts.forEach(o=>{const k=live.filter(t=>ok(t,F.id,o.v)).length;if(k>0&&k<live.length)splits=true;
+        const b=q.querySelector(`button.o[data-v="${o.v}"]`);if(b)b.classList.toggle('gone',!free&&k===0)});
+      const gone=!free&&!splits;q.classList.toggle('gone',gone);if(gone)hidden++;
+    });
+    const more=document.getElementById('tsmore');
+    more.innerHTML=showAll&&keys.length?'<button class="lnk" id="tsfew">Hide questions that no longer help</button>':hidden?`${hidden} question${hidden>1?'s':''} hidden because ${hidden>1?'they':'it'} can't tell the remaining types apart. <button class="lnk" id="tsall">Show all questions</button>`:'';
     const best=T.types.filter((t,i)=>strong[i]),maybe=T.types.filter((t,i)=>m[i]&&!strong[i]);
     const list=xs=>xs.map(t=>esc(t.name)+' ('+esc(t.dates)+')').join(', ');
     const res=document.getElementById('tsres');
@@ -375,8 +392,8 @@ function typeStudy(a,box){
     else res.innerHTML=(best.length===1?`<b>${esc(best[0].name)}: ${esc(best[0].dates)}</b>`:best.length?`<b>${best.length} matching types:</b> ${list(best)}`:'<b>No exact match yet.</b>')+(maybe.length?`<br><span class="note">Also possible, where the study doesn't record a feature: ${list(maybe)}</span>`:'');
     document.getElementById('tscount').textContent=keys.length?`${keys.length} answer${keys.length>1?'s':''} given`:'';
   };
-  V.querySelector('#ts').addEventListener('click',e=>{const b=e.target.closest('button.o');if(b){const f=b.dataset.f;ans[f]=ans[f]===b.dataset.v?undefined:b.dataset.v;if(ans[f]===undefined)delete ans[f];upd()}});
-  document.getElementById('tsreset').addEventListener('click',()=>{for(const k in ans)delete ans[k];upd()});
+  V.querySelector('#ts').addEventListener('click',e=>{if(e.target.id==='tsall'||e.target.id==='tsfew'){showAll=e.target.id==='tsall';upd();return}const b=e.target.closest('button.o');if(b){const f=b.dataset.f;ans[f]=ans[f]===b.dataset.v?undefined:b.dataset.v;if(ans[f]===undefined)delete ans[f];upd()}});
+  document.getElementById('tsreset').addEventListener('click',()=>{for(const k in ans)delete ans[k];showAll=false;upd()});
   upd();
 }
 

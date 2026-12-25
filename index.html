@@ -137,12 +137,19 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .rc-btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
 @media(max-width:560px){.readcat{flex-direction:column;align-items:flex-start}}
 .abody p a,.abody li a,.ibox a,.refs a,.readmore a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.refpop{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:3px solid var(--ink);box-shadow:0 -6px 20px rgb(0 0 0/.18);max-height:55vh;overflow:auto;font-size:17px}
+.refpop .in{max-width:760px;margin:0 auto;padding:14px 18px 18px}.refpop .rc{margin:6px 0 10px}.refpop .ra{display:flex;gap:18px;align-items:center;margin:0}
+.refpop .rclose{background:var(--ink);color:var(--bg);border:0;padding:10px 18px;font-size:17px;cursor:pointer;border-radius:4px}
+.abody h2.ch{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.abody h2.ch::after{content:'▸';font-size:20px;color:var(--mute)}.abody h2.ch[aria-expanded=true]::after{content:'▾'}
+.abody .csec{padding:4px 0 10px}.openall{display:block;margin:22px 0 6px;background:var(--zone);border:1px solid var(--line);color:var(--ink);padding:10px 16px;font-size:16.5px;border-radius:4px;cursor:pointer}
 .backref{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--ink);color:var(--bg);border:0;padding:12px 18px;font-size:17px;cursor:pointer;display:none;box-shadow:0 4px 14px rgb(0 0 0/.25)}
 .zclose{position:fixed;top:12px;right:16px;z-index:10;background:#fff;color:#111;border:0;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer}
 .secnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .secnav a{font-weight:600}
 .abody .pgrow{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0 18px}.abody .pgrow a.pg{width:150px;font-size:15px;text-decoration:underline;line-height:1.35}.abody .pgrow a.pg img{width:100%;display:block;border:1px solid var(--line);background:var(--scan);margin-bottom:5px}
 .abody .wtable{overflow-x:auto;margin:10px 0 18px}.abody .wtable table{border-collapse:collapse;font-size:16px}.abody .wtable th,.abody .wtable td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.abody .wtable thead th{background:var(--zone)}.abody .wtable td a{text-decoration:underline}
+@media(max-width:600px){.abody .wtable thead{display:none}.abody .wtable table,.abody .wtable tbody,.abody .wtable tr,.abody .wtable td{display:block;width:auto}.abody .wtable tr{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:6px 10px}.abody .wtable td{border:0;padding:3px 0}.abody .wtable td:first-child{font-weight:700}.abody .wtable td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute,#555)}.abody .wtable td.nil{display:none}}
 .abody figure.inl{width:180px;margin:6px 0 12px;cursor:zoom-in}.abody figure.inl img{width:100%;display:block;border:1px solid var(--line);background:var(--scan)}.abody figure.inl figcaption{font-size:15px;color:var(--mute);margin-top:4px}
 .pocket{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:10px 0 24px}
 .pocket a{border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column}.pocket a:hover{border-color:var(--ink);text-decoration:none}
@@ -230,7 +237,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=15;
+const SITE_VERSION=17;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -268,7 +275,7 @@ const FAMS=[
 const slug=x=>x.toLowerCase().replace(/\W+/g,'-').replace(/^-|-$/g,'');
 const famOf=a=>FAMS.find(f=>f.keys.some(k=>a.cats.includes(k)||a.family===k))||FAMS[FAMS.length-1];
 const famArts=f=>ART.filter(a=>famOf(a)===f).sort((x,y)=>x.title.localeCompare(y.title,undefined,{numeric:true}));
-const goTo=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+const goTo=id=>{const el=document.getElementById(id);if(el){if(typeof unfoldTo==='function')unfoldTo(el);el.scrollIntoView({behavior:'smooth',block:'start'})}};
 
 // wiki markup -> html. ctx collects footnotes.
 function md(src,ctx){
@@ -298,7 +305,7 @@ function blocks(body,ctx){
     const PG=/^\{\{pg:(\w+):([\w-]+)\|(.*)\}\}$/;
     if(b.split('\n').every(l=>PG.test(l.trim())))return `<div class="pgrow">${b.split('\n').map(l=>{const [,k,p,c]=l.trim().match(PG);const pg=K[k]&&K[k].list.find(x=>String(x.p)===p);return pg?`<a class="pg" href="/${pageHash(k,pg.p)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt=""><span>${md(c,null)}</span></a>`:''}).join('')}</div>`;
     // a table: every line starts "| ", cells split by " | ", the first line is the header
-    if(b.split('\n').every(l=>l.startsWith('| '))){const R=b.split('\n').map(l=>l.slice(2).split(' | '));return `<div class="wtable"><table><thead><tr>${R[0].map(c=>`<th>${md(c,ctx)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map(r=>`<tr>${r.map(c=>`<td>${md(c,ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+    if(b.split('\n').every(l=>l.startsWith('| '))){const R=b.split('\n').map(l=>l.slice(2).split(' | '));return `<div class="wtable"><table><thead><tr>${R[0].map(c=>`<th>${md(c,ctx)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td data-l="${esc(R[0][j]||'')}"${c.trim()==='–'?' class="nil"':''}>${md(c,ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
     if(b.startsWith('!! '))return `<div class="differ"><b>${md(b.slice(3).split('. ')[0],ctx)}.</b> ${md(b.slice(3).split('. ').slice(1).join('. '),ctx)}</div>`;
     const lines=b.split('\n');
     if(lines[0].startsWith('### ')){const rest=lines.slice(1).join('\n').trim();return `<h3 class="sub">${md(lines[0].slice(4),ctx)}</h3>`+(rest?blocks(rest,ctx):'')}
@@ -324,7 +331,10 @@ function article(a,via){
   const rows=a.info.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${md(v,ctx)}</td></tr>`).join('');
   const fig=a.img?`<figure><img src="${a.img}" alt="${esc(plain(a.cap||a.title))}" data-z="${a.img}"><figcaption>${md(a.cap||'',ctx)}</figcaption></figure>`:'';
   const ibox=`<aside class="ibox"><h3>${esc(a.title)}</h3>${fig}<table>${rows}</table></aside>`;
-  let body=blocks(a.body,ctx);
+  // Wikipedia order at the foot: See also, References, then Further reading
+  const fm=a.body.match(/\n## Further reading\n[\s\S]*?(?=\n## |$)/);
+  const mainSrc=fm?a.body.replace(fm[0],''):a.body;
+  let body=blocks(mainSrc,ctx);
   const cut=body.indexOf('</p>');body=cut>0?body.slice(0,cut+4)+ibox+body.slice(cut+4):ibox+body;
   const bl=(back[a.id]||[]).filter(x=>x!==a.id);
   const fam=famOf(a);
@@ -337,17 +347,35 @@ function article(a,via){
    <div id="tocbox"></div>
    <div class="abody">${body}
    ${a.see.length?`<h2>See also</h2><ul>${a.see.map(id=>`<li><a href="/${id}"${exists(id)?'':' class="red"'}>${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
-   ${refList(ctx)}
+   ${(()=>{const fr=fm?blocks(fm[0].trim(),ctx):'';return refList(ctx)+fr})()}
    ${bl.length?`<h2>What links here</h2><ul class="links">${bl.map(id=>`<li><a href="/${id}">${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
    ${a.needs&&a.needs.length?`<div class="stub" style="margin-top:26px"><b>${a.cats.includes('Starter articles')?'This article is just a start.':'Still being researched.'}</b> Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="${mailFix(a)}">Email it in</a> or <a href="/talk-${a.id}">add it on the discussion page</a>.</div>`:''}
-   <p class="note" style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="/talk-${a.id}">discuss this article</a>.</p>
+   <p class="note" data-tail style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="/talk-${a.id}">discuss this article</a>.</p>
    <div class="cats">Categories: ${a.cats.map(c=>`<a href="/category-${c.toLowerCase().replace(/\W+/g,'-')}">${esc(c)}</a>`).join('')}</div></div>`;
-  if(a.typestudy)typeStudy(a,document.getElementById('tsbox')||V.querySelector('.abody'));
+  if(a.typestudy){typeStudy(a,document.getElementById('tsbox')||V.querySelector('.abody'));
+    const ts=document.getElementById('ts'),th=ts&&ts.querySelector('header h2');let p=ts&&ts.previousElementSibling;while(p&&p.tagName!=='H2')p=p.previousElementSibling;
+    if(th&&p&&p.textContent.trim()===th.textContent.trim())th.remove()}
   if(window._goTS&&a.typestudy){window._goTS=false;setTimeout(()=>goTo('ts'),60)}
   const hs=[...V.querySelectorAll('.abody > h2')];
+  if(innerWidth<=700&&hs.length>=2){foldSections(V.querySelector('.abody'));return}
   if(hs.length>=4){hs.forEach((h,i)=>{if(!h.id)h.id='s'+i});
     document.getElementById('tocbox').outerHTML=`<details class="toc"${innerWidth>700?' open':''}><summary>Contents</summary><ol>${hs.map(h=>`<li><a href="/${a.id}" data-goto="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol></details>`}
 }
+
+// on phones, each section folds under its heading, as on Wikipedia's mobile site
+function foldSections(ab){
+  const hs=[...ab.children].filter(e=>e.tagName==='H2');
+  hs.forEach((h,i)=>{if(!h.id)h.id='s'+i;
+    const sec=document.createElement('div');sec.className='csec';sec.hidden=true;sec.id='c-'+h.id;
+    let n=h.nextElementSibling;
+    while(n&&n.tagName!=='H2'&&!n.matches('.stub,.cats,[data-tail]')){const nx=n.nextElementSibling;sec.appendChild(n);n=nx}
+    h.after(sec);h.classList.add('ch');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','false');h.setAttribute('aria-controls',sec.id)});
+  if(hs.length){const b=document.createElement('button');b.type='button';b.className='openall';b.textContent='Open all sections';
+    b.onclick=()=>{const open=b.dataset.open!=='1';hs.forEach(h=>setFold(h,open));b.dataset.open=open?'1':'';b.textContent=open?'Close all sections':'Open all sections'};
+    hs[0].before(b)}
+}
+function setFold(h,open){const sec=h.nextElementSibling;if(!sec||!sec.classList.contains('csec'))return;sec.hidden=!open;h.setAttribute('aria-expanded',open?'true':'false')}
+function unfoldTo(el){const sec=el&&el.closest('.csec');if(sec)setFold(sec.previousElementSibling,true);if(el&&el.classList&&el.classList.contains('ch'))setFold(el,true)}
 
 // interactive type study: answer questions, matching types light up
 function typeStudy(a,box){
@@ -763,11 +791,26 @@ attachSuggest(Q,document.getElementById('sugg'));
 const MB=document.getElementById('menu'),SIDE=document.getElementById('side');
 MB.addEventListener('click',()=>{const o=SIDE.classList.toggle('open');MB.setAttribute('aria-expanded',o)});
 SIDE.addEventListener('click',e=>{if(e.target.closest('a')){SIDE.classList.remove('open');MB.setAttribute('aria-expanded','false')}});
+// a footnote opens its source in a panel at the foot of the screen, instead of jumping away
+function showRef(r){
+  const li=document.getElementById('ref-'+r.dataset.ref);if(!li)return;
+  let p=document.getElementById('refpop');
+  if(!p){p=document.createElement('div');p.id='refpop';p.className='refpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Source of this footnote');document.body.appendChild(p)}
+  p.innerHTML=`<div class="in"><b>Footnote ${esc(r.dataset.ref)}</b><div class="rc">${li.innerHTML}</div><p class="ra"><button type="button" class="rclose">Close</button> <a href="#" class="rlist">Go to the reference list</a></p></div>`;
+  p.style.display='block';const close=()=>{p.style.display='none';r.focus()};
+  p.querySelector('.rclose').onclick=close;
+  p.querySelector('.rlist').onclick=ev=>{ev.preventDefault();p.style.display='none';unfoldTo(li);const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';li.scrollIntoView({block:'center'})};
+  p.scrollTop=0;p.querySelector('.rclose').focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.getElementById('refpop');if(p&&p.style.display==='block')p.style.display='none'}
+  const h=e.target.closest&&e.target.closest('h2.ch');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setFold(h,h.getAttribute('aria-expanded')!=='true')}});
+document.addEventListener('click',e=>{const p=document.getElementById('refpop');if(p&&p.style.display==='block'&&!p.contains(e.target)&&!e.target.closest('a[data-ref]'))p.style.display='none'});
 document.getElementById('rand').addEventListener('click',e=>{e.preventDefault();go(ART[Math.floor(Math.random()*ART.length)].id)});
 V.addEventListener('click',e=>{
   const g=e.target.closest('[data-goto]');if(g){e.preventDefault();goTo(g.dataset.goto);return}
   if(e.target.closest('a[data-ts]'))window._goTS=true;
-  const r=e.target.closest('a[data-ref]');if(r){e.preventDefault();const el=document.getElementById('ref-'+r.dataset.ref);if(el){const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';el.scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname)}return}
+  const r=e.target.closest('a[data-ref]');if(r){e.preventDefault();showRef(r);return}
+  const fh=e.target.closest('h2.ch');if(fh){setFold(fh,fh.getAttribute('aria-expanded')!=='true');return}
   const z=e.target.closest('[data-z]');if(z){const d=document.getElementById('zoom');const zi=d.querySelector('img');zi.src=z.dataset.z;zi.style.cssText=z.dataset.zs||'';d.style.display='block';d.scrollTop=0}
 });
 document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.style.display='none');

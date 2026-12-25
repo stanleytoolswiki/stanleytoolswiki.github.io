@@ -30,6 +30,9 @@ The repository is github.com/stanleytoolswiki/stanleytoolswiki.github.io and the
 - `catalogue-1909.json`, `-1916` (the scan labelled 1915; its title page says copyright 1916), `-1929`, `-1940` (Industrial Catalog No. 50), `-1941`, `-1949`, `-1953`, `-1955` (Catalog No. 55A) and `-1957` (Combined Price Book): added December 2026 from the owner's scans. Their sections were grouped by machine from page headings or page text, so section titles are rough; the page images are the authority.
 - `index.html` is the site itself. Change it only when the owner asks for a new feature or a change to the layout. Many readers are older collectors: keep text at 15px or larger (body 18px), links in reading text underlined, labels in plain words ("Discussion", not "Talk"; "typed text read by computer", not "OCR"), and every page with an obvious next step.
 
+## Brand
+The owner's brand kit (December 2026): logos in `img/brand/` (ivory `horizontal-logo.svg` in the header, `horizontal-logo-dark.svg` in dark mode, `plane-icon.svg` with the site name on screens 520 px or narrower, `collector-seal.svg` in the footer, `link-preview.jpg` as the default link-preview picture), and the favicons, home-screen icons and `site.webmanifest` at the top of the repository. Colours are CSS variables near the top of `index.html`: forest green `--brand` #173A29 (header bars, panels, infobox titles, buttons, footer, headings), ivory `--ivory` #F7F2E7 (header and shaded boxes), antique brass `--brass` #B08C51 and rosewood `--rose` #603523 for thin accents. Links stay blue and red links red. Don't stretch, recolour or add effects to the logos.
+
 ## Source format (in `wiki.json` → `sources`)
 
 ```json

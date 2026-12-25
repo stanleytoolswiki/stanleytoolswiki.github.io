@@ -203,7 +203,7 @@ def short(text, n=158):
 def page(route, title, desc, body, image=None, kind='WebPage', extra_head='', canonical=None, crumbs=None, modified=None, published=None):
     url = SITE + '/' + route if route else SITE + '/'
     canonical = canonical or url
-    img = SITE + '/' + (image or 'img/fig-bailey-1914.jpg')
+    img = SITE + '/' + (image or 'img/brand/link-preview.jpg')
     full = f'{title} – Stanley Tools Wiki' if route else 'Stanley Tools Wiki: the collectors\' encyclopedia of antique hand tools'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': title, 'headline': title, 'description': desc, 'url': canonical, 'image': img,
           'isPartOf': {'@type': 'WebSite', 'name': 'Stanley Tools Wiki', 'url': SITE + '/'}}

@@ -70,6 +70,8 @@ Markup inside `info`, `cap` and `body`:
 - `{{cn}}` marks a statement that needs a source.
 - `{{img:path|caption}}` on its own line (with blank lines around it) shows a picture inside the article text; `[[page:catalogues|text]]` links to a site page such as the Catalogues list.
 - `### ` starts a sub-heading inside a section.
+- A table: a block whose every line starts with `| `, cells separated by ` | ` (spaces around the bar), the first line the header. Use it for a tool's catalogue listings (year with footnote, cutters or sizes, weight, price, and a `[[page:p1902-41|p. 41]]` link to the scan) instead of long dated bullets; put the extras in a few bullets under it.
+- A row of page pictures: a block whose every line is `{{pg:<catalogue key>:<printed page>|caption}}`, such as `{{pg:1914:86|1914 catalogue}}` or `{{pg:b45:8|Its cutter list}}`. Each picture opens that page in its reader. Captions are plain text (no links or footnotes). Use a row under a catalogue table or an instructions paragraph, rather than retelling the pages in the text.
 - `''text''` for italics, `- ` at the start of a line for a bullet, `## ` for a section heading.
 - A paragraph starting with `!! Sources differ.` is shown as a highlighted box. Use it whenever sources disagree.
 

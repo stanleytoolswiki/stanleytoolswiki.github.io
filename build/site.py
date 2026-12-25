@@ -73,6 +73,15 @@ def blocks(body, refs):
             out.append(f'<figure><img src="/{esc(src)}" alt="{esc(plain("|".join(cap)))}" loading="lazy"><figcaption>{md("|".join(cap), refs)}</figcaption></figure>')
             continue
         lines = b.split('\n')
+        pg = [re.match(r'^\{\{pg:(\w+):([\w-]+)\|(.*)\}\}$', l.strip()) for l in lines]
+        if all(pg):
+            pre = {c['key']: c['pre'] for c in W.get('catalogues', [])}
+            out.append('<ul>' + ''.join(f'<li><a href="/{pre.get(m.group(1), m.group(1))}-{m.group(2)}">{md(m.group(3))}</a></li>' for m in pg) + '</ul>')
+            continue
+        if all(l.startswith('| ') for l in lines):
+            R = [l[2:].split(' | ') for l in lines]
+            out.append('<table><thead><tr>' + ''.join(f'<th>{md(c, refs)}</th>' for c in R[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{md(c, refs)}</td>' for c in r) + '</tr>' for r in R[1:]) + '</tbody></table>')
+            continue
         if lines[0].startswith('### ') or lines[0].startswith('## '):
             lvl = 3 if lines[0].startswith('### ') else 2
             out.append(f'<h{lvl}>{md(lines[0][lvl + 1:], refs)}</h{lvl}>')

@@ -141,6 +141,8 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .zclose{position:fixed;top:12px;right:16px;z-index:10;background:#fff;color:#111;border:0;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer}
 .secnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .secnav a{font-weight:600}
+.abody .pgrow{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0 18px}.abody .pgrow a.pg{width:150px;font-size:15px;text-decoration:underline;line-height:1.35}.abody .pgrow a.pg img{width:100%;display:block;border:1px solid var(--line);background:var(--scan);margin-bottom:5px}
+.abody .wtable{overflow-x:auto;margin:10px 0 18px}.abody .wtable table{border-collapse:collapse;font-size:16px}.abody .wtable th,.abody .wtable td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.abody .wtable thead th{background:var(--zone)}.abody .wtable td a{text-decoration:underline}
 .abody figure.inl{width:180px;margin:6px 0 12px;cursor:zoom-in}.abody figure.inl img{width:100%;display:block;border:1px solid var(--line);background:var(--scan)}.abody figure.inl figcaption{font-size:15px;color:var(--mute);margin-top:4px}
 .pocket{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:10px 0 24px}
 .pocket a{border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column}.pocket a:hover{border-color:var(--ink);text-decoration:none}
@@ -228,7 +230,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=14;
+const SITE_VERSION=15;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -292,6 +294,11 @@ function blocks(body,ctx){
     b=b.trim();
     if(b==='{{typestudy}}')return '<div id="tsbox"></div>';
     if(b.startsWith('{{img:')){const [src,...cap]=b.slice(6,-2).split('|');const c=cap.join('|');return `<figure class="inl"><img src="${esc(src)}" alt="${esc(plain(c))}" data-z="${esc(src)}" loading="lazy"><figcaption>${md(c,ctx)}</figcaption></figure>`}
+    // a row of catalogue or booklet pages: every line {{pg:key:page|caption}}
+    const PG=/^\{\{pg:(\w+):([\w-]+)\|(.*)\}\}$/;
+    if(b.split('\n').every(l=>PG.test(l.trim())))return `<div class="pgrow">${b.split('\n').map(l=>{const [,k,p,c]=l.trim().match(PG);const pg=K[k]&&K[k].list.find(x=>String(x.p)===p);return pg?`<a class="pg" href="/${pageHash(k,pg.p)}"><img loading="lazy" src="${cimg(k,pg)}" style="${cpos(k,pg)}" alt=""><span>${md(c,null)}</span></a>`:''}).join('')}</div>`;
+    // a table: every line starts "| ", cells split by " | ", the first line is the header
+    if(b.split('\n').every(l=>l.startsWith('| '))){const R=b.split('\n').map(l=>l.slice(2).split(' | '));return `<div class="wtable"><table><thead><tr>${R[0].map(c=>`<th>${md(c,ctx)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map(r=>`<tr>${r.map(c=>`<td>${md(c,ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
     if(b.startsWith('!! '))return `<div class="differ"><b>${md(b.slice(3).split('. ')[0],ctx)}.</b> ${md(b.slice(3).split('. ').slice(1).join('. '),ctx)}</div>`;
     const lines=b.split('\n');
     if(lines[0].startsWith('### ')){const rest=lines.slice(1).join('\n').trim();return `<h3 class="sub">${md(lines[0].slice(4),ctx)}</h3>`+(rest?blocks(rest,ctx):'')}

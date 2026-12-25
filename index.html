@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#F7F2E7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#173A29" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Inter:wght@700&text=Stanley%20Tools%20WikiTHE%20COLLECTORS%E2%80%99%20ENCYCLOPEDIA&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555c67,#9aa1ad);--line:light-dark(#e0d8c6,#2f3530);--zone:light-dark(#f7f2e7,#171c19);--link:light-dark(#0b4f8a,#86bdf0);--red:light-dark(#c1121f,#ff6b72);--scan:light-dark(#fff,#ebe8e1);--warn:light-dark(#fbf3e2,#2b2412);--brand:#173A29;--ivory:#F7F2E7;--brass:#B08C51;--rose:#603523;--accent:light-dark(#173A29,#2c6a4b);--edge:light-dark(#173A29,#9fb5a8);--head:light-dark(#173A29,#e9e2d2);--hbg:light-dark(#F7F2E7,#173A29);--hfg:light-dark(#173A29,#F7F2E7);--focus:light-dark(#603523,#d8b878)}
@@ -34,9 +35,14 @@ button,input{font:inherit;color:inherit}
 header{background:var(--hbg);color:var(--hfg);border-bottom:4px solid var(--brand);box-shadow:inset 0 -2px 0 var(--brass)}
 header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:wrap;padding-block:9px}
 .brand{color:var(--hfg);font-weight:700;font-size:20px;white-space:nowrap;display:flex;align-items:center;gap:10px}.brand:hover{text-decoration:none}
-.brand img{display:block;height:84px;width:auto;margin:-6px 0}.brand .lg-dark,.brand .mob{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .lg-light{display:none}:root:not([data-theme=light]) .brand .lg-dark{display:block}}:root[data-theme=dark] .brand .lg-light{display:none}:root[data-theme=dark] .brand .lg-dark{display:block}
-@media(max-width:520px){.brand .lg{display:none!important}.brand .mob{display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.1}.brand .mob img{height:34px}}
+.brand .bp{display:block;height:72px;width:auto}.brand .bp-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .bp-light{display:none}:root:not([data-theme=light]) .brand .bp-dark{display:block}}:root[data-theme=dark] .brand .bp-light{display:none}:root[data-theme=dark] .brand .bp-dark{display:block}
+.brand .bt{display:flex;flex-direction:column;border-left:2px solid var(--hfg);padding:4px 0 4px 14px}
+.brand .bn{font:400 36px/1.05 Lora,Literata,Georgia,serif;letter-spacing:-.01em}
+.brand .bg{font:700 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+@media(min-width:861px){body:has(.hero) header .sbox{display:none}}
+@media(max-width:1060px) and (min-width:861px){.brand .bn{font-size:30px}.brand .bg{font-size:15px;letter-spacing:.06em}.brand .bp{height:60px}}
+@media(max-width:520px){.brand{gap:8px}.brand .bp{height:32px}.brand .bt{border:0;padding:0}.brand .bn{font-size:20px}.menu{padding:0 10px}.brand .bg{display:none}}
 .sbox{flex:1 1 280px;position:relative}
 .menu{display:none;background:transparent;color:var(--hfg);border:2px solid var(--hfg);font-weight:600;border-radius:6px;height:44px;padding:0 14px;font-size:16.5px;cursor:pointer}
 .sugg{position:absolute;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgb(0 0 0/.18);z-index:20;overflow:hidden;display:none}
@@ -52,7 +58,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 @media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px;padding-top:12px}.menu{display:block}.side{display:none;border-bottom:1px solid var(--line);padding-bottom:6px}.side.open{display:block}.side ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 8px}.side li a{padding:8px 0}}
 </style>
 <header><div class="wrap">
-<a class="brand" href="/" aria-label="Stanley Tools Wiki, the collectors' encyclopedia: main page"><img class="lg lg-light" src="/img/brand/horizontal-logo.svg" alt="Stanley Tools Wiki – The collectors' encyclopedia" width="365" height="84"><img class="lg lg-dark" src="/img/brand/horizontal-logo-dark.svg" alt="Stanley Tools Wiki – The collectors' encyclopedia" width="365" height="84"><span class="mob"><img src="/img/brand/plane-icon.svg" alt="" width="69" height="34">Stanley Tools Wiki</span></a>
+<a class="brand" href="/" aria-label="Stanley Tools Wiki, the collectors' encyclopedia: main page"><img class="bp bp-light" src="/img/brand/plane-icon.svg" alt="" width="146" height="72"><img class="bp bp-dark" src="/img/brand/plane-icon-dark.svg" alt="" width="148" height="72"><span class="bt"><span class="bn">Stanley Tools Wiki</span><span class="bg">The collectors’ encyclopedia</span></span></a>
 <div class="sbox"><input id="q" type="search" placeholder="Search tools, model numbers, makers…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg" role="listbox"></div></div>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
 </div></header>
@@ -247,7 +253,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=21;
+const SITE_VERSION=22;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

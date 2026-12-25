@@ -225,7 +225,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=11;
+const SITE_VERSION=12;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -257,6 +257,7 @@ const FAMS=[
  {name:'Spoke shaves',keys:['Spoke shaves'],img:'img/fig-ss-all-1914.jpg',blurb:'Bailey iron spoke shaves, the No. 151 and more'},
  {name:'Levels',keys:['Levels'],img:'img/cat/1907-levels.jpg',blurb:'Plumbs and levels, including the wartime No. 23S'},
  {name:'Squares and gauges',keys:['Squares and gauges'],img:'img/cat/1926-squares-plate.jpg',blurb:'Try squares, bevels, combination and steel squares, marking and butt gauges'},
+ {name:'Rules',keys:['Rules'],img:'img/cat/1914-rules.jpg',blurb:'Boxwood and ivory folding rules, and how to date them'},
  {name:'People',keys:['People','Inventors'],img:'',blurb:'Designers and inventors like Leonard Bailey'},
  {name:'Companies and history',keys:['Companies','Topics','Packaging','Stanley history'],img:'img/cat/1900-cover-plane-rider.jpg',blurb:'Stanley Rule & Level, Christmas boxes and more'}];
 const slug=x=>x.toLowerCase().replace(/\W+/g,'-').replace(/^-|-$/g,'');

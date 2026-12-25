@@ -174,7 +174,9 @@ for i, r in RD.items():
 # 4. catalogue sections, with their machine-read page text
 for m, secs in CATS:
     for c in secs:
-        pp = f'pages {c["pp"][0]}–{c["pp"][1]}' if c['pp'][1] > c['pp'][0] else f'page {c["pp"][0]}'
+        lo, hi = c['pp']
+        pp = ('unnumbered pages' if lo is None else
+              f'pages {lo}–{hi}' if hi > lo else f'page {lo}')
         pages = ''.join(f'<section class="page"><h2>{esc(p.get("label") or "Page " + str(p["p"]))}</h2>'
                         + ('<p class="note">This page is missing from the scan.</p>' if p.get('missing') else '')
                         + ''.join(f'<p>{esc(t)}</p>' for t in p.get('t', [])) + '</section>' for p in c['pages'])

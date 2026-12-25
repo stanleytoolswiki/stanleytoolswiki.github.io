@@ -1,0 +1,265 @@
+[
+{
+"id": "catalogue-front",
+"title": "Cover and front pages",
+"cat": "About",
+"pp": [
+null,
+null
+],
+"aka": "cover and front pages",
+"intro": "",
+"models": [],
+"pages": [
+{
+"p": "i1",
+"i": 1,
+"t": [
+"fiiiiifiifiiiiiiiiiiiiiiiiifiifiiiii-Ziiifiiiififii3",
+"PRICE LIST",
+"MANUFACTURED BY",
+"NEW BRITAIN:"
+],
+"label": "Image 1"
+},
+{
+"p": "i2",
+"i": 2,
+"t": [
+"NOTICE.",
+"THE numbers of Rules are the same as on our pre-~o",
+"vious Lists, but for convenience,",
+"are classified and",
+"arranged differently.",
+"The long prices are also the same, except in a. few cases L where a. reduction has been made. We have added several new kinds ; and any Rules not included in the List, will be' ' ‘ made to order. Our Boxwood Rules are made of the best _ , quality Turkey boxwood, Well seasoned;",
+"and having ii",
+"greatly improved our machinery, and increased our facilities for making Rules, we are enabled to give better terms on most kinds, than heretofore, and have also greatly'",
+"improved the quality of our goods."
+],
+"label": "Image 2"
+}
+]
+},
+{
+"id": "boxwood-rules",
+"title": "Boxwood rules",
+"cat": "Rules & measuring",
+"pp": [
+5,
+6
+],
+"aka": "boxwood rules",
+"intro": "",
+"models": [],
+"pages": [
+{
+"p": "i3",
+"i": 3,
+"t": [
+"BOXWOOD RULES.",
+"TWO FOLD RULES.",
+"Arch Joint,. Price",
+"per doz.",
+"« with bit,« 7.00",
+"Square“. .",
+"“ “ with bit,",
+"Round,“. . .",
+"7. Arch“ Board Measure. 2 11.001",
+"12. Arch“ with Slide, extra scales,",
+"2.‘ 26. Square““ “ plain,",
+"extra scales,",
+"Discount, per cent."
+],
+"label": "Image 3"
+},
+{
+"p": "i4",
+"i": 4,
+"t": [
+"PRICE LIST.",
+"TWO FOLD BOUND RULES.",
+"Arch Joint, bound outside,",
+"“ “ full bound,.",
+"Square (6 CC ‘C 2“",
+"Arch44 slide’:4 cc",
+"4: cc do_cc ¢cEng.ine!ring,, 2",
+"bound outside,.",
+"Discount,",
+"per cent.",
+"Price",
+"per doz.",
+"FOUR FOLD RULES.",
+"Arch Joint,",
+"Narrow,-",
+"do. edge p1ates,2“",
+"Double Arch Joint,",
+"do. with bits, 2",
+"Square Joint,",
+"“ do. edge plates, 2",
+"do.",
+"Broad,",
+"do.",
+"do."
+],
+"label": "Image 4"
+},
+{
+"p": 5,
+"i": 5,
+"t": [
+"PRICE LIST.",
+"FOUR FOLD RULES—continued.",
+"Price",
+"No. per doz.",
+"73. Arch Joint, Broad,. . . 2 ft. 311.00 E,",
+"75.« do. edge plates, 2 13.00",
+"79. Square Joint, do.",
+"Measure,5",
+"Discount, per cent.",
+"FOUR FOLD BOUND RULES.",
+"54. Arch Joint, Narrow, full bound, 2 feet, $22.00",
+",, 60. Double Arch Joint, do.« 2 28.00",
+"62. Square Joint, do. u 2 20.00",
+"76. Arch“",
+"78. Double Arch Joint, do. bound outside,2 23.00",
+"80. sq.Jolnt, full bound do. { Mlgggflg} 2 25-00",
+"82. Arch“ “ do. do.",
+"Discount, per cent."
+]
+},
+{
+"p": 6,
+"i": 6,
+"t": [
+"1': 6 PRICE LIST.",
+"ONE FOOT RULES, 4 Fold.",
+"Price-",
+"I 5‘ No.",
+"per doz.Z‘",
+"64. Square“ “",
+"69. Round“",
+"Discount, per cent.",
+"ONE FOOT RULES, BOUND.",
+"57. Arch Joint, full bound, 4 fold, 1 foot, $15.00 gg",
+"' : Discount, per cent.",
+"BOXWOOD GALLIPER RULES.",
+".;§ 36. Square Joint,2fo1d,. . 6inches, $9.00",
+"Discount, per cent."
+]
+}
+]
+},
+{
+"id": "ivory-rules",
+"title": "Ivory rules",
+"cat": "Rules & measuring",
+"pp": [
+7,
+9
+],
+"aka": "ivory rules",
+"intro": "",
+"models": [],
+"pages": [
+{
+"p": 7,
+"i": 7,
+"t": [
+"PRICE LIST.",
+"IVORY RULES.",
+"ONE FOOT IVORY RULES.",
+"Price per doz.",
+"No Brass. Ger. Silv.",
+"\" 90. Round«",
+"*1 broad,' '",
+"narrow,",
+"Discount, per cent."
+]
+},
+{
+"p": 8,
+"i": 8,
+"t": [
+"PRICE LIST.",
+"IWDIIB.INDIJDIFVTIBJ?IBJIIJflS.",
+"-1 No",
+"‘fan",
+"Square Joint, edge plate, Nan-ow, 2 ft. $28.00 $32.00‘",
+"Arch“",
+"do.",
+"Price per doz.",
+"Brass.",
+"Ger. Silv.'",
+"(C it full bound,",
+"do.",
+"I§8a",
+"Double Arch }“ “",
+"Joint,",
+"Arch Joint, edge plate, Broad,",
+"full bound, do.",
+"Double Arch Joint,",
+"edge plate,",
+"Double Arch Joint,",
+"full bound,",
+"} do.",
+"Discount,",
+"per cent.",
+"50ooE=",
+"suooif",
+"IVORY GALLIPER RULES.",
+"Square Joint, 2 fold, brass,",
+"German Silver, 6",
+"Bound,",
+"per cent."
+]
+},
+{
+"p": 9,
+"i": 9,
+"t": [
+"PRICE LIST.",
+"MISCELLANEOUS ARTICLES.",
+"V Price",
+"1: No. per doz.",
+"‘ 35. Board Measures, Satin wood, 41. Yard Sticks,'",
+"66. Yard Measures, 4fold,. . 3“ 8.50",
+"411. Wood Measures, (feet and inches on",
+"one side, and T‘; and 7%; of a foot, 5“ 8.00",
+"on the other,)",
+"42. Ship Carpenters’ Bevels,. . 12 in. 6.50",
+"44. Board Sticks, square, 2 ft. 8.00",
+"0 Drafting Scales, 12 inch, boxwood, 6.00",
+"Scholars’ Rules, 12“ “",
+"Discount per cent."
+]
+}
+]
+},
+{
+"id": "boxwood-rules-2",
+"title": "Boxwood rules (2)",
+"cat": "Rules & measuring",
+"pp": [
+10,
+10
+],
+"aka": "boxwood rules (2)",
+"intro": "",
+"models": [],
+"pages": [
+{
+"p": 10,
+"i": 10,
+"t": [
+"TERMS.",
+"Boxwood Rules. not bound, Dis’t, per centE ‘",
+"Boxwood Rules, bound,",
+"Pocket Ivory and Ivory Calliper Rules,“",
+"Two feet Ivory I{uI(=s,",
+"Miscellaneous‘ Articles,",
+"Six nmnths’ credit, or five per cent. discount for Cash."
+]
+}
+]
+}
+]

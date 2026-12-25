@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # build/site.py reads the history of wiki.json for each article's dates
       - run: python3 build/site.py _site
       - uses: actions/upload-pages-artifact@v3
         with:

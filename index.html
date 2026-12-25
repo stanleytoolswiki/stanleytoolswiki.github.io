@@ -50,7 +50,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 <div class="wrap layout">
 <nav class="side" id="side" aria-label="Wiki navigation">
 <h4>Read</h4>
-<ul><li><a href="/">Main page</a></li><li><a href="/type-studies">Identify your tool</a></li><li><a href="/browse">Browse by family</a></li><li><a href="/sources">Sources</a></li><li><a href="/catalogues">Catalogues</a></li><li><a href="/" id="rand">Random article</a></li></ul>
+<ul><li><a href="/">Main page</a></li><li><a href="/what-do-i-have">What do I have?</a></li><li><a href="/type-studies">Identify your tool</a></li><li><a href="/numbers">Model numbers</a></li><li><a href="/browse">Browse by family</a></li><li><a href="/sources">Sources</a></li><li><a href="/catalogues">Catalogues</a></li><li><a href="/" id="rand">Random article</a></li></ul>
 <h4>Contribute</h4>
 <ul><li><a href="/discuss">Community discussion</a></li><li><a href="/needs-work">Needs work</a></li><li><a href="/wanted">Wanted articles</a></li><li><a href="/about">About this wiki</a></li></ul>
 </nav>
@@ -226,7 +226,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <main id="view"><p class="note">Loading…</p></main>
 </div>
 
-<style>footer{background:var(--zone);border-top:1px solid var(--line);padding:20px 0;font-size:15.5px;color:var(--mute)}</style>
+<style>nav.nbr{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:17px}ol.steps{font-size:18px;max-width:70ch;padding-left:1.4em}ol.steps li{margin:0 0 14px}ol.steps .sbox{margin-top:10px}table.nums td:first-child{white-space:nowrap;font-weight:600}p.jump{font-size:17px;line-height:1.9}p.newhere{margin:6px 0 12px}footer{background:var(--zone);border-top:1px solid var(--line);padding:20px 0;font-size:15.5px;color:var(--mute)}</style>
 <footer><div class="wrap">Stanley Tools Wiki · an independent collectors' project, not affiliated with Stanley Black &amp; Decker<br><a href="/about">About this wiki</a> · <a href="mailto:stanleytoolswiki@gmail.com">Contact</a> · <a href="/catalogues">Catalogue credits</a></div></footer>
 <div id="zoom"><button class="zclose" type="button">Close ✕</button><img alt=""></div>
 <button class="backref" id="backref" type="button">↑ Back to where you were</button>
@@ -237,7 +237,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=18;
+const SITE_VERSION=19;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -337,7 +337,7 @@ function article(a,via){
   let body=blocks(mainSrc,ctx);
   const cut=body.indexOf('</p>');body=cut>0?body.slice(0,cut+4)+ibox+body.slice(cut+4):ibox+body;
   const bl=(back[a.id]||[]).filter(x=>x!==a.id);
-  const fam=famOf(a);
+  const fam=famOf(a),nb=neighbours(a);
   V.innerHTML=`<div class="crumb"><a href="/">Main page</a> › <a href="/fam-${slug(fam.name)}">${esc(fam.name)}</a></div>
    <h1 class="atitle" style="border:0;padding-bottom:0">${esc(a.title)}</h1>
    <nav class="tabs" aria-label="Page views"><a class="on" href="/${a.id}">Article</a><a href="/talk-${a.id}">Discussion</a></nav>
@@ -350,6 +350,7 @@ function article(a,via){
    ${(()=>{const fr=fm?blocks(fm[0].trim(),ctx):'';return refList(ctx)+fr})()}
    ${bl.length?`<h2>What links here</h2><ul class="links">${bl.map(id=>`<li><a href="/${id}">${esc(titleOf(id))}</a></li>`).join('')}</ul>`:''}
    ${a.needs&&a.needs.length?`<div class="stub" style="margin-top:26px"><b>${a.cats.includes('Starter articles')?'This article is just a start.':'Still being researched.'}</b> Still needed:<ul>${a.needs.map(n=>'<li>'+esc(n)+'</li>').join('')}</ul>Know something? <a href="${mailFix(a)}">Email it in</a> or <a href="/talk-${a.id}">add it on the discussion page</a>.</div>`:''}
+   ${nb?`<nav class="nbr" data-tail aria-label="Next and previous numbers">${nb.prev?`<a href="/${nb.prev}">← ${esc(titleOf(nb.prev))}</a>`:'<span></span>'}<a href="/numbers">All model numbers</a>${nb.next?`<a href="/${nb.next}">${esc(titleOf(nb.next))} →</a>`:'<span></span>'}</nav>`:''}
    <p class="note" data-tail style="margin-top:24px">Spotted a mistake, or have a source or photo to add? <a href="${mailFix(a)}">Email a correction</a> or <a href="/talk-${a.id}">discuss this article</a>.</p>
    <div class="cats">Categories: ${a.cats.map(c=>`<a href="/category-${c.toLowerCase().replace(/\W+/g,'-')}">${esc(c)}</a>`).join('')}</div></div>`;
   if(a.typestudy){typeStudy(a,document.getElementById('tsbox')||V.querySelector('.abody'));
@@ -462,6 +463,7 @@ function home(){
   const dyk=seeded(DYK,wk).slice(0,4);
   V.innerHTML=`<section class="hero"><h1>Stanley Tools Wiki</h1>
    <p>An encyclopedia of antique hand tools: who made them, how they changed, and how to date the one in your hands. Every fact is footnoted. <b>${ART.length}</b> articles, <b>${Object.keys(S).length}</b> sources, <b>${CATKEYS.length}</b> catalogues.</p>
+   <p class="newhere">New here? Start with <a href="/what-do-i-have">What do I have?</a> or the <a href="/numbers">list of model numbers</a>.</p>
    <div class="sbox"><input id="q2" type="search" placeholder="Try 151, spoke shave, Bed Rock, Leonard Bailey…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg2" role="listbox"></div></div></section>
   <nav class="go" aria-label="Start here">
    <a class="main" href="/type-studies"><div class="gi"><img src="img/cat/1907-frog-new-old.jpg" alt="Stanley's new and old Bailey plane frogs, from the 1907 catalogue"></div><b>Identify your tool</b><span>Answer a few questions and find its type and dates. ${nts} tools so far.</span></a>
@@ -737,6 +739,40 @@ function curRoute(){
   return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/^index$/,'');
 }
 function go(h){h=String(h).replace(/^[#/]+/,'');history.pushState(null,'','/'+encodeURI(h));route();setTitle();countView()}
+// model numbers: "Stanley No. 51 and 52 spoke shaves" gives 51 and 52; redirects add the other numbers (build/site.py does the same)
+const numsOf=t=>{const m=t.match(/\bNos?\. (.+)$/);if(!m)return[];const out=[];for(const w of m[1].split(' ')){const x=w.replace(/,$/,'');if(/^[A-Z]*\d[\d½¼¾]*[A-Z]*$/.test(x))out.push(x);else if(x!=='and')break}return out};
+const numKey=n=>+(n.match(/\d+/)||[0])[0];
+let NUMS=null;
+function nums(){if(NUMS)return NUMS;const L=[],seen=new Set();
+  for(const a of ART)for(const n of numsOf(a.title)){seen.add(n+'|'+a.id);L.push({n,title:a.title,href:a.id,to:a.id,what:a.short})}
+  for(const [id,r] of Object.entries(RD)){if(!byId[r.to])continue;for(const n of numsOf(r.title)){if(seen.has(n+'|'+r.to))continue;seen.add(n+'|'+r.to);L.push({n,title:r.title,href:id,to:r.to,what:r.note||byId[r.to].short})}}
+  return NUMS=L.sort((x,y)=>numKey(x.n)-numKey(y.n)||(x.n<y.n?-1:x.n>y.n?1:0)||(x.title<y.title?-1:x.title>y.title?1:0))}
+// the articles before and after this one in number order, within its tool family
+function neighbours(a){if(!numsOf(a.title).length)return null;const f=famOf(a),ids=[];
+  for(const x of nums())if(x.href===x.to&&famOf(byId[x.to])===f&&!ids.includes(x.to))ids.push(x.to);
+  const i=ids.indexOf(a.id);return i<0||ids.length<2?null:{prev:ids[i-1],next:ids[i+1]}}
+const famGrid=()=>`<div class="fams">${FAMS.filter(f=>famArts(f).length).map(f=>`<a class="fam" href="/fam-${slug(f.name)}"><div class="im${f.img?'':' none'}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:esc(f.name[0])}</div><b>${esc(f.name)}</b><span>${famArts(f).length} article${famArts(f).length>1?'s':''} · ${esc(f.blurb)}</span></a>`).join('')}</div>`;
+function numbersPage(){
+  const L=nums(),hund=[...new Set(L.map(x=>Math.floor(numKey(x.n)/100)))];const first={};L.forEach((x,i)=>{const h=Math.floor(numKey(x.n)/100);if(!(h in first))first[h]=i});
+  const lab=h=>h?`${h*100}–${h*100+99}`:'1–99';
+  V.innerHTML=`<h1 class="atitle">Stanley model numbers</h1><p class="short">Every model number on this wiki, in number order. Find the number cast or stamped on your tool, then look it up here.</p>
+   <p>The same number was sometimes used for quite different tools, such as the <a href="/stanley-no-3">No. 3 plane</a> and the <a href="/stanley-no-3-level">No. 3 level</a>, so check the family column. ${L.length} numbers so far.</p>
+   <p class="jump">Jump to: ${hund.map(h=>`<a href="/numbers" data-goto="n${h}">${lab(h)}</a>`).join(' · ')}</p>
+   <div class="wtable"><table class="nums"><thead><tr><th>No.</th><th>Tool</th><th>Family</th></tr></thead><tbody>${L.map((x,i)=>{const h=Math.floor(numKey(x.n)/100);return `<tr${first[h]===i?` id="n${h}"`:''}><td data-l="No.">${esc(x.n)}</td><td data-l="Tool"><a href="/${x.href}">${esc(x.title)}</a><br><small>${esc(x.what||'')}</small></td><td data-l="Family">${esc(famOf(byId[x.to]).name)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function whatHave(){
+  const nts=ART.filter(a=>a.typestudy).length;
+  V.innerHTML=`<h1 class="atitle">What do I have?</h1><p class="short">A few steps to find out what your tool is and roughly when it was made.</p>
+   <ol class="steps">
+    <li><b>Find the model number.</b> Look for a number cast or stamped on the tool. Type it into the search box, or look it up in the <a href="/numbers">list of model numbers</a>.
+     <div class="sbox"><input id="q3" type="search" placeholder="Try 4, 45, 151, Bed Rock…" aria-label="Search the wiki" autocomplete="off"><div class="sugg" id="sugg3" role="listbox"></div></div></li>
+    <li><b>No number, or can't read it?</b> Pick the kind of tool from the families below and look through its articles and pictures.</li>
+    <li><b>Date it.</b> ${nts} tools have an identification tool: answer a few questions about what you can see, and it narrows your tool down to a type and a date range. <a href="/type-studies">See which tools have one</a>.</li>
+    <li><b>Compare it with the catalogues.</b> Stanley's own <a href="/catalogues">catalogues</a> show each tool as it was sold, year by year.</li>
+    <li><b>Still not sure?</b> Ask on the <a href="/discuss">community page</a>, or <a href="mailto:${WIKI_MAIL}">email a photo</a>.</li></ol>
+   <h2 class="secthead">Tool families</h2>${famGrid()}`;
+  attachSuggest(document.getElementById('q3'),document.getElementById('sugg3'));
+}
 function setTitle(){const t=document.querySelector('#view h1')?.textContent.trim();document.title=curRoute()&&t?t+' – Stanley Tools Wiki':'Stanley Tools Wiki'}
 function route(){
   const h=curRoute();
@@ -749,6 +785,8 @@ function route(){
   if(h==='browse-kind'||h.startsWith('browse-')){browse('kind');return top()}
   if(h.startsWith('fam-')){browse('family',h.slice(4));return top()}
   if(h==='type-studies'){typeStudies();return top()}
+  if(h==='numbers'){numbersPage();return top()}
+  if(h==='what-do-i-have'){whatHave();return top()}
   if(h==='sources'){sources();return top()}
   if(h.startsWith('source-')){source(h.slice(7));return top()}
   if(h.startsWith('category-')){category(h.slice(9));return top()}

@@ -1,5 +1,5 @@
 {
- "site_version": 18,
+ "site_version": 19,
  "catalogues": [
   {
    "key": "1855",
@@ -2618,7 +2618,7 @@
   },
   {
    "id": "stanley-no-13",
-   "title": "Stanley No. 13",
+   "title": "Stanley No. 13 circular plane",
    "type": "Tool",
    "short": "Leonard Bailey's first circular plane for Stanley",
    "info": [
@@ -2678,7 +2678,7 @@
   },
   {
    "id": "stanley-no-113",
-   "title": "Stanley No. 113",
+   "title": "Stanley No. 113 circular plane",
    "type": "Tool",
    "short": "Stanley's own circular plane, made to replace the No. 13",
    "info": [
@@ -2916,7 +2916,7 @@
   },
   {
    "id": "stanley-no-4",
-   "title": "Stanley No. 4",
+   "title": "Stanley No. 4 smooth plane",
    "type": "Tool",
    "short": "Bailey smooth plane, 9 inches long",
    "info": [
@@ -4086,7 +4086,7 @@
   },
   {
    "id": "stanley-no-78",
-   "title": "Stanley No. 78",
+   "title": "Stanley No. 78 duplex rabbet plane",
    "type": "Tool",
    "short": "Duplex filletster and rabbet plane, made 1883 to 1971",
    "img": "img/fig-78-1914.jpg",
@@ -5375,7 +5375,7 @@
   },
   {
    "id": "stanley-no-45",
-   "title": "Stanley No. 45",
+   "title": "Stanley No. 45 combination plane",
    "type": "Tool",
    "short": "Combination plane for beading, rabbeting, plowing, dadoing and matching",
    "img": "img/fig-45-1902.jpg",

@@ -68,7 +68,7 @@ When a post mentions a book, article or catalogue, add that work as its own sour
 
 Markup inside `info`, `cap` and `body`:
 
-- `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Wanted articles.
+- `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Articles not yet written (`/wanted`).
 - `[[cat:section-id|text]]` links to a 1914 catalogue section. `[[source:id|text]]` links to a source page.
 - `{{r:source-id}}` or `{{r:source-id|p. 71}}` adds a numbered footnote.
   Footnotes are numbered by source, as on Wikipedia: every citation of one source shares one entry in the reference list, which gives the citation once and then "Pages cited" (merged and sorted, such as "pp. 36–38, 47"; for a catalogue with a page reader, each page is a link to its scan). Each footnote still keeps its own page, which shows when the reader clicks it. So keep the page in every `{{r:…|p. N}}`.
@@ -164,5 +164,7 @@ Both rotate weekly from lists in `wiki.json`. `featured` is a list of `{id, img,
 GoatCounter (no cookies) counts visits; the dashboard is stanleytoolswiki.goatcounter.com, owned by the owner's account. The script tag sits under `config.js` in `index.html` with `no_onload`, and `countView()` counts each `#page` (article, catalogue page, search) as its own view a moment after the reader settles on it. GoatCounter ignores localhost, so the preview server never adds counts. The owner turns off counting for their own browsers at `#dont-count-me` (stored per browser in `localStorage` as `skipgc`). GoatCounter records each page as a path without the `#` (`/stanley-no-1`), and its dashboard links to that address; `404.html` sends any such address to `/#stanley-no-1`, so keep it. The About page's Privacy section describes this; keep it accurate if analytics change.
 
 ## Tool families and navigation
+
+The sidebar has three groups: Find your tool, Catalogues and sources, Help the wiki. It marks the page being read (catalogue, source and family pages mark their list), and on wide screens it stays on screen while the page scrolls.
 
 The main page, Browse and each article's breadcrumb group articles into tool families. The list is `FAMS` near the top of the script in `index.html`: each family has a name, the categories (`cats`) that put an article in it, a picture and a one-line blurb. An article belongs to the first family whose categories it has. When you start a new kind of tool (saws, braces, rules…), give its articles a shared category and add a family for it with a catalogue picture. Articles with a `typestudy` appear automatically under "Identify your tool"; give the type study a `range` such as "1883–1971".

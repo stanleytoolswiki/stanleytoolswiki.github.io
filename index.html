@@ -73,7 +73,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 <h4>Catalogues and sources</h4>
 <ul><li><a href="/catalogues">Catalogues</a></li><li><a href="/sources">Sources</a></li></ul>
 <h4>Help the wiki</h4>
-<ul><li><a href="/discuss">Community discussion</a></li><li><a href="/needs-work">Articles that need help</a></li><li><a href="/wanted">Articles not yet written</a></li><li><a href="/about">About this wiki</a></li></ul>
+<ul><li><a href="/discuss">Community discussion</a></li><li><a href="/articles-that-need-help">Articles that need help</a></li><li><a href="/articles-not-yet-written">Articles not yet written</a></li><li><a href="/about">About this wiki</a></li></ul>
 </nav>
 
 <style>
@@ -258,7 +258,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=24;
+const SITE_VERSION=25;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -490,7 +490,7 @@ function missing(id){
   const bl=back[id]||[];
   V.innerHTML=`<h1 class="atitle">${esc(pretty(id))}</h1><p class="short">This article hasn't been written yet.</p>
   <p>When you add material about this subject, it can become a full article. These pages already link here:</p>
-  <ul>${bl.map(x=>`<li><a href="/${x}">${esc(titleOf(x))}</a></li>`).join('')||'<li>None</li>'}</ul><p><a href="/wanted">See all wanted articles</a></p>`;
+  <ul>${bl.map(x=>`<li><a href="/${x}">${esc(titleOf(x))}</a></li>`).join('')||'<li>None</li>'}</ul><p><a href="/articles-not-yet-written">See all articles not yet written</a></p>`;
 }
 
 function home(){
@@ -521,7 +521,7 @@ function home(){
    ${dyk.length?`<section class="panel dyk"><h2>Did you know…</h2><div><ul>${dyk.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></section>`:''}
   </div><div>
    <section class="panel recent"><h2>Recently added sources</h2><div><ul>${recent.slice(0,5).map(([k,s])=>`<li><a href="/source-${k}">${esc(s.title)}</a><br><small>${esc(s.kind)} · added ${esc(s.added)}</small></li>`).join('')}</ul><a href="/sources">All sources</a></div></section>
-   <section class="panel"><h2>Help build it</h2><div><p style="margin-top:0"><b>${ART.filter(a=>a.needs&&a.needs.length).length}</b> articles need production dates, type studies, patents or photos. <a href="/needs-work">See the research list</a>.</p><p style="margin-bottom:0"><b>${wanted.length}</b> subjects are linked but not written yet: ${wanted.slice(0,6).map(id=>`<a class="red" href="/${id}">${esc(pretty(id))}</a>`).join(' · ')}${wanted.length>6?` · <a href="/wanted">more</a>`:''}</p></div></section>
+   <section class="panel"><h2>Help build it</h2><div><p style="margin-top:0"><b>${ART.filter(a=>a.needs&&a.needs.length).length}</b> articles need production dates, type studies, patents or photos. <a href="/articles-that-need-help">See the research list</a>.</p><p style="margin-bottom:0"><b>${wanted.length}</b> subjects are linked but not written yet: ${wanted.slice(0,6).map(id=>`<a class="red" href="/${id}">${esc(pretty(id))}</a>`).join(' · ')}${wanted.length>6?` · <a href="/articles-not-yet-written">more</a>`:''}</p></div></section>
   </div></div>`;
   attachSuggest(document.getElementById('q2'),document.getElementById('sugg2'));
 }
@@ -531,7 +531,7 @@ function typeStudies(){
   const range=T=>{const ys=T.types.map(t=>(t.dates.match(/\d{4}/g)||[])).flat().map(Number);return ys.length?Math.min(...ys)+'–'+Math.max(...ys):''};
   V.innerHTML=`<h1 class="atitle">Identify your tool</h1><p class="short">Pick your tool, then answer a few questions about what you can see on it. The wiki narrows it down to a type and a date range.</p>
    <div class="fams">${xs.map(a=>`<a class="fam" href="/${a.id}" data-ts="1"><div class="im"><img src="${a.img||famOf(a).img}" alt="" loading="lazy"></div><b>${esc(a.typestudy.title||a.title)}</b><span>${a.typestudy.types.length} types · ${esc(a.typestudy.range||range(a.typestudy))}</span></a>`).join('')}</div>
-   <section class="panel"><h2>Don't see your tool?</h2><div><p style="margin:0">More type studies are being added. If you know of one, or want to help build one from your own tools, <a href="/discuss">say so on the community page</a>. The <a href="/needs-work">research list</a> shows which tools still need one.</p></div></section>`;
+   <section class="panel"><h2>Don't see your tool?</h2><div><p style="margin:0">More type studies are being added. If you know of one, or want to help build one from your own tools, <a href="/discuss">say so on the community page</a>. The <a href="/articles-that-need-help">research list</a> shows which tools still need one.</p></div></section>`;
 }
 
 function browse(mode,fam){
@@ -667,7 +667,7 @@ function about(){
   <ul>
    <li>Email <a href="mailto:stanleytoolswiki@gmail.com">stanleytoolswiki@gmail.com</a></li>
    <li>Post on the <a href="/discuss">community discussion</a> page${discOn()?", or on an article's Discussion tab to discuss that article":""}</li>
-   <li>See what's missing: <a href="/needs-work">articles that need help</a> and <a href="/wanted">articles not yet written</a></li>
+   <li>See what's missing: <a href="/articles-that-need-help">articles that need help</a> and <a href="/articles-not-yet-written">articles not yet written</a></li>
   </ul>
   <p>If something here uses your work and you'd like it credited differently or taken down, email the address above.</p>
   </div>`;
@@ -820,6 +820,7 @@ function markSide(){const h=curRoute();
 function setTitle(){markSide();const t=document.querySelector('#view h1')?.textContent.trim();document.title=curRoute()&&t?t+' – Stanley Tools Wiki':'Stanley Tools Wiki'}
 function route(){
   V.classList.remove('pre');
+  {const old={'wanted':'articles-not-yet-written','needs-work':'articles-that-need-help'}[curRoute()];if(old)history.replaceState(null,'','/'+old)}
   const h=curRoute();
   if(!h.startsWith('search-'))Q.value='';
   document.getElementById('zoom').style.display='none';document.getElementById('backref').style.display='none';
@@ -842,8 +843,8 @@ function route(){
     if(pm&&K[k].pageOf[pm[1]]){catBook(k,h);return}
   }
   if(h==='catalogues'){catalogues();return top()}
-  if(h==='wanted'){wanted();return top()}
-  if(h==='needs-work'){needsWork();return top()}
+  if(h==='articles-not-yet-written'){wanted();return top()}
+  if(h==='articles-that-need-help'){needsWork();return top()}
   if(h==='about'||h==='how-it-works'){about();return top()}
   if(h==='discuss'){discuss();return top()}
   if(h==='dont-count-me'){dontCount();return top()}

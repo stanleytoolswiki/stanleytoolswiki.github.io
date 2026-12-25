@@ -68,7 +68,7 @@ When a post mentions a book, article or catalogue, add that work as its own sour
 
 Markup inside `info`, `cap` and `body`:
 
-- `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Articles not yet written (`/wanted`).
+- `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Articles not yet written (`/articles-not-yet-written`; the old address `/wanted` still works).
 - `[[cat:section-id|text]]` links to a 1914 catalogue section. `[[source:id|text]]` links to a source page.
 - `{{r:source-id}}` or `{{r:source-id|p. 71}}` adds a numbered footnote.
   Footnotes are numbered by source, as on Wikipedia: every citation of one source shares one entry in the reference list, which gives the citation once and then "Pages cited" (merged and sorted, such as "pp. 36–38, 47"; for a catalogue with a page reader, each page is a link to its scan). Each footnote still keeps its own page, which shows when the reader clicks it. So keep the page in every `{{r:…|p. N}}`.

@@ -237,7 +237,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=17;
+const SITE_VERSION=18;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -289,7 +289,7 @@ function md(src,ctx){
     return `<sup class="r"><a href="#ref-${n+1}" data-ref="${n+1}">[${n+1}]</a></sup>`;
   });
   h=h.replace(/\[(https?:\/\/[^\s\]]+) ([^\]]+)\]/g,'<a href="$1" target="_blank" rel="noopener" class="ext">$2</a>');
-  h=h.replace(/\[\[page:([\w-]+)\|([^\]]+)\]\]/g,'<a href="/$1">$2</a>');
+  h=h.replace(/\[\[page:([\w½¼¾-]+)\|([^\]]+)\]\]/g,'<a href="/$1">$2</a>');
   h=h.replace(/\[\[(cat|c\d{4}|source):([\w-]+)(?:\|([^\]]+))?\]\]/g,(m,k,id,t)=>{
     if(k==='source')return `<a href="/source-${id}">${t||id}</a>`;
     const key=k==='cat'?'1914':k.slice(1);return `<a href="/c${key}-${id}">${t||esc(K[key]?.byId[id]?.title||id)}</a>`});

@@ -425,7 +425,7 @@
 "cat": "Levels",
 "pp": [
 16,
-23
+21
 ],
 "aka": "levels",
 "intro": "",
@@ -468,7 +468,7 @@
 ]
 },
 {
-"p": 18,
+"p": "17a",
 "i": 18,
 "t": [
 "I^l’lease insert opposite Page 17, Illustrated Catalogue, 1888.",
@@ -516,15 +516,17 @@
 "away in a small space, for",
 "future use.",
 "No. 1. Improved Level Sights, per pair, in a box . $0 75"
-]
+],
+"label": "Insert to go opposite page 17"
 },
 {
-"p": 19,
+"p": "17b",
 "i": 19,
-"t": []
+"t": [],
+"label": "Back of the insert"
 },
 {
-"p": 20,
+"p": 18,
 "i": 20,
 "t": [
 "PLUMBS AND LEVELS.",
@@ -559,7 +561,7 @@
 ]
 },
 {
-"p": 21,
+"p": 19,
 "i": 21,
 "t": [
 "PATENT ADJUSTABLE PLUMBS AND LEVELS.",
@@ -600,7 +602,7 @@
 ]
 },
 {
-"p": 22,
+"p": 20,
 "i": 22,
 "t": [
 "Stanley’s patent bit level, etc.",
@@ -621,7 +623,7 @@
 ]
 },
 {
-"p": 23,
+"p": 21,
 "i": 23,
 "t": [
 "POCKET LEVELS AND LEVEL GLASSES. 21",
@@ -641,8 +643,8 @@
 "title": "Awls and small tools (2)",
 "cat": "Shop aids",
 "pp": [
-24,
-29
+22,
+27
 ],
 "aka": "awls and small tools (2)",
 "intro": "",
@@ -656,7 +658,7 @@
 ],
 "pages": [
 {
-"p": 24,
+"p": 22,
 "i": 24,
 "t": [
 "IMPROVED TRY SQUARES, ETC.",
@@ -685,7 +687,7 @@
 ]
 },
 {
-"p": 25,
+"p": 23,
 "i": 25,
 "t": [
 "COMBINED TRY AND MITRE SQUARE. 23",
@@ -700,7 +702,7 @@
 ]
 },
 {
-"p": 26,
+"p": 24,
 "i": 26,
 "t": [
 "IMPROVED MITRE TRY SQUARE, ETC.",
@@ -716,7 +718,7 @@
 ]
 },
 {
-"p": 27,
+"p": 25,
 "i": 27,
 "t": [
 "TKY SQUARES, ETC.",
@@ -729,7 +731,7 @@
 ]
 },
 {
-"p": 28,
+"p": 26,
 "i": 28,
 "t": [
 "TRY SQUARES.",
@@ -749,7 +751,7 @@
 ]
 },
 {
-"p": 29,
+"p": 27,
 "i": 29,
 "t": [
 "SLIDING T BEVELS",
@@ -786,8 +788,8 @@
 "title": "Gauges",
 "cat": "Gauges & marking",
 "pp": [
-30,
-33
+28,
+31
 ],
 "aka": "gauges",
 "intro": "",
@@ -801,7 +803,7 @@
 ],
 "pages": [
 {
-"p": 30,
+"p": 28,
 "i": 30,
 "t": [
 "GAUGES.",
@@ -817,7 +819,7 @@
 ]
 },
 {
-"p": 31,
+"p": 29,
 "i": 31,
 "t": [
 "GAUGES. 29",
@@ -842,7 +844,7 @@
 ]
 },
 {
-"p": 32,
+"p": 30,
 "i": 32,
 "t": [
 "GAUGES.",
@@ -863,7 +865,7 @@
 ]
 },
 {
-"p": 33,
+"p": 31,
 "i": 33,
 "t": [
 "Stanley’s improved gauges. 31",
@@ -895,8 +897,8 @@
 "title": "Other planes",
 "cat": "Planes",
 "pp": [
-34,
-35
+32,
+33
 ],
 "aka": "other planes",
 "intro": "",
@@ -906,7 +908,7 @@
 ],
 "pages": [
 {
-"p": 34,
+"p": 32,
 "i": 34,
 "t": [
 "bailey’s patent adjustable PLANES.",
@@ -930,7 +932,7 @@
 ]
 },
 {
-"p": 35,
+"p": 33,
 "i": 35,
 "t": [
 "Jsee note in Vommtn&amp;um ^QaAcLcng tlvu page J",
@@ -956,8 +958,8 @@
 "title": "Bench planes",
 "cat": "Planes",
 "pp": [
-36,
-37
+34,
+35
 ],
 "aka": "bench planes",
 "intro": "",
@@ -967,7 +969,7 @@
 ],
 "pages": [
 {
-"p": 36,
+"p": 34,
 "i": 36,
 "t": [
 "[see note in V0CULm&lt;LYVtaJiy regarding this page] bailey’s patent adjustable planes.",
@@ -985,7 +987,7 @@
 ]
 },
 {
-"p": 37,
+"p": 35,
 "i": 37,
 "t": [
 "bailey’s patent ADJUSTABLE PLANES. 35",
@@ -1017,8 +1019,8 @@
 "title": "Other planes (2)",
 "cat": "Planes",
 "pp": [
-38,
-43
+36,
+41
 ],
 "aka": "other planes (2)",
 "intro": "",
@@ -1032,7 +1034,7 @@
 ],
 "pages": [
 {
-"p": 38,
+"p": 36,
 "i": 38,
 "t": [
 "BAILEY S PATENT ADJUSTABLE PLANES.",
@@ -1050,7 +1052,7 @@
 ]
 },
 {
-"p": 39,
+"p": 37,
 "i": 39,
 "t": [
 "STANLEY PATENT ADJUSTABLE PLANES. 37",
@@ -1068,7 +1070,7 @@
 ]
 },
 {
-"p": 40,
+"p": 38,
 "i": 40,
 "t": [
 "38 STANLEY PATENT ADJUSTABLE PLANES.",
@@ -1085,7 +1087,7 @@
 ]
 },
 {
-"p": 41,
+"p": 39,
 "i": 41,
 "t": [
 "STANLEY PATENT ADJUSTABLE PLANES. 39",
@@ -1100,7 +1102,7 @@
 ]
 },
 {
-"p": 42,
+"p": 40,
 "i": 42,
 "t": [
 "40 PATENT ADJUSTABLE BEADING PLANE, ETC.",
@@ -1117,7 +1119,7 @@
 ]
 },
 {
-"p": 43,
+"p": 41,
 "i": 43,
 "t": [
 "HOLLOWS AND ROUNDS, ETC. 41",
@@ -1156,8 +1158,8 @@
 "title": "Plow and combination planes",
 "cat": "Planes",
 "pp": [
-44,
-47
+42,
+45
 ],
 "aka": "plow and combination planes",
 "intro": "",
@@ -1169,7 +1171,7 @@
 ],
 "pages": [
 {
-"p": 44,
+"p": 42,
 "i": 44,
 "t": [
 "42 traut’s patent adjustable dado, etc.",
@@ -1189,7 +1191,7 @@
 ]
 },
 {
-"p": 45,
+"p": 43,
 "i": 45,
 "t": [
 "[see note in VocujfnzntaAy regarding this page]",
@@ -1215,7 +1217,7 @@
 ]
 },
 {
-"p": 46,
+"p": 44,
 "i": 46,
 "t": [
 "[see note in VocurmntaAt/ regarding this page]",
@@ -1237,7 +1239,7 @@
 ]
 },
 {
-"p": 47,
+"p": 45,
 "i": 47,
 "t": [
 "PATENT IMPROVED RABBET PLANE, ETC.",
@@ -1263,8 +1265,8 @@
 "title": "Other planes (3)",
 "cat": "Planes",
 "pp": [
-48,
-49
+46,
+47
 ],
 "aka": "other planes (3)",
 "intro": "",
@@ -1273,7 +1275,7 @@
 ],
 "pages": [
 {
-"p": 48,
+"p": 46,
 "i": 48,
 "t": [
 "PATENT CHAMFER PLANE, ETC.",
@@ -1291,7 +1293,7 @@
 ]
 },
 {
-"p": 49,
+"p": 47,
 "i": 49,
 "t": [
 "UNIVERSAL HAND BEADED, ETC.",
@@ -1323,8 +1325,8 @@
 "title": "Gauges (2)",
 "cat": "Gauges & marking",
 "pp": [
-50,
-54
+48,
+50
 ],
 "aka": "gauges (2)",
 "intro": "",
@@ -1339,7 +1341,7 @@
 ],
 "pages": [
 {
-"p": 50,
+"p": 48,
 "i": 50,
 "t": [
 "STANLEY S IMPROVED SIDING TOOLS.",
@@ -1379,7 +1381,7 @@
 ]
 },
 {
-"p": 51,
+"p": "48a",
 "i": 51,
 "t": [
 "ESTlease insert opposite Page 48, Illustrated Catalogue, 1888.",
@@ -1410,10 +1412,11 @@
 "No.",
 "1. Odd Jobs, Nickel Plated, with Level .",
 "Each."
-]
+],
+"label": "Insert to go opposite page 48"
 },
 {
-"p": 52,
+"p": 49,
 "i": 52,
 "t": [
 "Stanley’s rule trammel points, etc.",
@@ -1430,7 +1433,7 @@
 ]
 },
 {
-"p": 53,
+"p": 50,
 "i": 53,
 "t": [
 "TRAMMEL POINTS, ETC.",
@@ -1459,7 +1462,7 @@
 ]
 },
 {
-"p": 54,
+"p": "50a",
 "i": 54,
 "t": [
 "tSTPlease insert opposite Page 50, Illustrated Catalogue, 1888.",
@@ -1476,7 +1479,8 @@
 "EE ONE OF THESE TOOL",
 "eventy-Five Cent",
 "C3T List and Description of “ Odd Jobs,&quot; on page 48 y2 in this Catalogue."
-]
+],
+"label": "Insert to go opposite page 50"
 }
 ]
 },
@@ -1485,8 +1489,8 @@
 "title": "Awls and small tools (3)",
 "cat": "Shop aids",
 "pp": [
-55,
-59
+51,
+55
 ],
 "aka": "awls and small tools (3)",
 "intro": "",
@@ -1502,7 +1506,7 @@
 ],
 "pages": [
 {
-"p": 55,
+"p": 51,
 "i": 55,
 "t": [
 "SOLID CAST STEEL SCREW DRIVERS.",
@@ -1554,7 +1558,7 @@
 ]
 },
 {
-"p": 56,
+"p": 52,
 "i": 56,
 "t": [
 "52 bailey’s spoke shaves.",
@@ -1564,7 +1568,7 @@
 ]
 },
 {
-"p": 57,
+"p": 53,
 "i": 57,
 "t": [
 "IRON SPOKE SHAVE, BOX SCRAPER ETC.",
@@ -1592,7 +1596,7 @@
 ]
 },
 {
-"p": 58,
+"p": 54,
 "i": 58,
 "t": [
 "L. BAILEY S Patent adjustable victor planes.",
@@ -1637,7 +1641,7 @@
 ]
 },
 {
-"p": 59,
+"p": 55,
 "i": 59,
 "t": [
 "L. BAILEY S PATENT ADJUSTABLE VICTOR PLANES.",
@@ -1660,8 +1664,8 @@
 "title": "Awls and small tools (4)",
 "cat": "Shop aids",
 "pp": [
-60,
-64
+56,
+60
 ],
 "aka": "awls and small tools (4)",
 "intro": "",
@@ -1673,7 +1677,7 @@
 ],
 "pages": [
 {
-"p": 60,
+"p": 56,
 "i": 60,
 "t": [
 "EXCELSIOR TOOL HANDLES.",
@@ -1689,7 +1693,7 @@
 ]
 },
 {
-"p": 61,
+"p": 57,
 "i": 61,
 "t": [
 "HANDLES, AWL HAFTS, ETC.",
@@ -1707,7 +1711,7 @@
 ]
 },
 {
-"p": 62,
+"p": 58,
 "i": 62,
 "t": [
 "58 CHALK-LINE REELS, AWLS, ETC.",
@@ -1724,7 +1728,7 @@
 ]
 },
 {
-"p": 63,
+"p": 59,
 "i": 63,
 "t": [
 "SAW HANDLES, ETC.",
@@ -1746,7 +1750,7 @@
 ]
 },
 {
-"p": 64,
+"p": 60,
 "i": 64,
 "t": [
 "MALLETS.",
@@ -1761,8 +1765,8 @@
 "title": "Hammers and mallets",
 "cat": "Hammers",
 "pp": [
-65,
-66
+61,
+62
 ],
 "aka": "hammers and mallets",
 "intro": "",
@@ -1771,7 +1775,7 @@
 ],
 "pages": [
 {
-"p": 65,
+"p": 61,
 "i": 65,
 "t": [
 "MALLETS. 61",
@@ -1784,7 +1788,7 @@
 ]
 },
 {
-"p": 66,
+"p": 62,
 "i": 66,
 "t": [
 "MAGNETIC TACK HAMMERS.",
@@ -1800,8 +1804,8 @@
 "title": "Awls and small tools (5)",
 "cat": "Shop aids",
 "pp": [
-67,
-70
+63,
+63
 ],
 "aka": "awls and small tools (5)",
 "intro": "",
@@ -1812,7 +1816,7 @@
 ],
 "pages": [
 {
-"p": 67,
+"p": 63,
 "i": 67,
 "t": [
 "STEAK HAMMER AND ICE PICK.",
@@ -1821,7 +1825,7 @@
 ]
 },
 {
-"p": 68,
+"p": "64",
 "i": 68,
 "t": [
 "INDEX.",
@@ -1856,10 +1860,11 @@
 "Planes, Stanley Patent Adjustable . . 37 +n qQ",
 "Planes, “ Victor” Patent Adjustable . 54 anc[ 55",
 "Plane Irons . 35 and 38"
-]
+],
+"label": "Index"
 },
 {
-"p": 69,
+"p": "65",
 "i": 69,
 "t": [
 "INDEX.",
@@ -1909,17 +1914,19 @@
 "Try Square and Bevel, Patent ombination. . . .",
 "Try and Mitre Squares, Win! ^bottom’s Patent",
 "Veneer Scrapers . 34 ar(q 37"
-]
+],
+"label": "Index"
 },
 {
-"p": 70,
+"p": "66",
 "i": 70,
 "t": [
 "STANLEY’S LATERAL ADJUSTMENT.",
 "The above sectional view of a Plane illustrates the new method of Adjusting a Plane Iron, sidewise, to set the cutting edge exactly square with the face of the plane.",
 "A Lever, just under the Plane Iron, enables the workman thus to regulate his cutter.",
 "This Lever, for sidewise adjustment, is attached to all Bailey Iron Planes, and Bailey Wood Planes, on pages 32 and 33 of this Catalogue— except No. to^. Carriage Makers’ Rabbet Plane, 9 in., 2\\ in. Cutter, $3 75."
-]
+],
+"label": "Loose sheet on the lateral adjustment"
 }
 ]
 }

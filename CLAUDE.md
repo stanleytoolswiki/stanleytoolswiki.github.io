@@ -71,6 +71,7 @@ Markup inside `info`, `cap` and `body`:
 - `[[article-id]]` or `[[article-id|link text]]` links to an article. Linking to an id that doesn't exist yet is fine: it shows as a red link and appears under Wanted articles.
 - `[[cat:section-id|text]]` links to a 1914 catalogue section. `[[source:id|text]]` links to a source page.
 - `{{r:source-id}}` or `{{r:source-id|p. 71}}` adds a numbered footnote.
+  Footnotes are numbered by source, as on Wikipedia: every citation of one source shares one entry in the reference list, which gives the citation once and then "Pages cited" (merged and sorted, such as "pp. 36–38, 47"; for a catalogue with a page reader, each page is a link to its scan). Each footnote still keeps its own page, which shows when the reader clicks it. So keep the page in every `{{r:…|p. N}}`.
 - `{{cn}}` marks a statement that needs a source.
 - `{{img:path|caption}}` on its own line (with blank lines around it) shows a picture inside the article text; `[[page:catalogues|text]]` links to a site page such as the Catalogues list.
 - `### ` starts a sub-heading inside a section.

@@ -122,10 +122,11 @@ def md(src, refs=None):
     h = h.replace('{{cn}}', '<sup>[citation needed]</sup>')
     def ref(m):
         if refs is None: return ''
-        key = m.group(1) + '|' + (m.group(2) or '')
-        if key not in refs: refs.append(key)
-        n = refs.index(key) + 1
-        return f'<sup><a href="#ref-{n}">[{n}]</a></sup>'
+        sid, loc = m.group(1), m.group(2) or ''
+        if sid not in refs: refs.append(sid); refs.locs[sid] = []
+        if loc and loc not in refs.locs[sid]: refs.locs[sid].append(loc)
+        n = refs.index(sid) + 1
+        return f'<sup><a href="#ref-{n}"' + (f' title="{esc(loc)}"' if loc else '') + f'>[{n}]</a></sup>'
     h = re.sub(r'\{\{r:([\w-]+)(?:\|([^}]*))?\}\}', ref, h)
     h = re.sub(r'\[(https?://[^\s\]]+) ([^\]]+)\]', r'<a href="\1" rel="noopener">\2</a>', h)
     h = re.sub(r'\[\[page:([\w½¼¾-]+)\|([^\]]+)\]\]', r'<a href="/\1">\2</a>', h)
@@ -186,12 +187,37 @@ def blocks(body, refs):
     return ''.join(out)
 
 
-def cite(key):
-    sid, _, loc = key.partition('|')
+class Refs(list):
+    """The sources an article cites, in order, with the pages cited for each."""
+    def __init__(self): super().__init__(); self.locs = {}
+
+
+def page_set(locs):
+    """Every page a source is cited at, merged and sorted ("pp. 36–38, 47"), as page_set() in index.html; None if not plain page numbers."""
+    n = set()
+    for l in locs:
+        m = re.match(r'^pp?\.\s*(.+)$', l)
+        if not m: return None
+        for tok in re.split(r',\s*', m.group(1)):
+            r = re.match(r'^(\d+)(?:[–-](\d+))?$', tok)
+            if not r: return None
+            a = int(r.group(1)); b = int(r.group(2) or a)
+            if b < a or b - a > 60: return None
+            n.update(range(a, b + 1))
+    v = sorted(n); out = []; i = 0
+    while i < len(v):
+        j = i
+        while j + 1 < len(v) and v[j + 1] == v[j] + 1: j += 1
+        out.append(f'{v[i]}–{v[j]}' if j > i else str(v[i])); i = j + 1
+    return ('pp. ' if len(v) > 1 else 'p. ') + ', '.join(out)
+
+
+def cite(sid, locs=()):
     s = S.get(sid)
     if not s: return esc(sid)
     c = md(s['cite']).rstrip()
-    if loc: c = re.sub(r'\.\s*$', '', c) + ', ' + esc(loc) + '.'
+    if len(locs) == 1: c = re.sub(r'\.\s*$', '', c) + ', ' + esc(locs[0]) + '.'
+    elif locs: c += ' Pages cited: ' + esc((None if s.get('reader') else page_set(locs)) or '; '.join(locs)) + '.'
     return f'{c} <a href="/source-{sid}">About this source</a>'
 
 
@@ -251,7 +277,7 @@ def crumb_html(cs): return '<div class="crumb">' + ' › '.join(f'<a href="{u}">
 # 2. articles
 for a in ART:
     assert a['id'] + '.html' not in taken, a['id']
-    refs = []
+    refs = Refs()
     info = ''.join(f'<tr><th>{md(k)}</th><td>{md(v, refs)}</td></tr>' for k, v in a.get('info', []))
     body_html = blocks(a['body'], refs)
     see = ''.join(f'<li><a href="/{i}">{esc(title_of(i))}</a></li>' for i in a.get('see', []) if exists(i))
@@ -266,7 +292,7 @@ for a in ART:
     body = (crumb_html(cs) + f'<article><h1 class="atitle">{esc(a["title"])}</h1><p class="short">{esc(a.get("short", ""))}</p>'
             + (f'<aside class="ibox">{fig}<table>{info}</table></aside>' if info or fig else '') + body_html
             + (f'<h2>See also</h2><ul>{see}</ul>' if see else '') + nbh
-            + (f'<h2>References</h2><ol>' + ''.join(f'<li id="ref-{n}">{cite(k)}</li>' for n, k in enumerate(refs, 1)) + '</ol>' if refs else '')
+            + (f'<h2>References</h2><ol>' + ''.join(f'<li id="ref-{n}">{cite(k, refs.locs[k])}</li>' for n, k in enumerate(refs, 1)) + '</ol>' if refs else '')
             + '</article>')
     desc = a.get('short', '') or a['title']
     if len(desc) < 110: desc = desc.rstrip('.') + '. ' + plain(a['body'])

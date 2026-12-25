@@ -134,7 +134,7 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .ibox th{width:38%;font-weight:600}
 .differ{background:var(--warn);border-left:4px solid var(--brass);padding:12px 14px;margin:18px 0;max-width:70ch}
 .refs{font-size:16px;padding-left:26px}.refs li{margin-bottom:6px;max-width:80ch}.refs .via{color:var(--mute)}
-.refs li:target{background:var(--warn)}
+.refs li:target{background:var(--warn)}.refs .pgs{display:block;font-size:15.5px;color:var(--mute);margin-top:2px}
 .tabs{display:flex;gap:4px;margin:10px 0 0;border-bottom:1px solid var(--line)}
 .tabs a{padding:8px 14px;border:1px solid var(--line);border-bottom:0;margin-bottom:-1px;background:var(--zone);color:var(--ink);font-size:16.5px}
 .tabs a.on{background:var(--bg);font-weight:600}
@@ -253,7 +253,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=22;
+const SITE_VERSION=23;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -300,9 +300,11 @@ function md(src,ctx){
   h=h.replace(/\{\{cn\}\}/g,'<sup class="cn">[citation needed]</sup>');
   h=h.replace(/\{\{r:([\w-]+)(?:\|([^}]*))?\}\}/g,(m,id,loc)=>{
     if(!ctx)return '';
-    const key=id+'|'+(loc||'');let n=ctx.keys.indexOf(key);
-    if(n<0){ctx.keys.push(key);n=ctx.keys.length-1}
-    return `<sup class="r"><a href="#ref-${n+1}" data-ref="${n+1}">[${n+1}]</a></sup>`;
+    // one numbered entry per source; each footnote keeps its own page
+    let n=ctx.keys.indexOf(id);
+    if(n<0){ctx.keys.push(id);ctx.locs[id]=[];n=ctx.keys.length-1}
+    if(loc&&!ctx.locs[id].includes(loc))ctx.locs[id].push(loc);
+    return `<sup class="r"><a href="#ref-${n+1}" data-ref="${n+1}" data-src="${id}"${loc?` data-loc="${esc(loc)}" title="${esc(loc)}"`:''}>[${n+1}]</a></sup>`;
   });
   h=h.replace(/\[(https?:\/\/[^\s\]]+) ([^\]]+)\]/g,'<a href="$1" target="_blank" rel="noopener" class="ext">$2</a>');
   h=h.replace(/\[\[page:([\w½¼¾-]+)\|([^\]]+)\]\]/g,'<a href="/$1">$2</a>');
@@ -336,14 +338,31 @@ function blocks(body,ctx){
 const plain=s=>s.replace(/^\{\{img:.*$/gm,'').replace(/\{\{[^}]*\}\}/g,'').replace(/\[\[(?:(?:cat|c\d{4}|source|page):)?[\w-]+\|([^\]]+)\]\]/g,'$1').replace(/\[\[(?:(?:cat|c\d{4}|source):)?([\w-]+)\]\]/g,(m,id)=>titleOf(id)).replace(/''/g,'').replace(/^(## |!! |- )/gm,'');
 function cite(id,loc){const s=S[id];if(!s)return esc(id);let h=md(s.cite);if(loc)h=h.replace(/\.\s*$/,'')+', '+esc(loc)+'.';if(s.url)h+=` <a href="${esc(s.url)}">Link</a>`;return h}
 
+function pageLink(id,loc){const s=S[id]||{};const m=s.reader&&loc&&K[s.reader]&&loc.match(/pp?\.\s*([A-Z](?![a-z])|\d+)/);return m?`/${pageHash(s.reader,m[1])}`:''}
+function refFoot(id){const s=S[id]||{};return `${s.via?` <span class="via">Cited in: ${cite(s.via)}</span>`:''} <a href="/source-${id}" class="note">About this source</a>`}
+// every page a source is cited at, merged and sorted: "pp. 36–38, 47"; null when a location isn't plain page numbers
+function pageSet(locs){
+  const n=new Set();
+  for(const l of locs){const m=l.match(/^pp?\.\s*(.+)$/);if(!m)return null;
+    for(const t of m[1].split(/,\s*/)){const r=t.match(/^(\d+)(?:[–-](\d+))?$/);if(!r)return null;const a=+r[1],b=r[2]?+r[2]:a;if(b<a||b-a>60)return null;for(let i=a;i<=b;i++)n.add(i)}}
+  const v=[...n].sort((x,y)=>x-y),out=[];
+  for(let i=0;i<v.length;){let j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;out.push(j>i?v[i]+'–'+v[j]:''+v[i]);i=j+1}
+  return (v.length>1?'pp. ':'p. ')+out.join(', ');
+}
+// a source cited at one page reads as before; one cited at several lists its pages once
+function refEntry(id,locs){
+  if(locs.length<2){const loc=locs[0]||'',u=pageLink(id,loc);return cite(id,loc)+(u?` <a href="${u}">View page</a>`:'')+refFoot(id)}
+  const ps=S[id]?.reader?null:pageSet(locs);
+  const pg=ps?esc(ps):locs.map(l=>{const u=pageLink(id,l);return u?`<a href="${u}">${esc(l)}</a>`:esc(l)}).join('; ');
+  return `${cite(id,'')} <span class="pgs">Pages cited: ${pg}.</span>${refFoot(id)}`;
+}
 function refList(ctx){
   if(!ctx.keys.length)return '';
-  return `<h2 id="s-references">References</h2><ol class="refs">${ctx.keys.map((k,i)=>{const [id,loc]=k.split('|');const s=S[id]||{};
-    return `<li id="ref-${i+1}">${cite(id,loc)}${s.reader&&loc&&K[s.reader]&&/pp?\.\s*([A-Z](?![a-z])|\d)/.test(loc)?` <a href="/${pageHash(s.reader,(loc.match(/pp?\.\s*([A-Z](?![a-z])|\d+)/)||[])[1])}">View page</a>`:''}${s.via?` <span class="via">Cited in: ${cite(s.via)}</span>`:''} <a href="/source-${id}" class="note">About this source</a></li>`}).join('')}</ol>`;
+  return `<h2 id="s-references">References</h2><ol class="refs">${ctx.keys.map((id,i)=>`<li id="ref-${i+1}" data-src="${id}">${refEntry(id,ctx.locs[id])}</li>`).join('')}</ol>`;
 }
 
 function article(a,via){
-  const ctx={keys:[]};
+  const ctx={keys:[],locs:{}};
   const rows=a.info.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${md(v,ctx)}</td></tr>`).join('');
   const fig=a.img?`<figure><img src="${a.img}" alt="${esc(plain(a.cap||a.title))}" data-z="${a.img}"><figcaption>${md(a.cap||'',ctx)}</figcaption></figure>`:'';
   const ibox=`<aside class="ibox"><h3>${esc(a.title)}</h3>${fig}<table>${rows}</table></aside>`;
@@ -412,7 +431,7 @@ function typeStudy(a,box){
    <div class="src">${esc(T.credit||'')} <span id="tsref"></span></div></section>`;
   // footnote for the source: reuse the article's reference list if present
   const refs=[...V.querySelectorAll('.refs li')];
-  document.getElementById('tsref').innerHTML=(T.sources||[T.source]).filter(Boolean).map(sid=>{const hit=refs.findIndex(li=>li.innerHTML.includes('#source-'+sid+'"'));
+  document.getElementById('tsref').innerHTML=(T.sources||[T.source]).filter(Boolean).map(sid=>{const hit=refs.findIndex(li=>li.dataset.src===sid);
     return hit>=0?`<a href="#ref-${hit+1}" data-ref="${hit+1}">[${hit+1}]</a>`:`<a href="/source-${sid}">${esc(S[sid]?.title||sid)}</a>`}).join(' ')+' (see References)';
   const upd=()=>{
     const keys=Object.keys(ans);
@@ -851,7 +870,8 @@ function showRef(r){
   const li=document.getElementById('ref-'+r.dataset.ref);if(!li)return;
   let p=document.getElementById('refpop');
   if(!p){p=document.createElement('div');p.id='refpop';p.className='refpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Source of this footnote');document.body.appendChild(p)}
-  p.innerHTML=`<div class="in"><b>Footnote ${esc(r.dataset.ref)}</b><div class="rc">${li.innerHTML}</div><p class="ra"><button type="button" class="rclose">Close</button> <a href="#" class="rlist">Go to the reference list</a></p></div>`;
+  const sid=r.dataset.src,loc=r.dataset.loc||'',u=sid?pageLink(sid,loc):'';
+  p.innerHTML=`<div class="in"><b>Footnote ${esc(r.dataset.ref)}</b><div class="rc">${sid?cite(sid,loc)+(u?` <a href="${u}">View page</a>`:'')+refFoot(sid):li.innerHTML}</div><p class="ra"><button type="button" class="rclose">Close</button> <a href="#" class="rlist">Go to the reference list</a></p></div>`;
   p.style.display='block';const close=()=>{p.style.display='none';r.focus()};
   p.querySelector('.rclose').onclick=close;
   p.querySelector('.rlist').onclick=ev=>{ev.preventDefault();p.style.display='none';unfoldTo(li);const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';li.scrollIntoView({block:'center'})};

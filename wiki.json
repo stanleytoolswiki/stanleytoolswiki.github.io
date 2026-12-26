@@ -1,5 +1,5 @@
 {
- "site_version": 25,
+ "site_version": 26,
  "catalogues": [
   {
    "key": "1855",
@@ -3010,7 +3010,8 @@
      "timetested-bench",
      "hyperkitten-bench",
      "planedealer-bench",
-     "walter"
+     "walter",
+     "stanley-1907"
     ],
     "credit": "Based on three web versions of the standard type study that goes back to Alvin Sellens (1975) and Roger K. Smith (1981, 1992): Time Tested Tools & Forge, Joshua Clark's Hyperkitten and Mark Nickel's Plane Dealer. They share one research line, so their agreement is not independent proof; see Where the type study comes from, above the tool, and Sources differ, below it. Worked out on No. 4 planes, so markings cast in the bed differ on other sizes. Frogs, knobs and adjusters were often replaced, so check several features. Wartime planes (Type 17) vary the most. Type 6A and the cutter marks come from Roger K. Smith's own study as reprinted in John Walter's guide (pp. 677–685).",
     "features": [
@@ -3040,7 +3041,11 @@
         "label": "One-piece folded lever"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/lateral.jpg",
+       "cap": "Lateral lever (9) on the frog (6)"
+      }
      },
      {
       "id": "knob",
@@ -3060,7 +3065,11 @@
         "label": "Tall"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/knob.jpg",
+       "cap": "Front knob (12)"
+      }
      },
      {
       "id": "toe",
@@ -3087,7 +3096,11 @@
         "v": "sizebailey",
         "label": "Size number (BAILEY is behind the knob)"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/toe.jpg",
+       "cap": "Toe, seen from above"
+      }
      },
      {
       "id": "bedpat",
@@ -3115,7 +3128,11 @@
         "v": "madein",
         "label": "MADE IN USA"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/bed.jpg",
+       "cap": "Frog seat, frog removed"
+      }
      },
      {
       "id": "latdates",
@@ -3144,7 +3161,11 @@
         "label": "There is no lateral lever"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/lateral.jpg",
+       "cap": "Lateral lever (9)"
+      }
      },
      {
       "id": "frogscrew",
@@ -3159,7 +3180,11 @@
         "v": "no",
         "label": "No"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/bed.jpg",
+       "cap": "Frog seat, frog removed"
+      }
      },
      {
       "id": "sb",
@@ -3182,7 +3207,11 @@
         "v": "neither",
         "label": "Neither"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/lateral.jpg",
+       "cap": "Frog (6), one place to look"
+      }
      },
      {
       "id": "nut",
@@ -3210,7 +3239,11 @@
         "label": "Brass, diagonal knurling"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/nut.jpg",
+       "cap": "Adjuster nut (8)"
+      }
      },
      {
       "id": "logo",
@@ -3226,7 +3259,11 @@
         "label": "No"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/levercap.jpg",
+       "cap": "Lever cap (4)"
+      }
      },
      {
       "id": "hole",
@@ -3242,7 +3279,11 @@
         "label": "Kidney-shaped"
        }
       ],
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/levercap.jpg",
+       "cap": "Lever cap (4)"
+      }
      },
      {
       "id": "ring",
@@ -3261,7 +3302,11 @@
         "v": "ribs",
         "label": "Broad flat ribs at toe and heel"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/toe.jpg",
+       "cap": "Toe, seen from above"
+      }
      },
      {
       "id": "wood",
@@ -3286,7 +3331,11 @@
        }
       ],
       "help": "Cocobolo and rosewood look alike; if unsure, skip this.",
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/tote.jpg",
+       "cap": "Tote, the rear handle (11)"
+      }
      },
      {
       "id": "paint",
@@ -3305,7 +3354,11 @@
         "v": "cordovan",
         "label": "Reddish brown"
        }
-      ]
+      ],
+      "img": {
+       "src": "img/ts/bailey-planes/bottom.jpg",
+       "cap": "Body, seen from above"
+      }
      },
      {
       "id": "iron",
@@ -3354,7 +3407,11 @@
        }
       ],
       "help": "Cutters were often replaced, so use this last. From Roger K. Smith's study as reprinted in Walter; collectors know the marks by his letters (here Y and AA are taken together).",
-      "swap": true
+      "swap": true,
+      "img": {
+       "src": "img/ts/bailey-planes/iron.jpg",
+       "cap": "Cutter (1)"
+      }
      }
     ],
     "types": [
@@ -3383,7 +3440,9 @@
        "Banjo-shaped lever cap spring",
        "Low knob with a bead",
        "Size number incised under the frog and on the lever cap"
-      ]
+      ],
+      "tag": "Bailey, Woods & Co. nut",
+      "major": true
      },
      {
       "name": "Type 2",
@@ -3407,7 +3466,8 @@
       "points": [
        "Adjuster nut reads Bailey's Patent",
        "Rectangular lever cap spring"
-      ]
+      ],
+      "tag": "Bailey's Patent on the nut"
      },
      {
       "name": "Type 3",
@@ -3432,7 +3492,8 @@
        "Small recessed 1-inch adjuster nut",
        "Two-piece frog",
        "On sizes 3 to 8, the frog is the No. 3 size"
-      ]
+      ],
+      "tag": "Short frog"
      },
      {
       "name": "Type 4",
@@ -3457,7 +3518,8 @@
        "Foundry numbers cast in the bed",
        "Adjuster nut with Bailey's Patent and two dates",
        "One-piece frog again"
-      ]
+      ],
+      "tag": "One-piece frog again"
      },
      {
       "name": "Type 5",
@@ -3486,7 +3548,9 @@
        "Plane size cast in the toe",
        "Lateral stamped 2-8-76, 10-21-84 and STANLEY",
        "On No. 5 and larger, the size is cast at toe and heel"
-      ]
+      ],
+      "tag": "First lateral lever",
+      "major": true
      },
      {
       "name": "Type 6",
@@ -3513,7 +3577,8 @@
        "Two grooves in the frog receiver",
        "Two-piece lateral with a disk end; 7-24-88 added",
        "Left-hand thread on the adjuster nut"
-      ]
+      ],
+      "tag": "Knob loses its bead"
      },
      {
       "name": "Type 6A",
@@ -3540,7 +3605,8 @@
       "points": [
        "As Type 6, with small raised \"nib\" casting marks behind the frog seat, under the front of the frog and under the lever cap",
        "Cutters made in 1892 carry the April 1892 patent date"
-      ]
+      ],
+      "tag": "Small casting nibs"
      },
      {
       "name": "Type 7",
@@ -3566,7 +3632,8 @@
        "Corrugated soles first offered in 1898",
        "The \"S\" is probably the Sessions Foundry mark",
        "Bailey name and dates gone from the nut"
-      ]
+      ],
+      "tag": "\"S\" casting mark"
      },
      {
       "name": "Type 8",
@@ -3590,7 +3657,8 @@
       "points": [
        "\"B\" cast on the frog, lever cap or bed",
        "One patent on the lateral"
-      ]
+      ],
+      "tag": "\"B\" casting mark"
      },
      {
       "name": "Type 9",
@@ -3619,7 +3687,9 @@
        "Behind the frog: MAR-25-02 and AUG-19-02",
        "Size number moved behind the knob",
        "Waisted brass adjuster nut"
-      ]
+      ],
+      "tag": "1902 patent dates in the bed",
+      "major": true
      },
      {
       "name": "Type 10",
@@ -3648,7 +3718,9 @@
        "Frog adjustment screw added",
        "Larger, arched frog receiver rib",
        "Four-line Stanley Rule & Level Co. logo on the blade"
-      ]
+      ],
+      "tag": "Frog adjustment screw",
+      "major": true
      },
      {
       "name": "Type 11",
@@ -3674,7 +3746,8 @@
        "Low knob",
        "APR-19-10 added behind the frog",
        "V-shaped trademark on the blade"
-      ]
+      ],
+      "tag": "Third patent date, 1910"
      },
      {
       "name": "Type 12",
@@ -3703,7 +3776,9 @@
        "Tall knob",
        "Large 1¼-inch adjuster nut, first appearance",
        "Lever cap slightly longer"
-      ]
+      ],
+      "tag": "Tall knob",
+      "major": true
      },
      {
       "name": "Type 13",
@@ -3731,7 +3806,9 @@
        "Some frogs painted orange",
        "Only APR-19-10 left behind the frog",
        "STANLEY in a notched rectangle on the lever cap"
-      ]
+      ],
+      "tag": "Logo on the lever cap",
+      "major": true
      },
      {
       "name": "Type 14",
@@ -3756,7 +3833,8 @@
        "Raised ring cast at the toe",
        "MADE IN U.S.A. at the toe, its only appearance",
        "The ring seats the knob and helps stop it splitting"
-      ]
+      ],
+      "tag": "MADE IN U.S.A. at the toe"
      },
      {
       "name": "Type 15",
@@ -3782,7 +3860,8 @@
        "MADE IN USA behind the frog",
        "No raised ribs at toe or heel",
        "All patent dates removed from the bed"
-      ]
+      ],
+      "tag": "Patent dates gone from the bed"
      },
      {
       "name": "Type 16",
@@ -3816,7 +3895,9 @@
        "Brass fittings",
        "New Stanley logo, without the heart",
        "Cocobolo handles in the 1934 catalogue (Nos. 1 and 2: rosewood)"
-      ]
+      ],
+      "tag": "Kidney-shaped lever cap hole",
+      "major": true
      },
      {
       "name": "Type 17",
@@ -3846,7 +3927,9 @@
        "Hardwood knob and tote instead of rosewood",
        "Some without a frog adjustment screw",
        "Very variable: both studies are weakest here, and pre-war parts were mixed in"
-      ]
+      ],
+      "tag": "Wartime",
+      "major": true
      },
      {
       "name": "Type 18",
@@ -3875,7 +3958,8 @@
        "Diagonal knurling on the adjuster knob",
        "Brass adjuster nut returns, with diagonal knurling",
        "Lighter castings"
-      ]
+      ],
+      "tag": "Postwar"
      },
      {
       "name": "Type 19",
@@ -3910,7 +3994,9 @@
        "Rosewood or painted hardwood",
        "Parallel knurling on the adjuster",
        "Rounded tops on cutters from the mid-1950s"
-      ]
+      ],
+      "tag": "STANLEY cast up the lateral",
+      "major": true
      },
      {
       "name": "Type 20",
@@ -3938,7 +4024,9 @@
        "One-piece folded lateral lever",
        "New-style stained knob and tote",
        "Lateral lever has no STANLEY stamp"
-      ]
+      ],
+      "tag": "Blue paint, folded lateral",
+      "major": true
      },
      {
       "name": "Type 21",
@@ -3964,9 +4052,49 @@
       "points": [
        "Bodies painted cordovan (reddish brown)",
        "Little detail recorded in this study"
-      ]
+      ],
+      "tag": "Reddish-brown paint"
      }
-    ]
+    ],
+    "guided": true,
+    "parts": {
+     "img": "img/ts/bailey-planes/parts.jpg",
+     "page": "p1907-46",
+     "list": [
+      [
+       "Heel and toe",
+       "The back and front ends of the body. In the drawing the heel is on the left and the toe on the right."
+      ],
+      [
+       "Body, or bottom (16)",
+       "The cast-iron base. Its sole is the flat underside that rides on the wood. The black paint on it is called japanning."
+      ],
+      [
+       "Cutter, or plane iron (1)",
+       "The blade. The cap iron (2) is screwed to it by the plane iron screw (3); the three together make a double iron."
+      ],
+      [
+       "Lever cap (4)",
+       "The cast cap that clamps the irons down. It pivots on the cap screw (5) and locks with the cam lever at its top."
+      ],
+      [
+       "Frog (6)",
+       "The cast wedge the cutter lies on. It is held to the body by two frog screws (10) and can be moved forward to close the mouth."
+      ],
+      [
+       "Adjuster nut (8)",
+       "The brass wheel behind the frog. Turning it works the Y-shaped lever (7), which sets how thick a shaving the plane takes."
+      ],
+      [
+       "Lateral lever (9)",
+       "The lever under the cutter that tilts it side to side, to square the cutting edge with the sole."
+      ],
+      [
+       "Tote (11) and knob (12)",
+       "The rear handle and the front knob, each held by a rod and nut (13, 14)."
+      ]
+     ]
+    }
    },
    "needs": [
     "Check the type study against the original books: Sellens, The Stanley Plane (1975), and Smith, PTAMPIA (1981, 1992)",

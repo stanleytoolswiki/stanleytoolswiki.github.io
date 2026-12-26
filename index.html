@@ -214,6 +214,35 @@ sup.cn{font-size:13px;font-style:italic;color:var(--mute)}
 .ttable thead th{background:var(--zone)}
 .ttable tr.hit td{background:var(--warn)}
 .ts .src{padding:10px 16px;font-size:15.5px;border-top:1px solid var(--line)}
+.ts .q::after{content:"";display:block;clear:both}
+.ts .qimg{float:right;width:150px;margin:0 0 6px 14px;cursor:zoom-in}
+.ts .qimg img{width:100%;height:96px;object-fit:contain;background:var(--scan);border:1px solid var(--line);display:block}
+.ts .qimg span{display:block;font-size:15px;color:var(--mute);line-height:1.3;margin-top:3px}
+@media(max-width:520px){.ts .qimg{width:104px}.ts .qimg img{height:74px}}
+.ts .tsmodes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ts .tsmodes button{font:inherit;font-size:16px;padding:8px 14px;min-height:40px;border-radius:6px;border:1px solid currentColor;background:transparent;color:var(--bg);cursor:pointer}
+.ts .tsmodes button.on{background:var(--bg);color:var(--ink);font-weight:600}
+.ts .tsparts,.ts .tsrest,.ts .res,.ts .tskey,.ts .stepdone{max-width:none}
+.ts .tsparts{border-bottom:1px solid var(--line);background:var(--zone)}
+.ts .tsparts summary{padding:12px 16px;font-size:17px;cursor:pointer;color:var(--link);text-decoration:underline}
+.ts .tsparts figure{margin:0 16px 10px}
+.ts .tsparts img{width:100%;max-width:760px;display:block;background:var(--scan);border:1px solid var(--line);cursor:zoom-in}
+.ts .tsparts figcaption{font-size:15.5px;color:var(--mute);margin-top:6px}
+.ts .tsparts dl{margin:0 16px 14px;font-size:16px;max-width:70ch}
+.ts .tsparts dt{font-weight:700;margin-top:8px}.ts .tsparts dd{margin:0}
+.ts.step #tsq .q{display:none}.ts.step #tsq .q.cur{display:block}
+.ts .stepbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.ts.step .stepbar{display:flex}
+.ts .stepbar button{font:inherit;font-size:16px;padding:8px 16px;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer}
+.ts .stepbar button:disabled{opacity:.4;cursor:default}
+.ts .stepdone{padding:14px 16px;font-size:17px;border-bottom:1px solid var(--line)}
+.ts .tskey{padding:12px 16px 0;margin:0;font-size:15.5px}
+.tcard .tg{margin:2px 12px 0;font-size:16px;font-weight:600}
+.tcard .mj{align-self:flex-start;margin:6px 12px 0;padding:1px 8px;border:1px solid var(--brass);border-radius:10px;font-size:15px;color:var(--head);background:var(--zone)}
+.tcard .tnav{margin:auto 12px 10px;padding-top:8px;border-top:1px solid var(--line);font-size:15.5px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.tcard .tnav button{font:inherit;font-size:15.5px;background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;padding:4px}
+.tcard.flash{outline:3px solid var(--brass);outline-offset:2px}
+.ttable td small{display:block;color:var(--mute);font-size:15px}
 .cats{clear:both;border:1px solid var(--line);background:var(--zone);padding:8px 12px;font-size:15.5px;margin-top:28px}
 .cats a+a::before{content:" · ";color:var(--mute)}
 .links{columns:2 220px;font-size:16.5px;padding-left:20px}
@@ -258,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=25;
+const SITE_VERSION=26;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -426,13 +455,19 @@ function typeStudy(a,box){
   const optLabel=(f,v)=>{const F=T.features.find(z=>z.id===f);const o=F&&F.opts.find(z=>z.v===v);return o?o.label:v};
   const cell=(t,f)=>{const x=val(t,f);if(x===undefined||x==='?')return '<span class="note">not recorded</span>';return (Array.isArray(x)?x:[x]).map(v=>esc(optLabel(f,v))).join(' or ')};
   const ref=T.source?`{{r:${T.source}}}`:'';
-  box.outerHTML=`<section class="ts" id="ts"><header><h2>${esc(T.title||'Identify your type')}</h2><p>${esc(T.intro||'Pick what you see on your tool. Types that don\'t match fade out. Skip anything you can\'t tell.')}</p></header>
-   <div id="tsq">${T.features.map(F=>`<div class="q" data-q="${F.id}"><b>${esc(F.q)}</b><div class="opts">${F.opts.map(o=>`<button class="o" data-f="${F.id}" data-v="${o.v}">${esc(o.label)}</button>`).join('')}</div>${F.help?`<p class="note" style="margin:6px 0 0">${esc(F.help)}</p>`:''}</div>`).join('')}</div>
+  const G=!!T.guided,tid=t=>'type-'+t.name.replace(/^Type\s*/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const qimg=F=>F.img?`<figure class="qimg" data-z="${esc(F.img.src)}"><img src="${esc(F.img.src)}" alt="${esc(F.img.cap||'')}" loading="lazy"><span>${esc(F.img.cap||'')}</span></figure>`:'';
+  const P=T.parts;
+  box.outerHTML=`<section class="ts" id="ts"><header><h2>${esc(T.title||'Identify your type')}</h2><p>${esc(T.intro||'Pick what you see on your tool. Types that don\'t match fade out. Skip anything you can\'t tell.')}</p>${G?`<div class="tsmodes"><button type="button" data-m="step">Find my type, one question at a time</button><button type="button" data-m="all" class="on">All questions at once</button><button type="button" data-m="browse">Browse all ${T.types.length} types</button></div>`:''}</header>
+   ${P?`<details class="tsparts"><summary>New to planes? See the parts, labelled</summary><figure><img src="${esc(P.img)}" alt="Stanley's cut-away drawing of a Bailey iron plane with numbered parts" data-z="${esc(P.img)}" loading="lazy"><figcaption>Stanley's cut-away drawing of a Bailey iron plane, from its 1907 catalogue${P.page?` (<a href="/${esc(P.page)}">see the page</a>)`:''}. The numbers are Stanley's own part numbers. Pictures beside the questions come from the same catalogue's parts page.</figcaption></figure><dl>${P.list.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`:''}
+   <div id="tsq">${T.features.map(F=>`<div class="q" data-q="${F.id}">${qimg(F)}<b>${esc(F.q)}</b><div class="opts">${F.opts.map(o=>`<button class="o" data-f="${F.id}" data-v="${o.v}">${esc(o.label)}</button>`).join('')}</div>${F.help?`<p class="note" style="margin:6px 0 0">${esc(F.help)}</p>`:''}</div>`).join('')}</div>
+   ${G?`<div class="stepbar" id="tsstep"><button type="button" id="tsback">← Back</button><span id="tsstepn"></span><button type="button" id="tsskip">Skip this one →</button></div><div class="stepdone" id="tsdone" hidden>That's every question. Your result is just below; the matching types are marked in the cards. <button type="button" id="tsdoneback" class="o" style="font:inherit;font-size:16px;padding:6px 12px;cursor:pointer">← Back to the questions</button></div>`:''}
    <details class="tsrest" id="tsrest" hidden><summary></summary><p class="note" style="margin:8px 16px">These are about parts that were often swapped between tools, and none of your answers so far depends on them. Answer them anyway if you like.</p><div id="tsq2"></div></details>
    <p class="res" id="tsres" aria-live="polite"></p>
    <div class="bar"><span id="tscount"></span><button id="tsreset">Start over</button></div>
-   <div class="tcards" id="tscards">${T.types.map((t,i)=>`<article class="tcard" data-i="${i}"><div class="ph${t.photo?'':' empty'}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}" data-z="${esc(t.photo)}">`:'Photo wanted. Have one? Share it on the discussion page.'}</div><h3>${esc(t.name)}</h3><p class="d">${esc(t.dates)}</p><ul>${(t.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></article>`).join('')}</div>
-   <div class="ttable"><h3 style="font-size:17px;margin:4px 0 8px">All types side by side</h3><table><thead><tr><th>Type</th><th>Dates</th>${T.features.map(F=>`<th>${esc(F.short||F.q)}</th>`).join('')}</tr></thead><tbody>${T.types.map((t,i)=>`<tr data-i="${i}"><td><b>${esc(t.name)}</b></td><td>${esc(t.dates)}</td>${T.features.map(F=>`<td>${cell(t,F.id)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   ${G&&T.types.some(t=>t.major)?'<p class="tskey">★ <b>Big change</b> marks the types where something easy to spot first appears. Each card has its own link to share, such as “mine is a Type 11”.</p>':''}
+   <div class="tcards" id="tscards">${T.types.map((t,i)=>`<article class="tcard" data-i="${i}"${G?` id="${tid(t)}"`:''}><div class="ph${t.photo?'':' empty'}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}" data-z="${esc(t.photo)}">`:'Photo wanted. Have one? Share it on the discussion page.'}</div>${G&&t.major?'<span class="mj">★ Big change</span>':''}<h3>${esc(t.name)}</h3>${t.tag?`<p class="tg">${esc(t.tag)}</p>`:''}<p class="d">${esc(t.dates)}</p><ul>${(t.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>${G?`<p class="tnav">${i?`<a href="#${tid(T.types[i-1])}" data-tt="${tid(T.types[i-1])}">← ${esc(T.types[i-1].name)}</a>`:'<span></span>'}<button type="button" data-tl="${tid(t)}">Copy link</button>${T.types[i+1]?`<a href="#${tid(T.types[i+1])}" data-tt="${tid(T.types[i+1])}">${esc(T.types[i+1].name)} →</a>`:'<span></span>'}</p>`:''}</article>`).join('')}</div>
+   <div class="ttable"><h3 style="font-size:17px;margin:4px 0 8px">All types side by side</h3><table><thead><tr><th>Type</th><th>Dates</th>${T.features.map(F=>`<th>${esc(F.short||F.q)}</th>`).join('')}</tr></thead><tbody>${T.types.map((t,i)=>`<tr data-i="${i}"><td><b>${G?`<a href="#${tid(t)}" data-tt="${tid(t)}">${esc(t.name)}</a>`:esc(t.name)}</b>${t.tag?`<small>${G&&t.major?'★ ':''}${esc(t.tag)}</small>`:''}</td><td>${esc(t.dates)}</td>${T.features.map(F=>`<td>${cell(t,F.id)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
    <div class="src">${esc(T.credit||'')} <span id="tsref"></span></div></section>`;
   // footnote for the source: reuse the article's reference list if present
   const refs=[...V.querySelectorAll('.refs li')];
@@ -480,10 +515,39 @@ function typeStudy(a,box){
     }
     else res.innerHTML=(best.length===1?`<b>${esc(best[0].name)}: ${esc(best[0].dates)}</b>`:best.length?`<b>${best.length} matching types:</b> ${list(best)}`:'<b>No exact match yet.</b>')+(maybe.length?`<br><span class="note">Also possible, where the study doesn't record a feature: ${list(maybe)}</span>`:'');
     document.getElementById('tscount').textContent=keys.length?`${keys.length} answer${keys.length>1?'s':''} given`:'';
+    if(G)stepShow();
   };
-  V.querySelector('#ts').addEventListener('click',e=>{const b=e.target.closest('button.o');if(b){const f=b.dataset.f;ans[f]=ans[f]===b.dataset.v?undefined:b.dataset.v;if(ans[f]===undefined)delete ans[f];upd()}});
-  document.getElementById('tsreset').addEventListener('click',()=>{for(const k in ans)delete ans[k];upd()});
+  // one question at a time: only the current question shows, with Back and Skip
+  let step=false,cur=0;
+  const SEC=()=>V.querySelector('#ts');
+  function stepShow(){const sec=SEC();if(!sec)return;sec.classList.toggle('step',step);
+    const qs=[...document.querySelectorAll('#tsq .q')];if(cur>qs.length)cur=qs.length;
+    qs.forEach((q,i)=>q.classList.toggle('cur',step&&i===cur));
+    const done=step&&cur>=qs.length;document.getElementById('tsdone').hidden=!done;document.getElementById('tsstep').style.display=done?'none':'';
+    document.getElementById('tsstepn').textContent=`Question ${Math.min(cur+1,qs.length)} of ${qs.length}`;
+    document.getElementById('tsback').disabled=cur===0;
+    const q=qs[cur];document.getElementById('tsskip').textContent=q&&ans[q.dataset.q]!==undefined?'Next →':'Skip this one →';
+    sec.querySelectorAll('.tsmodes button').forEach(b=>b.classList.toggle('on',b.dataset.m===(step?'step':'all')))}
+  function setStep(on){step=on;cur=0;const qs=[...document.querySelectorAll('#tsq .q')];if(on){const k=qs.findIndex(q=>ans[q.dataset.q]===undefined);cur=k<0?0:k}stepShow();
+    SEC().scrollIntoView({behavior:'smooth',block:'start'})}
+  // a type's own address: /bailey-planes#type-11
+  function showType(id,push){const c=document.getElementById(id);if(!c)return;unfoldTo(c);c.scrollIntoView({behavior:'smooth',block:'center'});
+    c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200);if(push)history.replaceState(null,'','#'+id)}
+  V.querySelector('#ts').addEventListener('click',e=>{const b=e.target.closest('button.o[data-f]');if(b){const f=b.dataset.f;ans[f]=ans[f]===b.dataset.v?undefined:b.dataset.v;if(ans[f]===undefined)delete ans[f];upd();
+      if(step&&ans[f]!==undefined){const qs=[...document.querySelectorAll('#tsq .q')];const k=qs.findIndex(q=>q.dataset.q===f);if(k>=0){setTimeout(()=>{cur=k+1;stepShow()},350)}}return}
+    if(!G)return;
+    const m=e.target.closest('.tsmodes button');if(m){if(m.dataset.m==='browse'){const c=document.getElementById('tscards');unfoldTo(c);c.scrollIntoView({behavior:'smooth',block:'start'})}else setStep(m.dataset.m==='step');return}
+    if(e.target.closest('#tsback')){cur=Math.max(0,cur-1);stepShow();return}
+    if(e.target.closest('#tsskip')){cur++;stepShow();return}
+    if(e.target.closest('#tsdoneback')){cur=Math.max(0,document.querySelectorAll('#tsq .q').length-1);stepShow();return}
+    const tt=e.target.closest('[data-tt]');if(tt){e.preventDefault();showType(tt.dataset.tt,true);return}
+    const tl=e.target.closest('[data-tl]');if(tl){const u=location.origin+location.pathname+'#'+tl.dataset.tl;history.replaceState(null,'','#'+tl.dataset.tl);
+      const ok=()=>{tl.textContent='Link copied';setTimeout(()=>tl.textContent='Copy link',2000)};
+      if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>{prompt('Copy this link:',u)});else prompt('Copy this link:',u);return}
+  });
+  document.getElementById('tsreset').addEventListener('click',()=>{for(const k in ans)delete ans[k];if(step)cur=0;upd()});
   upd();
+  if(G){const h=location.hash.slice(1);if(/^type-\w+$/.test(h))setTimeout(()=>showType(h),150)}
 }
 
 function missing(id){
@@ -774,11 +838,13 @@ function dontCount(){
   document.getElementById('gctog').onclick=()=>{if(off)localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t');dontCount()};
 }
 // the page being shown: from the address (/stanley-no-4), or an old-style #address
+// #ref-3 (a footnote) and #type-11 on an article (a type study card) point inside the page, not to another page
+const inPage=h=>/^ref-\d+$/.test(h)||(/^type-\d+[a-z]?$/.test(h)&&location.pathname.replace(/\//g,'')!=='');
 function curRoute(){
-  const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^ref-\d+$/.test(h))return h;
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&!inPage(h))return h;
   return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/^index$/,'');
 }
-function go(h){h=String(h).replace(/^[#/]+/,'');history.pushState(null,'','/'+encodeURI(h));route();setTitle();countView()}
+function go(h){h=String(h).replace(/^[#/]+/,'');const [p,an]=h.split('#');history.pushState(null,'','/'+encodeURI(p)+(an?'#'+an:''));route();setTitle();countView()}
 // model numbers: "Stanley No. 51 and 52 spoke shaves" gives 51 and 52; redirects add the other numbers (build/site.py does the same)
 const numsOf=t=>{const m=t.match(/\bNos?\. (.+)$/);if(!m)return[];const out=[];for(const w of m[1].split(' ')){const x=w.replace(/,$/,'');if(/^[A-Z]*\d[\d½¼¾]*[A-Z]*$/.test(x))out.push(x);else if(x!=='and')break}return out};
 const numKey=n=>+(n.match(/\d+/)||[0])[0];
@@ -902,7 +968,7 @@ document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.styl
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('zoom').style.display='none'});
 // pages have real addresses (stanleytoolswiki.com/stanley-no-4); old #addresses are turned into those
 addEventListener('popstate',()=>{route();setTitle();countView()});
-addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||/^ref-\d+$/.test(h))return;history.replaceState(null,'','/'+encodeURI(h));route();setTitle();countView()});
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||inPage(h))return;history.replaceState(null,'','/'+encodeURI(h));route();setTitle();countView()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
   const href=a.getAttribute('href');if(!/^\/[^.]*$/.test(href))return;
@@ -919,7 +985,7 @@ fetch('wiki.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>Promise.all((w.c
     for(const x of C.secs){C.byId[x.id]=x;for(const pg of x.pages){C.pageOf[pg.p]=x;(pg.also||[]).forEach(n=>C.pageOf[n]=x);C.list.push(pg)}}
     C.list.sort((a,b)=>(a.i??a.p)-(b.i??b.p));CATKEYS.push(m.key)});
   for(const a of ART){const txt=JSON.stringify(a);for(const m of txt.matchAll(/\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g)){(back[m[1]]??=[]);if(!back[m[1]].includes(a.id))back[m[1]].push(a.id)}for(const id of a.see){(back[id]??=[]);if(!back[id].includes(a.id))back[id].push(a.id)}}
-  {const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^ref-\d+$/.test(h))history.replaceState(null,'','/'+encodeURI(h))}
+  {const h=decodeURIComponent(location.hash.slice(1));if(h&&!inPage(h))history.replaceState(null,'','/'+encodeURI(h))}
   buildIdx();route();setTitle();countView();
 }).catch(err=>{console.error('load failed',err&&err.stack||err);const pre=V.classList.contains('pre')?V.innerHTML:'';V.classList.remove('pre');V.innerHTML='<p style="font-size:20px">Sorry, the wiki didn\'t load properly.</p><p><button type="button" onclick="location.reload()" style="padding:12px 20px;font-size:18px;cursor:pointer">Try again</button></p><p class="note">If it keeps happening, email stanleytoolswiki@gmail.com.</p>'+(pre?'<hr>'+pre:'');console.error(err)});
 }

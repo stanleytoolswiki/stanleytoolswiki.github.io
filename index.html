@@ -287,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=27;
+const SITE_VERSION=28;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -946,9 +946,12 @@ function showRef(r){
   const li=document.getElementById('ref-'+r.dataset.ref);if(!li)return;
   let p=document.getElementById('refpop');
   if(!p){p=document.createElement('div');p.id='refpop';p.className='refpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Source of this footnote');document.body.appendChild(p)}
+  // clicking the same footnote number again closes it
+  if(p.style.display==='block'&&p._from===r){p.style.display='none';p._from=null;return}
+  p._from=r;
   const sid=r.dataset.src,loc=r.dataset.loc||'',u=sid?pageLink(sid,loc):'';
   p.innerHTML=`<div class="in"><b>Footnote ${esc(r.dataset.ref)}</b><div class="rc">${sid?cite(sid,loc)+(u?` <a href="${u}">View page</a>`:'')+refFoot(sid):li.innerHTML}</div><p class="ra"><button type="button" class="rclose">Close</button> <a href="#" class="rlist">Go to the reference list</a></p></div>`;
-  p.style.display='block';const close=()=>{p.style.display='none';r.focus()};
+  p.style.display='block';const close=()=>{p.style.display='none';p._from=null;r.focus()};
   p.querySelector('.rclose').onclick=close;
   p.querySelector('.rlist').onclick=ev=>{ev.preventDefault();p.style.display='none';unfoldTo(li);const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';li.scrollIntoView({block:'center'})};
   p.scrollTop=0;p.querySelector('.rclose').focus({preventScroll:true});

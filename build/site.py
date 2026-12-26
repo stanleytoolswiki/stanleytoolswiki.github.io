@@ -14,7 +14,7 @@ import datetime, hashlib, html, json, math, os, re, shutil, subprocess, sys
 SITE = 'https://stanleytoolswiki.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '_site')
-SKIP = ('CLAUDE.md', '.gitignore', 'build/', '.github/', 'private-sources/')
+SKIP = ('CLAUDE.md', '.gitignore', 'build/', '.github/', 'private-sources/', 'maintenance/')
 
 esc = lambda s: html.escape(str(s), quote=True)
 W = json.load(open(os.path.join(ROOT, 'wiki.json'), encoding='utf-8'))

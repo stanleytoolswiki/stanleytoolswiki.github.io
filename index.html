@@ -93,7 +93,7 @@ header .wrap{display:flex;gap:16px;align-items:center;min-height:64px;flex-wrap:
 .recent li{margin-bottom:8px}.recent small{color:var(--mute)}
 .hero{background:var(--brand);color:var(--ivory);border-bottom:3px solid var(--brass);padding:26px 24px;margin-bottom:18px}
 .hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;color:var(--ivory)}
-.hero p{margin:8px 0 14px;max-width:70ch;opacity:.95}.hero a{color:var(--ivory);text-decoration:underline;text-underline-offset:3px}.hero a:hover{color:#fff}
+.hero p{margin:8px 0 14px;max-width:70ch;opacity:.95}.hero a:not(.sugg a){color:var(--ivory);text-decoration:underline;text-underline-offset:3px}.hero a:not(.sugg a):hover{color:#fff}
 .hero .sbox input{height:52px;font-size:17px}
 .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .go a{border:2px solid var(--edge);padding:0 0 14px;color:var(--ink);display:flex;flex-direction:column}
@@ -287,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=30;
+const SITE_VERSION=31;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

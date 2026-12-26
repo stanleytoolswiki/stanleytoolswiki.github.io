@@ -287,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=28;
+const SITE_VERSION=29;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -955,6 +955,8 @@ function showRef(r){
   p.querySelector('.rclose').onclick=close;
   p.querySelector('.rlist').onclick=ev=>{ev.preventDefault();p.style.display='none';unfoldTo(li);const y=scrollY,b=document.getElementById('backref');b.onclick=()=>{scrollTo(0,y);b.style.display='none'};b.style.display='block';li.scrollIntoView({block:'center'})};
   p.scrollTop=0;p.querySelector('.rclose').focus({preventScroll:true});
+  // keep the number in view above the panel, so it can be clicked again to close
+  const nb=r.getBoundingClientRect(),room=innerHeight-p.offsetHeight-16;if(nb.bottom>room)scrollBy({top:nb.bottom-room+24,behavior:'smooth'});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.getElementById('refpop');if(p&&p.style.display==='block')p.style.display='none'}
   const h=e.target.closest&&e.target.closest('h2.ch');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setFold(h,h.getAttribute('aria-expanded')!=='true')}});

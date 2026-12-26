@@ -353,16 +353,23 @@ for m, secs in CATS:
         if not pg.get('missing'): IMAGES[r] = [cimg(m, pg)]
 
 # 5. sources
+THIN = 0
 cites = {}
 for a in ART:
     for sid in set(re.findall(r'\{\{r:([\w-]+)', json.dumps(a, ensure_ascii=False))): cites.setdefault(sid, []).append(a)
+# a source page with nothing on it but a citation used by one article is kept out of search engines (readers still reach it from the references)
+via_of = {s['via'] for s in S.values() if s.get('via')}
+def thin(sid, s): return not s.get('reader') and not s.get('pocket') and sid not in via_of and len(cites.get(sid, [])) <= 1
 for sid, s in S.items():
     used = ''.join(f'<li><a href="/{a["id"]}">{esc(a["title"])}</a></li>' for a in cites.get(sid, []))
     body = (f'<div class="crumb"><a href="/sources">Sources</a></div><h1 class="atitle">{esc(s["title"])}</h1>'
             f'<p class="short">{esc(s.get("kind", ""))}</p><p><b>Full citation:</b> {md(s["cite"])}</p>'
             + (f'<h2>Articles that cite it</h2><ul>{used}</ul>' if used else ''))
-    r = page('source-' + sid, s['title'], short(f'{s["title"]}. {plain(s["cite"])}'), body, (s.get('pocket') or {}).get('cover'), crumbs=[('Sources', '/sources')])
-    urls.append(r); LASTMOD[r] = s.get('added')
+    th = thin(sid, s)
+    r = page('source-' + sid, s['title'], short(f'{s["title"]}. {plain(s["cite"])}'), body, (s.get('pocket') or {}).get('cover'), crumbs=[('Sources', '/sources')],
+             extra_head='<meta name="robots" content="noindex,follow">' if th else '')
+    if not th: urls.append(r); LASTMOD[r] = s.get('added')
+    THIN += th
 
 # 6. list pages and the main page
 az = sorted(ART, key=lambda a: a['title'])
@@ -371,7 +378,22 @@ urls.append(page('browse', 'Browse all articles', f'All {len(ART)} articles in t
 CATGROUPS = [('34', 'Catalogue No. 34, every edition'), ('other', 'Other catalogues and price lists'), ('extra', 'Instruction booklets and collected pages')]
 clist = ''.join(f'<h2>{esc(h)}</h2><ul>' + ''.join(f'<li><a href="/source-{m["source"]}">{esc(m["title"])}</a>: {esc(m.get("note", ""))}</li>' for m, _ in CATS if m.get('group', 'other') == g) + '</ul>' for g, h in CATGROUPS)
 urls.append(page('catalogues', 'Catalogues', "Stanley's own trade catalogues and price lists, scanned page by page, with the typed text of every page.", f'<h1 class="atitle">Catalogues</h1>{clist}'))
-slist = '<ul>' + ''.join(f'<li><a href="/source-{k}">{esc(s["title"])}</a></li>' for k, s in S.items()) + '</ul>'
+# the same groups as SRCGROUPS in index.html
+SRCGROUPS = [('stanley', "Stanley's own catalogues, price lists and booklets", ['Trade catalogue', 'Price list', 'Instruction booklet', 'Instruction sheet', 'Pocket catalogue', 'Trade brochure', 'Catalogue extracts']),
+             ('books', 'Books, histories and type studies', ['Book', 'Company history', 'Collector publication', 'Type study']),
+             ('journals', 'Gristmill and other journal and magazine articles', ['Journal article', 'Magazine article', 'Article', 'Newsletter', 'Magazine', 'Trade journal']),
+             ('web', 'Websites', ['Web reference', 'Web article', 'Company website', 'Encyclopedia']),
+             ('patents', 'Patents', ['Patent']),
+             ('people', "Collectors' posts, discussion comments and emailed corrections", ['Collector post', 'Talk page comment', 'Emailed correction']),
+             ('other', 'Other', [])]
+def src_group(s): return 'stanley' if s.get('reader') or s.get('pocket') else next((g for g, _, ks in SRCGROUPS if s.get('kind') in ks), 'other')
+def src_year(s):
+    m = re.search(r'\b(1[89]\d\d|20\d\d)\b', s['title'] + ' ' + plain(s.get('cite', '')))
+    return int(m.group(1)) if m else 9999
+slist = (f'<p>Every reference on this wiki links to one of these {len(S)} sources. Each source\'s page gives the full citation and lists the articles that use it.</p>'
+         + ''.join(f'<h2 id="sg-{g}">{esc(h)} ({len(xs)})</h2><ul>' + ''.join(f'<li><a href="/source-{k}">{esc(s["title"])}</a>: {esc(s.get("kind", ""))}</li>' for k, s in xs) + '</ul>'
+                   for g, h, _ in SRCGROUPS
+                   for xs in [sorted(((k, s) for k, s in S.items() if src_group(s) == g), key=lambda x: (src_year(x[1]), x[1]['title']))] if xs))
 urls.append(page('sources', 'Sources', 'Everything the Stanley Tools Wiki draws on: catalogues, books, research and collectors\' notes.', f'<h1 class="atitle">Sources</h1>{slist}'))
 # 6b. families, categories, the type-study list, model numbers and "What do I have?"
 def row(a): return f'<li><a href="/{a["id"]}">{esc(a["title"])}</a>' + (' · has an identification tool' if a.get('typestudy') else '') + f'<p>{esc(a.get("short", ""))}</p></li>'
@@ -422,4 +444,4 @@ with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('</urlset>\n')
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-print(f'built {OUT}: {len(urls)} pages in the sitemap, {len(os.listdir(OUT))} top-level files')
+print(f'built {OUT}: {len(urls)} pages in the sitemap ({THIN} thin source pages left out), {len(os.listdir(OUT))} top-level files')

@@ -48,6 +48,8 @@ The owner's brand kit (December 2026): logos in `img/brand/`. The header is `pla
 
 When a post mentions a book, article or catalogue, add that work as its own source with `"via"` pointing to the post.
 
+The Sources page (`/sources`) groups sources by `kind` (Stanley's own catalogues and booklets, books, journal articles, websites, patents, collectors' posts and corrections, other), oldest first, with a filter box. The groups are `SRCGROUPS` in `index.html` and the same list in `build/site.py`: when you use a new `kind`, add it to both. A source page with nothing but its citation (no page reader or pictures, no works known through it, cited by at most one article) is built with `noindex` and left out of the sitemap; readers still reach it from the references.
+
 ## Article format (in `wiki.json` → `articles`)
 
 ```json

@@ -287,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=29;
+const SITE_VERSION=30;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -615,11 +615,33 @@ function category(slug){
   V.innerHTML=`<div class="crumb">Category</div><h1 class="atitle">${esc(name)}</h1><ul class="res">${xs.map(a=>`<li><a class="t" href="/${a.id}">${esc(a.title)}</a><p>${esc(a.short)}</p></li>`).join('')}</ul>`;
 }
 
-function citers(id){return ART.filter(a=>JSON.stringify(a).includes('{{r:'+id))}
+// the Sources page groups sources by kind (build/site.py uses the same groups); oldest first within a group
+const SRCGROUPS=[
+  ['stanley',"Stanley's own catalogues, price lists and booklets",['Trade catalogue','Price list','Instruction booklet','Instruction sheet','Pocket catalogue','Trade brochure','Catalogue extracts']],
+  ['books','Books, histories and type studies',['Book','Company history','Collector publication','Type study']],
+  ['journals','Gristmill and other journal and magazine articles',['Journal article','Magazine article','Article','Newsletter','Magazine','Trade journal']],
+  ['web','Websites',['Web reference','Web article','Company website','Encyclopedia']],
+  ['patents','Patents',['Patent']],
+  ['people',"Collectors' posts, discussion comments and emailed corrections",['Collector post','Talk page comment','Emailed correction']],
+  ['other','Other',[]]];
+const srcGroup=s=>s.reader||s.pocket?'stanley':(SRCGROUPS.find(g=>g[2].includes(s.kind))||['other'])[0];
+const srcYear=s=>{const m=(s.title+' '+plain(s.cite||'')).match(/\b(1[89]\d\d|20\d\d)\b/);return m?+m[1]:9999};
+function citers(id){const rx=new RegExp('\\{\\{r:'+id.replace(/[-]/g,'\\-')+'[|}]');return ART.filter(a=>rx.test(AJS.get(a)||(AJS.set(a,JSON.stringify(a)),AJS.get(a))))}
+const AJS=new WeakMap();
 function sources(){
-  const list=Object.entries(S);
-  V.innerHTML=`<h1 class="atitle">Sources</h1><p class="short">Everything this wiki draws on. Sources known only through another source are marked "cited in."</p>
-  <ul class="res">${list.map(([k,s])=>`<li><a class="t" href="/source-${k}">${esc(s.title)}</a><div class="m">${esc(s.kind)} · cited by ${citers(k).length} article${citers(k).length===1?'':'s'}${s.via?' · cited in another source':''}</div></li>`).join('')}</ul>`;
+  const list=Object.entries(S),n={};for(const [k] of list)n[k]=citers(k).length;
+  const li=([k,s])=>`<li data-q="${esc(norm(s.title+' '+s.kind+' '+plain(s.cite||'')))}"><a class="t" href="/source-${k}">${esc(s.title)}</a><div class="m">${esc(s.kind)} · cited by ${n[k]} article${n[k]===1?'':'s'}${s.reader?' · read the whole catalogue':''}${s.via?' · known through another source':''}</div></li>`;
+  V.innerHTML=`<h1 class="atitle">Sources</h1><p class="short">Everything this wiki draws on: ${list.length} sources.</p>
+  <p style="max-width:70ch">Every reference on this wiki links to one of these. Each source's page gives the full citation and lists the articles that use it; Stanley's catalogues also open to every scanned page. Sources marked "known through another source" haven't been checked directly yet.</p>
+  <p><label for="srcf" style="display:block;font-weight:600;margin-bottom:4px">Find a source</label><input id="srcf" type="search" placeholder="For example: Gristmill, 1914, Leach, patent" style="font:inherit;font-size:17px;padding:8px 10px;width:min(100%,420px);border:1px solid var(--line);border-radius:6px"> <span id="srcn" class="note"></span></p>
+  <p class="jump">${SRCGROUPS.filter(g=>list.some(([k,s])=>srcGroup(s)===g[0])).map(g=>`<a href="/sources" data-goto="sg-${g[0]}">${esc(g[1].split(',')[0].replace(/ and other.*/,''))}</a>`).join(' · ')}</p>
+  ${SRCGROUPS.map(g=>{const xs=list.filter(([k,s])=>srcGroup(s)===g[0]).sort((a,b)=>srcYear(a[1])-srcYear(b[1])||a[1].title.localeCompare(b[1].title));
+    return xs.length?`<section class="sg" id="sg-${g[0]}"><h2 class="secthead">${esc(g[1])} <small class="note">(${xs.length})</small></h2><ul class="res">${xs.map(li).join('')}</ul></section>`:''}).join('')}
+  <p id="srcnone" class="note" hidden>No source matches that. Try fewer words.</p>`;
+  const f=document.getElementById('srcf');
+  f.addEventListener('input',()=>{const q=norm(f.value).split(/\s+/).filter(Boolean);let shown=0;
+    V.querySelectorAll('.sg').forEach(sec=>{let k=0;sec.querySelectorAll('li').forEach(l=>{const ok=q.every(w=>l.dataset.q.includes(w));l.hidden=!ok;if(ok)k++});sec.hidden=!k;shown+=k});
+    document.getElementById('srcn').textContent=q.length?`${shown} of ${list.length}`:'';document.getElementById('srcnone').hidden=!!shown});
 }
 function source(id){
   const s=S[id];if(!s){missing(id);return}

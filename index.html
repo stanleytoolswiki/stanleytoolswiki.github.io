@@ -287,7 +287,7 @@ mark{background:light-dark(#ffe3a3,#5c4300);color:inherit}
 <script>
 {
 const V=document.getElementById('view'),Q=document.getElementById('q');
-const SITE_VERSION=31;
+const SITE_VERSION=32;
 let W={},S={},ART=[],byId={},back={},RD={},FEAT=[],DYK=[];
 // shuffle a copy of xs, the same way for the same seed
 const seeded=(xs,seed)=>{const a=[...xs];let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -822,13 +822,15 @@ function search(q){
   const all=norm(q).split(' ').filter(Boolean);if(!all.length)return[];
   let need=all.filter(w=>!OPTIONAL.has(w));const opt=all.filter(w=>OPTIONAL.has(w));
   if(!need.length)need=opt.splice(0);
-  const R=need.map(termRx),O=opt.map(termRx);
+  const R=need.map(termRx),O=opt.map(termRx),A=all.map(termRx);
   return IDX.map(x=>{let s=0;
     for(let i=0;i<R.length;i++){const rx=R[i],num=/^\d/.test(need[i]);
       let v=(rx.test(x.t)?(num?30:14):0)+(rx.test(x.h)?(num?10:8):0)+(rx.test(x.b)?3:0);
       if(!v)return null;s+=v}
     for(const rx of O)if(rx.test(x.h)||rx.test(x.b))s+=2;
-    const qn=need.join(' ');if(x.t===qn||x.t.startsWith(qn+' ')||x.t.startsWith(qn+'s'))s+=40;
+    // a title that starts with the whole query, filler words included ("tool cabinet"), or holds every word of it, ranks first
+    const qn=all.join(' ');if(x.t===qn||x.t.startsWith(qn+' ')||x.t.startsWith(qn+'s'))s+=40;
+    else if(A.length>1&&A.every(rx=>rx.test(x.t)))s+=30;
     return {x,s:s*(x.kind==='Article'?2:1)}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,30);
 }
 function snip(raw,q){const w=norm(q).split(' ')[0];const i=raw.toLowerCase().indexOf(w);if(i<0||!raw)return '';const s=Math.max(0,i-60);return (s?'…':'')+esc(raw.slice(s,i+100)).replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'…'}
